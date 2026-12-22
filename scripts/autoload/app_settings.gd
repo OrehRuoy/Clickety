@@ -20,6 +20,7 @@ var _rows_save_queued := false
 
 
 func _ready() -> void:
+	LocaleUtil.apply_system_locale()
 	_data = load_from_dir(DATA_DIR)
 	if int(_data.get("installed_at", 0)) <= 0:
 		_data["installed_at"] = int(Time.get_unix_time_from_system())
@@ -102,7 +103,10 @@ func seed_rows(total: int) -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_PAUSED \
+	if what == NOTIFICATION_TRANSLATION_CHANGED:
+		_apply_theme()
+		changed.emit("locale")
+	elif what == NOTIFICATION_APPLICATION_PAUSED \
 			or what == NOTIFICATION_APPLICATION_FOCUS_OUT \
 			or what == NOTIFICATION_WM_CLOSE_REQUEST:
 		_flush_rows_save()
@@ -353,6 +357,7 @@ func _apply_theme() -> void:
 	if theme == null:
 		return
 	var palette := Palette.colors(resolved_theme())
+	theme.default_font = _build_app_font(LocaleUtil.current_locale())
 	theme.default_font_size = int(round(18.0 * text_scale()))
 	theme.set_color("font_color", "Label", palette["ink"])
 	theme.set_color("font_color", "Button", palette["ink"])
@@ -361,3 +366,35 @@ func _apply_theme() -> void:
 	theme.set_color("font_focus_color", "Button", palette["ink"])
 	theme.set_color("font_disabled_color", "Button", palette["muted"])
 	AppTheme.apply(theme, palette)
+
+
+func _build_app_font(locale: String) -> FontVariation:
+	var base := load("res://assets/fonts/AtkinsonHyperlegible-Regular.ttf") as Font
+	var font := FontVariation.new()
+	if base != null:
+		font.base_font = base
+	var latin_sys := SystemFont.new()
+	latin_sys.font_names = PackedStringArray([
+		".AppleSystemUIFont", "SF Pro", "Helvetica Neue", "Segoe UI", "DejaVu Sans", "Liberation Sans",
+	])
+	var jp_sys := SystemFont.new()
+	jp_sys.font_names = PackedStringArray([
+		"Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP",
+	])
+	var tc_sys := SystemFont.new()
+	tc_sys.font_names = PackedStringArray([
+		"PingFang TC", "Heiti TC", "Microsoft JhengHei UI", "Microsoft JhengHei", "Noto Sans CJK TC",
+	])
+	var kr_sys := SystemFont.new()
+	kr_sys.font_names = PackedStringArray([
+		"Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR",
+	])
+	var fallbacks: Array[Font] = []
+	if locale == "zh_Hant":
+		fallbacks = [tc_sys, jp_sys, kr_sys, latin_sys]
+	elif locale == "ko":
+		fallbacks = [kr_sys, jp_sys, tc_sys, latin_sys]
+	else:
+		fallbacks = [jp_sys, tc_sys, kr_sys, latin_sys]
+	font.fallbacks = fallbacks
+	return font

@@ -23,7 +23,7 @@ func _ready() -> void:
 
 
 func show_text(message: String) -> void:
-	text = "%s\nGot it" % message
+	text = "%s\n%s" % [message, tr("Got it")]
 
 
 func _on_pressed() -> void:

@@ -101,7 +101,7 @@ func _on_granted(_permission_name: String) -> void:
 func _on_denied(_permission_name: String) -> void:
 	_arm_daily = false
 	AppSettings.set_flag("daily", false)
-	_message = DENIED
+	_message = tr(DENIED)
 	reminder_message.emit(_message)
 
 
@@ -123,10 +123,10 @@ func _schedule(notification_id: int, delay: int, body: String) -> void:
 
 func _body() -> String:
 	var project := Store.active_project()
-	var project_name := str(project.get("name", "Your project"))
+	var project_name := str(project.get("name", tr("Your project")))
 	if project_name == "":
-		project_name = "Your project"
-	return "%s is at row %d. A few rows tonight?" % [project_name, _main_value(project)]
+		project_name = tr("Your project")
+	return tr("%s is at row %d. A few rows tonight?") % [project_name, _main_value(project)]
 
 
 func _main_value(project: Dictionary) -> int:

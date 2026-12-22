@@ -55,13 +55,13 @@ func _ready() -> void:
 
 func _build() -> void:
 	var body: VBoxContainer = %Body
-	_section(body, "Counting")
-	_keep = _check(body, "Keep screen awake", _on_keep)
-	_haptics = _check(body, "Haptics", _on_haptics)
-	_sound = _check(body, "Tap sound", _on_sound)
-	_hands = _check(body, "Swap −1 / Undo", _on_hands)
-	_section(body, "Look")
-	_sections.append(_label(body, "Theme"))
+	_section(body, tr("Counting"))
+	_keep = _check(body, tr("Keep screen awake"), _on_keep)
+	_haptics = _check(body, tr("Haptics"), _on_haptics)
+	_sound = _check(body, tr("Tap sound"), _on_sound)
+	_hands = _check(body, tr("Swap −1 / Undo"), _on_hands)
+	_section(body, tr("Look"))
+	_sections.append(_label(body, tr("Theme")))
 	var theme_grid := GridContainer.new()
 	theme_grid.columns = 2
 	theme_grid.add_theme_constant_override("h_separation", 8)
@@ -69,11 +69,11 @@ func _build() -> void:
 	body.add_child(theme_grid)
 	for item in THEME_CHOICES:
 		var theme_id := str(item[0])
-		var btn := _choice(theme_grid, str(item[1]), _on_theme.bind(theme_id))
+		var btn := _choice(theme_grid, tr(str(item[1])), _on_theme.bind(theme_id))
 		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		btn.alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_theme_buttons[theme_id] = btn
-	_sections.append(_label(body, "Text size"))
+	_sections.append(_label(body, tr("Text size")))
 	var size_grid := GridContainer.new()
 	size_grid.columns = 2
 	size_grid.add_theme_constant_override("h_separation", 8)
@@ -81,13 +81,13 @@ func _build() -> void:
 	body.add_child(size_grid)
 	for item in SIZE_CHOICES:
 		var size_id := str(item[0])
-		var btn := _choice(size_grid, str(item[1]), _on_size.bind(size_id))
+		var btn := _choice(size_grid, tr(str(item[1])), _on_size.bind(size_id))
 		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		btn.alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_size_buttons[size_id] = btn
-	_motion = _check(body, "Reduce motion", _on_motion)
-	_section(body, "Reminders")
-	_daily = _check(body, "Daily reminder", _on_daily)
+	_motion = _check(body, tr("Reduce motion"), _on_motion)
+	_section(body, tr("Reminders"))
+	_daily = _check(body, tr("Daily reminder"), _on_daily)
 	_time_row = HBoxContainer.new()
 	_time_row.add_theme_constant_override("separation", 6)
 	body.add_child(_time_row)
@@ -110,26 +110,26 @@ func _build() -> void:
 	_reminder = _label(body, "")
 	_reminder.visible = false
 	if OS.is_debug_build() and not AppInfo.SCREENSHOT_MODE:
-		_choice(body, "Test notification in 1 minute", _on_test_reminder)
-		_choice(body, "Preview enjoying question", _on_preview_enjoying)
-	_section(body, "Your data")
-	_choice(body, "Save a backup file", _on_save_backup)
-	_choice(body, "Restore from a backup file", _on_open_restore)
+		_choice(body, tr("Test notification in 1 minute"), _on_test_reminder)
+		_choice(body, tr("Preview enjoying question"), _on_preview_enjoying)
+	_section(body, tr("Your data"))
+	_choice(body, tr("Save a backup file"), _on_save_backup)
+	_choice(body, tr("Restore from a backup file"), _on_open_restore)
 	_saved = _label(body, "")
 	_saved.visible = false
-	_section(body, "Purchase")
-	_unlock = _choice(body, "Unlock", _on_unlock_row)
-	_choice(body, "Restore purchases", _on_restore)
+	_section(body, tr("Purchase"))
+	_unlock = _choice(body, tr("Unlock"), _on_unlock_row)
+	_choice(body, tr("Restore purchases"), _on_restore)
 	_status = _label(body, "")
 	_status.visible = false
-	_section(body, "About")
-	_choice(body, "Leave a review", _on_leave_review)
+	_section(body, tr("About"))
+	_choice(body, tr("Leave a review"), _on_leave_review)
 	_review_note = _label(body, "")
 	_review_note.visible = false
-	var developer := _choice(body, "More from the developer", _on_developer)
+	var developer := _choice(body, tr("More from the developer"), _on_developer)
 	developer.set_meta("store_url", AppInfo.DEVELOPER_URL)
-	_app_card(body, AppInfo.SEWLENS_NAME, AppInfo.SEWLENS_LINE, "res://assets/icon/sewlens.jpg", _on_sewlens)
-	_choice(body, "About", _on_about)
+	_app_card(body, AppInfo.SEWLENS_NAME, tr(AppInfo.SEWLENS_LINE), "res://assets/icon/sewlens.jpg", _on_sewlens)
+	_choice(body, tr("About"), _on_about)
 
 
 func _section(parent: VBoxContainer, text: String) -> void:
@@ -157,6 +157,7 @@ func _check(parent: VBoxContainer, text: String, handler: Callable) -> CheckButt
 	button.focus_mode = Control.FOCUS_NONE
 	button.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	button.pressed.connect(handler)
 	parent.add_child(button)
 	_checks.append(button)
@@ -170,6 +171,7 @@ func _choice(parent: Container, text: String, handler: Callable) -> Button:
 	button.focus_mode = Control.FOCUS_NONE
 	button.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	button.pressed.connect(handler)
 	parent.add_child(button)
 	_rows.append(button)
@@ -186,11 +188,11 @@ func _sync() -> void:
 	if _daily != null:
 		_daily.set_pressed_no_signal(AppSettings.flag("daily"))
 		var reminder_locked := not Purchase.is_unlocked()
-		_daily.text = "Daily reminder"
+		_daily.text = tr("Daily reminder")
 		Mark.show_lock(_daily, reminder_locked)
 	_loading = false
 	var owned := Purchase.is_unlocked()
-	_unlock.text = "Unlocked" if owned else "Unlock"
+	_unlock.text = tr("Unlocked") if owned else tr("Unlock")
 	Mark.show_lock(_unlock, true, not owned)
 
 
@@ -267,9 +269,26 @@ func _paint_check(button: CheckButton, palette: Dictionary) -> void:
 	button.add_theme_color_override("font_disabled_color", palette["muted"])
 
 
-func _on_changed(_key: String) -> void:
+func _on_changed(key: String) -> void:
+	if key == "locale":
+		_rebuild_body()
 	_sync()
 	_paint()
+
+
+func _rebuild_body() -> void:
+	var body: VBoxContainer = %Body
+	for child in body.get_children():
+		body.remove_child(child)
+		child.free()
+	_sections.clear()
+	_rows.clear()
+	_theme_buttons.clear()
+	_size_buttons.clear()
+	_checks.clear()
+	_card_titles.clear()
+	_card_lines.clear()
+	_build()
 
 
 func _on_unlocked(_is_on: bool) -> void:
@@ -344,7 +363,9 @@ func _after_time_change() -> void:
 func _clock_text() -> String:
 	var hour := AppSettings.number("daily_hour")
 	var minute := AppSettings.number("daily_minute")
-	var suffix := "AM" if hour < 12 else "PM"
+	if LocaleUtil.uses_24h():
+		return "%02d:%02d" % [hour, minute]
+	var suffix := tr("AM") if hour < 12 else tr("PM")
 	var shown := hour % 12
 	if shown == 0:
 		shown = 12
@@ -433,7 +454,7 @@ func _on_leave_review() -> void:
 	if _review_note == null:
 		return
 	if opened != OK:
-		_review_note.text = "Couldn't open the App Store review page."
+		_review_note.text = tr("Couldn't open the App Store review page.")
 		_review_note.visible = true
 	else:
 		_review_note.visible = false
@@ -467,7 +488,7 @@ func _on_restore() -> void:
 func _on_save_backup() -> void:
 	var path := Backup.write_export("user://", Store.snapshot(), AppSettings.snapshot())
 	var device := "iPad" if OS.get_model_name().contains("iPad") else "iPhone"
-	_saved.text = "Saved. Find it in Files → On My %s → %s → Exports." % [device, AppInfo.DISPLAY_NAME]
+	_saved.text = tr("Saved. Find it in Files → On My %s → %s → Exports.") % [device, AppInfo.DISPLAY_NAME]
 	_saved.visible = true
 	if OS.get_name() != "iOS":
 		print(ProjectSettings.globalize_path(path))

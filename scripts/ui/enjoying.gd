@@ -98,14 +98,14 @@ func _fill(node: Control) -> void:
 
 func _show_question() -> void:
 	_clear()
-	_heading("Are you enjoying Clickety?")
+	_heading(tr("Are you enjoying Clickety?"))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	_column.add_child(row)
-	var yes := _button(row, "Yes")
+	var yes := _button(row, tr("Yes"))
 	Palette.paint_action(yes, true)
 	yes.pressed.connect(_on_yes)
-	_button(row, "No").pressed.connect(_open_form)
+	_button(row, tr("No")).pressed.connect(_open_form)
 
 
 func _open_form() -> void:
@@ -116,11 +116,11 @@ func _open_form() -> void:
 
 func _show_form() -> void:
 	_clear()
-	_heading("Send feedback")
+	_heading(tr("Send feedback"))
 	_muted(version_line())
 	_muted(device_line())
 	_note = TextEdit.new()
-	_note.placeholder_text = "What should we change?"
+	_note.placeholder_text = tr("What should we change?")
 	_note.custom_minimum_size = Vector2(0, 150)
 	_note.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
 	_note.focus_mode = Control.FOCUS_CLICK
@@ -134,8 +134,8 @@ func _show_form() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	_column.add_child(row)
-	_button(row, "Not now").pressed.connect(_close)
-	_send = _button(row, "Send")
+	_button(row, tr("Not now")).pressed.connect(_close)
+	_send = _button(row, tr("Send"))
 	Palette.paint_action(_send, true)
 	var dim := AppTheme.card(Palette.current())
 	var dim_color: Color = dim.bg_color
@@ -168,7 +168,7 @@ func _on_send() -> void:
 		return
 	_busy = true
 	_send.disabled = true
-	_set_status("Sending…")
+	_set_status(tr("Sending…"))
 	var payload := {
 		"access_key": AppInfo.WEB3FORMS_ACCESS_KEY,
 		"subject": "Clickety feedback",
@@ -209,13 +209,13 @@ func _fail(http: HTTPRequest) -> void:
 		http.queue_free()
 	if _send != null:
 		_send.disabled = _note == null or _note.text.strip_edges() == ""
-	_set_status("Couldn't send. Check your connection and try again.")
+	_set_status(tr("Couldn't send. Check your connection and try again."))
 
 
 func _show_thanks() -> void:
 	_clear()
-	_heading("Sent. Thank you.")
-	var close := _button(_column, "Close")
+	_heading(tr("Sent. Thank you."))
+	var close := _button(_column, tr("Close"))
 	close.pressed.connect(_close)
 	Palette.paint_action(close, true)
 
@@ -247,6 +247,7 @@ func _button(parent: Container, text: String) -> Button:
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.focus_mode = Control.FOCUS_NONE
 	button.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
+	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	parent.add_child(button)
 	return button
 
@@ -290,7 +291,7 @@ func _close() -> void:
 
 
 static func version_line() -> String:
-	return "Version %s" % str(ProjectSettings.get_setting("application/config/version"))
+	return str(TranslationServer.translate("Version %s")) % str(ProjectSettings.get_setting("application/config/version"))
 
 
 static func device_line() -> String:

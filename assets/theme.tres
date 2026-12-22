@@ -1,11 +1,27 @@
-[gd_resource type="Theme" load_steps=3 format=3]
+[gd_resource type="Theme" load_steps=8 format=3]
 
 [ext_resource type="FontFile" path="res://assets/fonts/AtkinsonHyperlegible-Regular.ttf" id="1_font"]
+
+[sub_resource type="SystemFont" id="SystemFont_jp"]
+font_names = PackedStringArray("Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP")
+
+[sub_resource type="SystemFont" id="SystemFont_tc"]
+font_names = PackedStringArray("PingFang TC", "Heiti TC", "Microsoft JhengHei UI", "Microsoft JhengHei", "Noto Sans CJK TC")
+
+[sub_resource type="SystemFont" id="SystemFont_kr"]
+font_names = PackedStringArray("Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR")
+
+[sub_resource type="SystemFont" id="SystemFont_latin"]
+font_names = PackedStringArray(".AppleSystemUIFont", "SF Pro", "Helvetica Neue", "Segoe UI", "DejaVu Sans", "Liberation Sans")
+
+[sub_resource type="FontVariation" id="FontVariation_main"]
+base_font = ExtResource("1_font")
+fallbacks = Array[Font]([SubResource("SystemFont_jp"), SubResource("SystemFont_tc"), SubResource("SystemFont_kr"), SubResource("SystemFont_latin")])
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_button"]
 
 [resource]
-default_font = ExtResource("1_font")
+default_font = SubResource("FontVariation_main")
 default_font_size = 18
 Button/colors/font_color = Color(0.117647, 0.105882, 0.094118, 1)
 Button/colors/font_disabled_color = Color(0.368627, 0.337255, 0.305882, 1)

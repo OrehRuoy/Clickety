@@ -104,6 +104,7 @@ focus_mode = 0
 action_mode = 0
 alignment = 0
 text = "Repeat every N rows"
+autowrap_mode = 3
 
 [node name="IndependentPreset" type="Button" parent="SafeArea/RootCol/Scroll/Column/Presets"]
 unique_name_in_owner = true
@@ -114,6 +115,7 @@ focus_mode = 0
 action_mode = 0
 alignment = 0
 text = "Independent counter"
+autowrap_mode = 3
 
 [node name="CustomPreset" type="Button" parent="SafeArea/RootCol/Scroll/Column/Presets"]
 unique_name_in_owner = true
@@ -124,6 +126,7 @@ focus_mode = 0
 action_mode = 0
 alignment = 0
 text = "Custom"
+autowrap_mode = 3
 
 [node name="PresetCancel" type="Button" parent="SafeArea/RootCol/Scroll/Column/Presets"]
 unique_name_in_owner = true

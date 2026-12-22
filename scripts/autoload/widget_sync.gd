@@ -87,7 +87,7 @@ func snapshot_for(project: Dictionary) -> Dictionary:
 		"v": 1,
 		"unlocked": Purchase.is_unlocked(),
 		"project": str(project.get("name", "")),
-		"counter": str(main.get("name", "Row")),
+		"counter": str(main.get("name", tr("Row"))),
 		"value": int(main.get("value", 0)),
 		"step": maxi(1, int(main.get("step", 1))),
 		"target": int(project.get("target", 0)),

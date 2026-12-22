@@ -27,6 +27,7 @@ func present(title: String, rows: Array) -> void:
 	DisplayServer.virtual_keyboard_hide()
 	_title.text = title
 	_title.visible = title != ""
+	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_title.add_theme_font_size_override("font_size", 20)
 	_title.add_theme_color_override("font_color", Palette.current()["ink"])
@@ -41,6 +42,7 @@ func present(title: String, rows: Array) -> void:
 		button.custom_minimum_size = Vector2(0, 56)
 		button.focus_mode = Control.FOCUS_NONE
 		button.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
+		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		button.add_theme_font_size_override("font_size", 20)
 		_paint_row(button, action)
 		button.pressed.connect(_pick.bind(action))

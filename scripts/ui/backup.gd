@@ -34,7 +34,7 @@ func _build() -> void:
 	_list.add_theme_constant_override("separation", 8)
 	body.add_child(_list)
 	if OS.get_name() != "iOS":
-		_choice(body, "Choose a file", _on_choose)
+		_choice(body, tr("Choose a file"), _on_choose)
 		_dialog = FileDialog.new()
 		_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
 		_dialog.access = FileDialog.ACCESS_FILESYSTEM
@@ -43,8 +43,8 @@ func _build() -> void:
 		add_child(_dialog)
 	_preview = _label(body, "")
 	_preview.visible = false
-	_add = _choice(body, "Add these projects", _on_add)
-	_replace = _choice(body, "Replace everything", _on_replace_ask)
+	_add = _choice(body, tr("Add these projects"), _on_add)
+	_replace = _choice(body, tr("Replace everything"), _on_replace_ask)
 	_add.disabled = true
 	_replace.disabled = true
 	var sheet := preload("res://scenes/components/sheet.tscn").instantiate()
@@ -61,7 +61,7 @@ func _reload() -> void:
 	var items := Backup.list_files("user://")
 	if items.is_empty():
 		var empty := Label.new()
-		empty.text = "No backup files found yet. Save one from Settings first."
+		empty.text = tr("No backup files found yet. Save one from Settings first.")
 		empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		empty.add_theme_color_override("font_color", Palette.current()["muted"])
 		_list.add_child(empty)
@@ -98,7 +98,7 @@ func _show_parsed(parsed: Dictionary) -> void:
 		_preview.visible = false
 		_add.disabled = true
 		_replace.disabled = true
-		_message.text = "This file isn't a Clickety backup."
+		_message.text = tr("This file isn't a Clickety backup.")
 		_message.visible = true
 		_paint()
 		return
@@ -121,9 +121,9 @@ func _on_add() -> void:
 func _on_replace_ask() -> void:
 	if _selected.is_empty():
 		return
-	_sheet.present("Replace everything?", [
-		{"id": "replace", "text": "Replace everything"},
-		{"id": "cancel", "text": "Cancel"},
+	_sheet.present(tr("Replace everything?"), [
+		{"id": "replace", "text": tr("Replace everything")},
+		{"id": "cancel", "text": tr("Cancel")},
 	])
 
 
@@ -139,7 +139,7 @@ func _done() -> void:
 	_preview.visible = false
 	_add.disabled = true
 	_replace.disabled = true
-	_message.text = "Restored."
+	_message.text = tr("Restored.")
 	_message.visible = true
 	_reload()
 
@@ -159,6 +159,7 @@ func _choice(parent: Container, text: String, handler: Callable) -> Button:
 	button.focus_mode = Control.FOCUS_NONE
 	button.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	button.pressed.connect(handler)
 	parent.add_child(button)
 	_rows.append(button)

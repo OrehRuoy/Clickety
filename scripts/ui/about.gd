@@ -18,7 +18,7 @@ func _ready() -> void:
 	%Privacy.pressed.connect(_on_privacy)
 	%Email.pressed.connect(_on_email)
 	%Name.text = AppInfo.DISPLAY_NAME
-	%Version.text = "Version %s" % str(ProjectSettings.get_setting("application/config/version"))
+	%Version.text = tr("Version %s") % str(ProjectSettings.get_setting("application/config/version"))
 	%Email.text = AppInfo.SUPPORT_EMAIL
 	TouchScroll.protect(%Scroll)
 	get_viewport().size_changed.connect(_fit_column)
@@ -37,7 +37,8 @@ func _paint() -> void:
 
 
 func _on_appearance(key: String) -> void:
-	if key == "theme" or key == "text_size":
+	if key == "theme" or key == "text_size" or key == "locale":
+		%Version.text = tr("Version %s") % str(ProjectSettings.get_setting("application/config/version"))
 		_paint()
 
 

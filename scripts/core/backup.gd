@@ -70,15 +70,15 @@ static func preview(parsed: Dictionary) -> String:
 			var rows = project.get("counters", [])
 			if typeof(rows) == TYPE_ARRAY:
 				counters += rows.size()
-	return "%d projects, %d counters, saved %s" % [list.size(), counters, _saved_day(int(parsed.get("created", 0)))]
+	return str(TranslationServer.translate("%d projects, %d counters, saved %s")) % [list.size(), counters, _saved_day(int(parsed.get("created", 0)))]
 
 
 static func row_label(parsed: Dictionary, file_name: String) -> String:
 	if not bool(parsed.get("ok", false)):
-		return "%s · Not a Clickety backup" % file_name
+		return str(TranslationServer.translate("%s · Not a Clickety backup")) % file_name
 	var projects: Dictionary = parsed.get("projects", {})
 	var list: Array = projects.get("projects", [])
-	return "%s · %d projects" % [_saved_day(int(parsed.get("created", 0))), list.size()]
+	return str(TranslationServer.translate("%s · %d projects")) % [_saved_day(int(parsed.get("created", 0))), list.size()]
 
 
 static func add_projects(current: Dictionary, incoming: Dictionary) -> Dictionary:
@@ -216,15 +216,15 @@ static func _ensure(dir: String) -> void:
 
 
 static func _bad() -> Dictionary:
-	return {"ok": false, "error": BAD, "projects": {}, "settings": {}, "created": 0, "apply_settings": false}
+	return {"ok": false, "error": str(TranslationServer.translate(BAD)), "projects": {}, "settings": {}, "created": 0, "apply_settings": false}
 
 
 static func _saved_day(unix_time: int) -> String:
 	if unix_time <= 0:
-		return "an unknown date"
+		return str(TranslationServer.translate("an unknown date"))
 	var when := _local(unix_time)
 	var month := clampi(int(when.get("month", 1)), 1, 12)
-	return "%s %d" % [_MONTHS[month], int(when.get("day", 1))]
+	return str(TranslationServer.translate("%s %d")) % [TranslationServer.translate(_MONTHS[month]), int(when.get("day", 1))]
 
 
 static func _local(unix_time: int) -> Dictionary:

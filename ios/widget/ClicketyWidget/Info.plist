@@ -3,6 +3,20 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDevelopmentRegion</key><string>en</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>ja</string>
+		<string>de</string>
+		<string>zh-Hant</string>
+		<string>ko</string>
+		<string>sv</string>
+		<string>da</string>
+		<string>nb</string>
+		<string>nl</string>
+		<string>es</string>
+		<string>es-MX</string>
+	</array>
 	<key>CFBundleDisplayName</key><string>Clickety</string>
 	<key>CFBundleExecutable</key><string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key><string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>

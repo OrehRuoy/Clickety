@@ -82,6 +82,7 @@ jobs:
             echo "::error::Network / ads / analytics code is not allowed in Clickety"; exit 1
           fi
           if [ -x tools/release_report.sh ]; then tools/release_report.sh; fi
+          if [ -f tools/check_localization.py ]; then python3 tools/check_localization.py; fi
           echo "Preflight OK"
 
       - name: Headless logic tests
@@ -252,19 +253,27 @@ jobs:
       - name: Patch app signing (BEFORE the widget target exists)
         run: python3 tools/ios/patch_xcode_signing.py build "$APP_PROFILE_NAME"
 
-      - name: Setup Ruby (widget only)
-        if: ${{ hashFiles('ios/widget/ENABLED') != '' }}
+      - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3"
+
+      - name: Install xcodeproj gem
+        run: gem install xcodeproj --no-document
 
       - name: Add widget extension target + check signing (widget only)
         if: ${{ hashFiles('ios/widget/ENABLED') != '' }}
         run: |
           set -euo pipefail
-          gem install xcodeproj --no-document
           ruby tools/ios/add_widget_target.rb "$XCODEPROJ" "${BUNDLE_ID}.widget" "$WIDGET_PROFILE_NAME" "$TEAM_ID" "$APP_GROUP"
+          ruby tools/ios/configure_localizations.rb "$XCODEPROJ"
           ruby tools/ios/check_signing.rb "$XCODEPROJ" "$APP_PROFILE_NAME" "$WIDGET_PROFILE_NAME"
+
+      - name: Configure app localizations (no widget)
+        if: ${{ hashFiles('ios/widget/ENABLED') == '' }}
+        run: |
+          set -euo pipefail
+          ruby tools/ios/configure_localizations.rb "$XCODEPROJ"
 
       - name: Archive and export IPA
         run: |
@@ -298,6 +307,21 @@ jobs:
               || { echo "::error::ClicketyWidget.appex is missing from the IPA"; unzip -l "$IPA" | head -80; exit 1; }
             echo "IPA contains PlugIns/ClicketyWidget.appex"
           fi
+          ipa_list="$(unzip -l "$IPA")"
+          for loc in en ja de zh-Hant ko sv da nb nl es es-MX; do
+            echo "$ipa_list" | grep -qE "Payload/[^/]+\.app/${loc}\.lproj/" \
+              || { echo "::error::Missing app ${loc}.lproj in IPA"; exit 1; }
+            if [ "$WIDGET_ENABLED" = "1" ]; then
+              echo "$ipa_list" | grep -qE "Payload/[^/]+\.app/PlugIns/ClicketyWidget\.appex/${loc}\.lproj/" \
+                || { echo "::error::Missing widget ${loc}.lproj in IPA"; exit 1; }
+            fi
+          done
+          for bad in es-ES es_ES es_MX zh_Hant ru; do
+            if echo "$ipa_list" | grep -qE "/${bad}\.lproj/"; then
+              echo "::error::Unexpected ${bad}.lproj found in IPA"; exit 1
+            fi
+          done
+          echo "All 11 canonical .lproj folders verified in IPA"
           ls -la build/*.ipa
 
       - name: Upload artifact

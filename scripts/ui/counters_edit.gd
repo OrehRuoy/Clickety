@@ -33,8 +33,8 @@ func _ready() -> void:
 	TouchScroll.protect(%Scroll)
 	get_viewport().size_changed.connect(_fit_column)
 	call_deferred("_fit_column")
-	%On.add_item("On step")
-	%On.add_item("On wrap")
+	%On.add_item(tr("On step"))
+	%On.add_item(tr("On wrap"))
 	_paint_add()
 	_project = Store.project_by_id(Store.editing_id)
 	if _project.is_empty():
@@ -61,7 +61,7 @@ func _paint_theme() -> void:
 
 
 func _on_appearance(key: String) -> void:
-	if key != "theme" and key != "text_size":
+	if key != "theme" and key != "text_size" and key != "locale":
 		return
 	_paint_theme()
 	AppTheme.repaint_tree(self)
@@ -80,7 +80,7 @@ func _paint_add() -> void:
 		%Add.remove_child(child)
 		child.free()
 	var locked := not Purchase.is_unlocked()
-	%Add.text = "Unlock" if locked else "+ Add counter"
+	%Add.text = tr("Unlock") if locked else tr("+ Add counter")
 	Mark.show_lock(%Add, locked)
 	Palette.paint_action(%Add, not locked)
 
@@ -141,9 +141,12 @@ func _row(counter: Dictionary) -> HBoxContainer:
 	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	title.add_theme_font_size_override("font_size", 20)
 	title.add_theme_color_override("font_color", palette["ink"])
-	title.text = "%s  %d" % [str(counter.get("name", "Counter")), int(counter.get("value", 0))]
+	title.clip_text = true
+	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	title.text = "%s  %d" % [str(counter.get("name", tr("Counter"))), int(counter.get("value", 0))]
 	var rule := Label.new()
 	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rule.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	rule.add_theme_font_size_override("font_size", 15)
 	rule.add_theme_color_override("font_color", palette["muted"])
 	rule.text = _rule(counter)
@@ -169,8 +172,9 @@ func _row(counter: Dictionary) -> HBoxContainer:
 	row.add_child(button)
 	if str(counter.get("role", "")) != "main":
 		var remove := Button.new()
-		remove.text = "Delete"
-		remove.custom_minimum_size = Vector2(88, 56)
+		remove.text = tr("Delete")
+		remove.custom_minimum_size = Vector2(76, 56)
+		remove.size_flags_horizontal = Control.SIZE_SHRINK_END
 		remove.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		remove.focus_mode = Control.FOCUS_NONE
 		remove.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
@@ -213,20 +217,20 @@ func _rule(counter: Dictionary) -> String:
 	var start := int(counter.get("start", 0))
 	var reset_at := int(counter.get("reset_at", 0))
 	if typeof(link) != TYPE_DICTIONARY or str(link.get("to", "")) == "":
-		return "independent · %d–%d" % [start, reset_at] if reset_at > 0 else "independent"
+		return (tr("independent · %d–%d") % [start, reset_at]) if reset_at > 0 else tr("independent")
 	var target := _name_of(str(link.get("to", "")))
 	if str(link.get("on", "")) == "wrap":
-		return "counts wraps of %s" % target
+		return tr("counts wraps of %s") % target
 	if reset_at > 0:
-		return "follows %s, %d–%d" % [target, start, reset_at]
-	return "follows %s" % target
+		return tr("follows %s, %d–%d") % [target, start, reset_at]
+	return tr("follows %s") % target
 
 
 func _name_of(counter_id: String) -> String:
 	for counter in _project.get("counters", []):
 		if typeof(counter) == TYPE_DICTIONARY and str(counter.get("id", "")) == counter_id:
-			return str(counter.get("name", "Counter"))
-	return "Counter"
+			return str(counter.get("name", tr("Counter")))
+	return tr("Counter")
 
 
 func _on_add() -> void:
@@ -243,25 +247,25 @@ func _on_add() -> void:
 func _open_repeat() -> void:
 	_mode = "repeat"
 	_editing_id = ""
-	_show_form("Repeat every N rows")
+	_show_form(tr("Repeat every N rows"))
 
 
 func _open_independent() -> void:
 	_mode = "independent"
 	_editing_id = ""
-	_show_form("Independent counter")
+	_show_form(tr("Independent counter"))
 
 
 func _open_custom() -> void:
 	_mode = "custom"
 	_editing_id = ""
-	_show_form("Custom")
+	_show_form(tr("Custom"))
 
 
 func _open_edit(counter_id: String) -> void:
 	_mode = "edit"
 	_editing_id = counter_id
-	_show_form("Edit counter")
+	_show_form(tr("Edit counter"))
 	var counter := _counter(counter_id)
 	_loading = true
 	%Name.text = str(counter.get("name", ""))
@@ -315,14 +319,14 @@ func _show_form(title: String) -> void:
 
 func _fill_follows(selected_id: String) -> void:
 	%Follows.clear()
-	%Follows.add_item("Follows: none")
+	%Follows.add_item(tr("Follows: none"))
 	%Follows.set_item_metadata(0, "")
 	var pick := 0
 	for counter in _ordered(_project):
 		var id := str(counter.get("id", ""))
 		if id == _editing_id:
 			continue
-		%Follows.add_item("Follows: %s" % str(counter.get("name", "Counter")))
+		%Follows.add_item(tr("Follows: %s") % str(counter.get("name", tr("Counter"))))
 		var item: int = %Follows.item_count - 1
 		%Follows.set_item_metadata(item, id)
 		if id == selected_id:
@@ -367,10 +371,10 @@ func _refresh_form() -> void:
 	if _mode == "repeat":
 		var n := _number(%N.text)
 		if n < 2 or n > 200:
-			message = "Use a number from 2 to 200."
+			message = tr("Use a number from 2 to 200.")
 	elif _mode == "independent" or _mode == "custom" or _mode == "edit":
 		if str(%Name.text).strip_edges() == "":
-			message = "Give this counter a name."
+			message = tr("Give this counter a name.")
 		elif _mode != "independent":
 			message = _plain(Store.check_counter(Store.editing_id, _draft(), _editing_id))
 	%Error.text = message
@@ -452,9 +456,9 @@ func _on_save() -> void:
 
 func _ask_delete(counter_id: String) -> void:
 	_delete_id = counter_id
-	%Sheet.present("Delete %s?" % _name_of(counter_id), [
-		{"id": "delete", "text": "Delete counter"},
-		{"id": "cancel", "text": "Cancel"},
+	%Sheet.present(tr("Delete %s?") % _name_of(counter_id), [
+		{"id": "delete", "text": tr("Delete counter")},
+		{"id": "cancel", "text": tr("Cancel")},
 	])
 
 
@@ -471,17 +475,17 @@ func _plain(errors: Array) -> String:
 	for raw in errors:
 		var text := str(raw)
 		if text.begins_with("self-link"):
-			lines.append("A counter can't follow itself.")
+			lines.append(tr("A counter can't follow itself."))
 		elif text.begins_with("missing"):
-			lines.append("That counter no longer exists.")
+			lines.append(tr("That counter no longer exists."))
 		elif text.begins_with("wrap-link"):
-			lines.append("A wrap can only follow a counter that wraps.")
+			lines.append(tr("A wrap can only follow a counter that wraps."))
 		elif text == "loop":
-			lines.append("These links go in a circle.")
+			lines.append(tr("These links go in a circle."))
 		elif text.begins_with("reset_range"):
-			lines.append("Wraps at must be greater than Start.")
+			lines.append(tr("Wraps at must be greater than Start."))
 		elif text == "n":
-			lines.append("Use a number from 2 to 200.")
+			lines.append(tr("Use a number from 2 to 200."))
 		elif text != "":
 			lines.append(text)
 	return "\n".join(lines)

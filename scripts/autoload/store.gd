@@ -24,7 +24,7 @@ func _ready() -> void:
 	if OS.is_debug_build():
 		print("Clickety data: ", ProjectSettings.globalize_path(DATA_DIR))
 	if projects().is_empty():
-		create_project("My project", "knit")
+		create_project(tr("My project"), "knit")
 	_prune_deleted()
 	AppSettings.seed_rows(ReviewGate.rows_from_projects(_data.get("projects", [])))
 	merge_widget_pending()
@@ -126,7 +126,7 @@ func delete_project(id: String) -> void:
 	_write_deleted_copy(removed)
 	_data["projects"] = kept
 	if kept.is_empty():
-		var fresh := Schema.new_project("My project", "knit")
+		var fresh := Schema.new_project(tr("My project"), "knit")
 		kept.append(fresh)
 		_data["projects"] = kept
 		_data["active_project_id"] = str(fresh["id"])
@@ -201,13 +201,13 @@ func add_repeat_pair(project_id: String, n: int) -> Array:
 	var main := _main_counter(project)
 	if main.is_empty():
 		return ["missing project"]
-	var pattern := Schema.new_counter("Pattern row", "extra")
+	var pattern := Schema.new_counter(tr("Pattern row"), "extra")
 	pattern["start"] = 1
 	pattern["value"] = 1
 	pattern["reset_at"] = n
 	pattern["link"] = {"to": str(main.get("id", "")), "on": "step"}
 	pattern["color_idx"] = _next_color(project)
-	var repeats := Schema.new_counter("Repeats", "extra")
+	var repeats := Schema.new_counter(tr("Repeats"), "extra")
 	repeats["link"] = {"to": str(pattern.get("id", "")), "on": "wrap"}
 	repeats["color_idx"] = int(pattern["color_idx"]) + 1
 	return _commit_counters(project, _counters_of(project) + [pattern, repeats])
@@ -314,8 +314,8 @@ func elapsed_text(project: Dictionary) -> String:
 	var hours := int(total / 3600)
 	var minutes := int((total % 3600) / 60)
 	if hours > 0:
-		return "%d h %d m" % [hours, minutes]
-	return "%d m" % minutes
+		return tr("%d h %d m") % [hours, minutes]
+	return tr("%d m") % minutes
 
 
 func load_sample() -> void:
@@ -521,7 +521,7 @@ func _raise_alerts(project: Dictionary, result: Dictionary) -> void:
 	for alert in hits:
 		var text := str(alert.get("text", "")).strip_edges()
 		if text == "":
-			text = "Row alert"
+			text = tr("Row alert")
 		texts.append(text)
 	_pending_alert_texts.append_array(texts)
 	mark_dirty()
@@ -671,9 +671,9 @@ func _prepare_counter(counter: Dictionary, role: String, color_idx: int) -> Dict
 	var out: Dictionary = counter.duplicate(true)
 	if str(out.get("id", "")) == "":
 		out["id"] = Schema.new_id()
-	out["name"] = str(out.get("name", "Counter")).substr(0, 40)
+	out["name"] = str(out.get("name", tr("Counter"))).substr(0, 40)
 	if str(out["name"]) == "":
-		out["name"] = "Counter"
+		out["name"] = tr("Counter")
 	out["role"] = role if role == "main" else "extra"
 	out["start"] = int(out.get("start", 0))
 	out["step"] = maxi(1, int(out.get("step", 1)))

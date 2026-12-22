@@ -94,8 +94,9 @@ static func paint_back(button: Button) -> void:
 	button.flat = false
 	button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	if button.text == "Back":
-		button.text = "← Back"
+	var back_label := "← %s" % TranslationServer.translate("Back")
+	if button.text == "Back" or button.text.begins_with("← "):
+		button.text = back_label
 
 
 static func danger() -> Color:

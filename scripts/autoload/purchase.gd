@@ -177,7 +177,7 @@ func buy() -> void:
 	if OS.is_debug_build():
 		_fake_grant()
 		return
-	_fail("No connection to the App Store. Check your network and try again.")
+	_fail(tr("No connection to the App Store. Check your network and try again."))
 
 
 func restore() -> void:
@@ -190,7 +190,7 @@ func restore() -> void:
 	if OS.is_debug_build():
 		_fake_grant()
 		return
-	_fail("No connection to the App Store. Check your network and try again.")
+	_fail(tr("No connection to the App Store. Check your network and try again."))
 
 
 func message_for(plugin_text: String) -> String:
@@ -198,10 +198,10 @@ func message_for(plugin_text: String) -> String:
 	if text == "" or text == "Purchase cancelled.":
 		return ""
 	if text == "Waiting for approval.":
-		return "Waiting for approval (Ask to Buy). It unlocks by itself once approved."
+		return tr("Waiting for approval (Ask to Buy). It unlocks by itself once approved.")
 	if text == "Nothing to restore.":
-		return "No previous unlock found for this Apple ID."
-	return "Purchase didn't go through. You weren't charged.\n%s" % text
+		return tr("No previous unlock found for this Apple ID.")
+	return tr("Purchase didn't go through. You weren't charged.\n%s") % text
 
 
 func reload_cache() -> void:

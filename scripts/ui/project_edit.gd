@@ -177,8 +177,8 @@ func _paint_counts() -> void:
 		return
 	var counters := _project.get("counters", []) as Array
 	var alerts := _project.get("alerts", []) as Array
-	%Counters.text = "Counters (%d)  ›" % counters.size()
-	%RowAlerts.text = "Row alerts (%d)  ›" % alerts.size()
+	%Counters.text = tr("Counters (%d)  ›") % counters.size()
+	%RowAlerts.text = tr("Row alerts (%d)  ›") % alerts.size()
 
 
 func _paint_craft() -> void:
@@ -201,9 +201,9 @@ func _paint_timer() -> void:
 	var since := int(timer.get("running_since", 0))
 	if since > 0:
 		total += maxi(0, int(Time.get_unix_time_from_system()) - since)
-		%TimerRun.text = "Pause · %s" % _live_elapsed(total)
+		%TimerRun.text = tr("Pause · %s") % _live_elapsed(total)
 	else:
-		%TimerRun.text = "Start · %s" % _live_elapsed(total)
+		%TimerRun.text = tr("Start · %s") % _live_elapsed(total)
 
 
 func _live_elapsed(total: int) -> String:
@@ -216,17 +216,20 @@ func _live_elapsed(total: int) -> String:
 
 
 func _paint_archive() -> void:
-	%Archive.text = "Unarchive" if bool(_project.get("archived", false)) else "Archive"
+	%Archive.text = tr("Unarchive") if bool(_project.get("archived", false)) else tr("Archive")
 
 
 func _on_appearance(key: String) -> void:
-	if key != "theme" and key != "text_size":
+	if key != "theme" and key != "text_size" and key != "locale":
 		return
 	%Background.color = Palette.current()["bg"]
 	AppTheme.repaint_tree(self)
 	_paint_static()
 	if not _project.is_empty():
 		_paint_craft()
+		_paint_timer()
+		_paint_archive()
+		_paint_counts()
 		_paint_history()
 
 
@@ -237,7 +240,7 @@ func _paint_history() -> void:
 	var lines := HistoryFormat.lines(_project, 200)
 	if lines.is_empty():
 		var empty := Label.new()
-		empty.text = "No rows yet"
+		empty.text = tr("No rows yet")
 		empty.add_theme_font_size_override("font_size", 18)
 		empty.add_theme_color_override("font_color", Palette.current()["muted"])
 		%History.add_child(empty)
@@ -252,16 +255,16 @@ func _paint_history() -> void:
 
 
 func _on_reset() -> void:
-	%Sheet.present("Reset the main counter to its start?", [
-		{"id": "reset", "text": "Reset main counter"},
-		{"id": "cancel", "text": "Cancel"},
+	%Sheet.present(tr("Reset the main counter to its start?"), [
+		{"id": "reset", "text": tr("Reset main counter")},
+		{"id": "cancel", "text": tr("Cancel")},
 	])
 
 
 func _on_delete() -> void:
-	%Sheet.present("This removes the project from the app. A copy is kept in Backups for 30 days.", [
-		{"id": "delete", "text": "Delete project"},
-		{"id": "cancel", "text": "Cancel"},
+	%Sheet.present(tr("This removes the project from the app. A copy is kept in Backups for 30 days."), [
+		{"id": "delete", "text": tr("Delete project")},
+		{"id": "cancel", "text": tr("Cancel")},
 	])
 
 
@@ -305,7 +308,7 @@ func _on_back() -> void:
 	if Store.creating_project:
 		Store.creating_project = false
 		var untouched := not _touched \
-			and str(_project.get("name", "")) == "Project" \
+			and (str(_project.get("name", "")) == "Project" or str(_project.get("name", "")) == tr("Project")) \
 			and str(_project.get("notes", "")) == "" \
 			and int(_project.get("target", 0)) == 0 \
 			and (_project.get("history", []) as Array).is_empty()

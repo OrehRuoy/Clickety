@@ -102,6 +102,7 @@ theme_override_font_sizes/font_size = 18
 focus_mode = 0
 action_mode = 0
 text = "Knit"
+autowrap_mode = 3
 
 [node name="Crochet" type="Button" parent="SafeArea/RootCol/Scroll/Column/Craft"]
 unique_name_in_owner = true
@@ -112,6 +113,7 @@ theme_override_font_sizes/font_size = 18
 focus_mode = 0
 action_mode = 0
 text = "Crochet"
+autowrap_mode = 3
 
 [node name="TargetLabel" type="Label" parent="SafeArea/RootCol/Scroll/Column"]
 unique_name_in_owner = true
@@ -172,6 +174,7 @@ theme_override_font_sizes/font_size = 18
 focus_mode = 0
 action_mode = 0
 text = "Show timer"
+autowrap_mode = 3
 
 [node name="TimerRun" type="Button" parent="SafeArea/RootCol/Scroll/Column"]
 unique_name_in_owner = true
@@ -182,6 +185,7 @@ theme_override_font_sizes/font_size = 18
 focus_mode = 0
 action_mode = 0
 text = "Start"
+autowrap_mode = 3
 
 [node name="ToolsLabel" type="Label" parent="SafeArea/RootCol/Scroll/Column"]
 unique_name_in_owner = true
@@ -198,6 +202,7 @@ focus_mode = 0
 action_mode = 0
 alignment = 0
 text = "Counters ›"
+autowrap_mode = 3
 
 [node name="RowAlerts" type="Button" parent="SafeArea/RootCol/Scroll/Column"]
 unique_name_in_owner = true
@@ -208,6 +213,7 @@ focus_mode = 0
 action_mode = 0
 alignment = 0
 text = "Row alerts ›"
+autowrap_mode = 3
 
 [node name="HistoryLabel" type="Label" parent="SafeArea/RootCol/Scroll/Column"]
 unique_name_in_owner = true
@@ -234,6 +240,7 @@ theme_override_font_sizes/font_size = 18
 focus_mode = 0
 action_mode = 0
 text = "Reset main counter..."
+autowrap_mode = 3
 
 [node name="Archive" type="Button" parent="SafeArea/RootCol/Scroll/Column"]
 unique_name_in_owner = true
@@ -243,6 +250,7 @@ theme_override_font_sizes/font_size = 18
 focus_mode = 0
 action_mode = 0
 text = "Archive"
+autowrap_mode = 3
 
 [node name="DangerSpacer" type="Control" parent="SafeArea/RootCol/Scroll/Column"]
 custom_minimum_size = Vector2(0, 8)
@@ -257,6 +265,7 @@ theme_override_font_sizes/font_size = 18
 focus_mode = 0
 action_mode = 0
 text = "Delete project..."
+autowrap_mode = 3
 
 [node name="Sheet" parent="." instance=ExtResource("3_sheet")]
 unique_name_in_owner = true

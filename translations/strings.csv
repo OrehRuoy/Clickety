@@ -1,0 +1,258 @@
+keys,en,ja,de,zh_Hant,ko,sv,da,nb,nl,es_ES,es_MX
+Back,Back,戻る,Zurück,返回,뒤로,Tillbaka,Tilbage,Tilbake,Terug,Atrás,Atrás
+Cancel,Cancel,キャンセル,Abbrechen,取消,취소,Avbryt,Annuller,Avbryt,Annuleren,Cancelar,Cancelar
+Save,Save,保存,Speichern,儲存,저장,Spara,Gem,Lagre,Opslaan,Guardar,Guardar
+Delete,Delete,削除,Löschen,刪除,삭제,Ta bort,Slet,Slett,Verwijderen,Eliminar,Eliminar
+Edit,Edit,編集,Bearbeiten,編輯,편집,Redigera,Rediger,Rediger,Bewerken,Editar,Editar
+Close,Close,閉じる,Schließen,關閉,닫기,Stäng,Luk,Lukk,Sluiten,Cerrar,Cerrar
+Done,Done,完了,Fertig,完成,완료,Klar,Færdig,Ferdig,Klaar,Hecho,Listo
+Got it,Got it,OK,Verstanden,知道了,확인,Uppfattat,Forstået,Skjønner,Begrepen,Entendido,Entendido
+Yes,Yes,はい,Ja,是,예,Ja,Ja,Ja,Ja,Sí,Sí
+No,No,いいえ,Nein,否,아니요,Nej,Nej,Nei,Nee,No,No
+Not now,Not now,あとで,Jetzt nicht,稍後,나중에,Inte nu,Ikke nu,Ikke nå,Niet nu,Ahora no,Ahora no
+Send,Send,送信,Senden,傳送,보내기,Skicka,Send,Send,Verzenden,Enviar,Enviar
+Sending…,Sending…,送信中…,Wird gesendet…,傳送中…,보내는 중…,Skickar…,Sender…,Sender…,Verzenden…,Enviando…,Enviando…
+Menu,Menu,メニュー,Menü,選單,메뉴,Meny,Menu,Meny,Menu,Menú,Menú
+Settings,Settings,設定,Einstellungen,設定,설정,Inställningar,Indstillinger,Innstillinger,Instellingen,Ajustes,Configuración
+About,About,このアプリについて,Über,關於,정보,Om,Om,Om,Over,Acerca de,Acerca de
+My project,My project,マイプロジェクト,Mein Projekt,我的作品,내 프로젝트,Mitt projekt,Mit projekt,Mitt prosjekt,Mijn project,Mi proyecto,Mi proyecto
+Project,Project,プロジェクト,Projekt,作品,프로젝트,Projekt,Projekt,Prosjekt,Project,Proyecto,Proyecto
+Your project,Your project,あなたのプロジェクト,Dein Projekt,你的作品,내 프로젝트,Ditt projekt,Dit projekt,Prosjektet ditt,Je project,Tu proyecto,Tu proyecto
+Row,Row,段,Reihe,段,단,Varv,Pind,Omgang,Toer,Vuelta,Vuelta
+Counter,Counter,カウンター,Zähler,計數器,카운터,Räknare,Tæller,Teller,Teller,Contador,Contador
+Pattern row,Pattern row,模様の段,Musterreihe,花樣段,무늬 단,Mönstervarv,Mønsterpind,Mønsteromgang,Patroontoer,Vuelta de motivo,Vuelta del patrón
+Repeats,Repeats,繰り返し,Wiederholungen,重複次數,반복,Upprepningar,Gentagelser,Gjentakelser,Herhalingen,Repeticiones,Repeticiones
+Stitches,Stitches,目数,Maschen,針目,코,Maskor,Masker,Masker,Steken,Puntos,Puntos
+Knit,Knit,棒針編み,Stricken,棒針編織,대바늘,Stickning,Strikning,Strikking,Breien,Punto,Tejido
+Crochet,Crochet,かぎ針編み,Häkeln,鉤針編織,코바늘,Virkning,Hækling,Hekling,Haken,Ganchillo,Crochet
+%s  ·  edit,%s  ·  edit,%s · 編集,%s · bearbeiten,%s · 編輯,%s · 편집,%s · ändra,%s · rediger,%s · rediger,%s · bewerken,%s · editar,%s · editar
+Counting: %s  ·  Back to %s,Counting: %s  ·  Back to %s,カウント中: %s · %sに戻る,Zählt: %s · Zurück zu %s,計數中：%s · 返回%s,세기: %s · %s로 돌아가기,Räknar: %s · Tillbaka till %s,Tæller: %s · Tilbage til %s,Teller: %s · Tilbake til %s,Telt: %s · Terug naar %s,Contando: %s · Volver a %s,Contando: %s · Volver a %s
+of %d,of %d,/ %d,von %d,/ %d,/ %d,av %d,af %d,av %d,van %d,de %d,de %d
+of %d · Done!,of %d · Done!,/ %d · 完了！,von %d · Fertig!,/ %d · 完成！,/ %d · 완료!,av %d · Klar!,af %d · Færdig!,av %d · Ferdig!,van %d · Klaar!,de %d · ¡Listo!,de %d · ¡Listo!
+Tap anywhere to count,Tap anywhere to count,画面をタップしてカウント,Zum Zählen beliebig tippen,點按任意處計數,아무 곳이나 탭해 세기,Tryck var som helst för att räkna,Tryk hvor som helst for at tælle,Trykk hvor som helst for å telle,Tik ergens om te tellen,Toca en cualquier lugar para contar,Toca en cualquier lugar para contar
+Locked — hold the padlock to unlock,Locked — hold the padlock to unlock,ロック中 — 鍵を長押しで解除,Gesperrt — Schloss gedrückt halten,已鎖定 — 長按鎖頭解鎖,잠김 — 자물쇠를 길게 눌러 해제,Låst — håll in låset för att låsa upp,Låst — hold hængelåsen for at låse op,Låst — hold låsen for å låse opp,Vergrendeld — houd het slot ingedrukt,Bloqueado — mantén el candado para desbloquear,Bloqueado — mantén el candado para desbloquear
+Undo,Undo,戻す,Zurück,復原,실행 취소,Ångra,Fortryd,Angre,Herstel,Deshacer,Deshacer
+"Add one to %s, now %s","Add one to %s, now %s",%sに1段追加、現在 %s,"Eins zu %s hinzufügen, jetzt %s",%s 加一，目前 %s,"%s에 1 더하기, 현재 %s","Lägg till ett på %s, nu %s","Læg én til %s, nu %s","Legg til én på %s, nå %s","Tel één bij %s op, nu %s","Sumar uno a %s, ahora %s","Sumar uno a %s, ahora %s"
+Subtract one,Subtract one,1減らす,Eins abziehen,減一,1 빼기,Dra bort ett,Træk én fra,Trekk fra én,Trek één af,Restar uno,Restar uno
+Set %s,Set %s,%sを設定,%s festlegen,設定%s,%s 설정,Ange %s,Sæt %s,Sett %s,%s instellen,Ajustar %s,Ajustar %s
+Set count...,Set count...,数値を直接入力…,Zählerstand setzen…,設定計數…,숫자 직접 입력…,Ange antal…,Sæt tal…,Sett antall…,Aantal instellen…,Fijar cuenta…,Fijar conteo…
+Project details,Project details,プロジェクト詳細,Projektdetails,作品詳細資訊,프로젝트 세부정보,Projektdetaljer,Projektdetaljer,Prosjektdetaljer,Projectdetails,Detalles del proyecto,Detalles del proyecto
+Restore purchases,Restore purchases,購入を復元,Käufe wiederherstellen,回復購買,구매 복원,Återställ köp,Gendan køb,Gjenopprett kjøp,Aankopen herstellen,Restaurar compras,Restaurar compras
++%d more,+%d more,他 +%d,+%d weitere,另外 +%d,+%d개 더,+%d till,+%d mere,+%d til,+%d meer,+%d más,+%d más
+%s %d done,%s %d done,%s %d回 完了,%s %d fertig,%s 已完成 %d,%s %d 완료,%s %d klart,%s %d færdig,%s %d ferdig,%s %d klaar,%s %d completado,%s %d completado
+Projects,Projects,プロジェクト,Projekte,作品,프로젝트,Projekt,Projekter,Prosjekter,Projecten,Proyectos,Proyectos
++ New project,+ New project,+ 新しいプロジェクト,+ Neues Projekt,+ 新增作品,+ 새 프로젝트,+ Nytt projekt,+ Nyt projekt,+ Nytt prosjekt,+ Nieuw project,+ Nuevo proyecto,+ Nuevo proyecto
+No active projects yet,No active projects yet,進行中のプロジェクトはありません,Noch keine aktiven Projekte,目前沒有進行中的作品,진행 중인 프로젝트가 없습니다,Inga aktiva projekt ännu,Ingen aktive projekter endnu,Ingen aktive prosjekter ennå,Nog geen actieve projecten,Aún no hay proyectos activos,Aún no hay proyectos activos
+Active,Active,使用中,Aktiv,使用中,사용 중,Aktivt,Aktivt,Aktivt,Actief,Activo,Activo
+%s · last worked %s,%s · last worked %s,%s · 最終更新 %s,%s · zuletzt %s,%s · 上次編織 %s,%s · 최근 %s,%s · senast %s,%s · sidst %s,%s · sist %s,%s · laatst %s,%s · último %s,%s · último %s
+Archived (%d),Archived (%d),アーカイブ (%d),Archiviert (%d),已封存 (%d),보관됨 (%d),Arkiverade (%d),Arkiverede (%d),Arkivert (%d),Gearchiveerd (%d),Archivados (%d),Archivados (%d)
+Archived,Archived,アーカイブ,Archiviert,已封存,보관됨,Arkiverade,Arkiverede,Arkivert,Gearchiveerd,Archivados,Archivados
+Edit %s,Edit %s,%sを編集,%s bearbeiten,編輯%s,%s 편집,Redigera %s,Rediger %s,Rediger %s,%s bewerken,Editar %s,Editar %s
+Pretend unlocked,Pretend unlocked,ロック解除をシミュレート,Entsperrt simulieren,模擬已解鎖,잠금 해제 시뮬레이션,Simulera upplåst,Simuler ulåst,Simuler ulåst,Ontgrendeld simuleren,Simular desbloqueado,Simular desbloqueado
+Load sample data,Load sample data,サンプルを読み込む,Beispieldaten laden,載入範例資料,샘플 데이터 불러오기,Ladda exempeldata,Indlæs eksempeldata,Last inn eksempeldata,Voorbeeldgegevens laden,Cargar datos de ejemplo,Cargar datos de ejemplo
+Name,Name,名前,Name,名稱,이름,Namn,Navn,Navn,Naam,Nombre,Nombre
+Project name,Project name,プロジェクト名,Projektname,作品名稱,프로젝트 이름,Projektnamn,Projektnavn,Prosjektnavn,Projectnaam,Nombre del proyecto,Nombre del proyecto
+Target rows,Target rows,目標の段数,Zielreihen,目標段數,목표 단수,Målvarv,Målpinde,Målomganger,Doeltoeren,Vueltas objetivo,Vueltas objetivo
+Notes,Notes,メモ,Notizen,備註,메모,Anteckningar,Noter,Notater,Notities,Notas,Notas
+No notes yet,No notes yet,メモはまだありません,Noch keine Notizen,尚無備註,아직 메모가 없습니다,Inga anteckningar ännu,Ingen noter endnu,Ingen notater ennå,Nog geen notities,Aún no hay notas,Aún no hay notas
+Show timer,Show timer,タイマーを表示,Timer anzeigen,顯示計時器,타이머 표시,Visa timer,Vis timer,Vis tidtaker,Timer tonen,Mostrar temporizador,Mostrar temporizador
+Pause · %s,Pause · %s,一時停止 · %s,Pause · %s,暫停 · %s,일시정지 · %s,Pausa · %s,Pause · %s,Pause · %s,Pauze · %s,Pausar · %s,Pausar · %s
+Start · %s,Start · %s,開始 · %s,Start · %s,開始 · %s,시작 · %s,Starta · %s,Start · %s,Start · %s,Start · %s,Iniciar · %s,Iniciar · %s
+Start,Start,開始,Start,開始,시작,Starta,Start,Start,Start,Iniciar,Iniciar
+Tools,Tools,ツール,Werkzeuge,工具,도구,Verktyg,Værktøj,Verktøy,Hulpmiddelen,Herramientas,Herramientas
+Counters (%d)  ›,Counters (%d)  ›,カウンター (%d)  ›,Zähler (%d)  ›,計數器 (%d)  ›,카운터 (%d)  ›,Räknare (%d)  ›,Tællere (%d)  ›,Tellere (%d)  ›,Tellers (%d)  ›,Contadores (%d)  ›,Contadores (%d)  ›
+Counters ›,Counters ›,カウンター ›,Zähler ›,計數器 ›,카운터 ›,Räknare ›,Tællere ›,Tellere ›,Tellers ›,Contadores ›,Contadores ›
+Row alerts (%d)  ›,Row alerts (%d)  ›,段アラート (%d)  ›,Reihenalarme (%d)  ›,段數提醒 (%d)  ›,단 알림 (%d)  ›,Varvpåminnelser (%d)  ›,Pindealarmer (%d)  ›,Omgangsvarsler (%d)  ›,Toerwaarschuwingen (%d)  ›,Avisos de vuelta (%d)  ›,Alertas de vuelta (%d)  ›
+Row alerts ›,Row alerts ›,段アラート ›,Reihenalarme ›,段數提醒 ›,단 알림 ›,Varvpåminnelser ›,Pindealarmer ›,Omgangsvarsler ›,Toerwaarschuwingen ›,Avisos de vuelta ›,Alertas de vuelta ›
+History,History,履歴,Verlauf,紀錄,기록,Historik,Historik,Historikk,Geschiedenis,Historial,Historial
+No rows yet,No rows yet,記録はまだありません,Noch keine Reihen,尚無紀錄,아직 기록이 없습니다,Inga varv ännu,Ingen pinde endnu,Ingen omganger ennå,Nog geen toeren,Aún no hay vueltas,Aún no hay vueltas
+Manage,Manage,管理,Verwalten,管理,관리,Hantera,Administrer,Administrer,Beheren,Gestionar,Administrar
+Reset main counter...,Reset main counter...,メインをリセット…,Hauptzähler zurücksetzen…,重設主計數器…,기본 카운터 초기화…,Nollställ huvudräknare…,Nulstil hovedtæller…,Nullstill hovedteller…,Hoofdteller resetten…,Reiniciar contador principal…,Reiniciar contador principal…
+Reset main counter,Reset main counter,メインをリセット,Hauptzähler zurücksetzen,重設主計數器,기본 카운터 초기화,Nollställ huvudräknare,Nulstil hovedtæller,Nullstill hovedteller,Hoofdteller resetten,Reiniciar contador principal,Reiniciar contador principal
+Reset the main counter to its start?,Reset the main counter to its start?,メインカウンターを最初の値に戻しますか？,Hauptzähler auf den Startwert zurücksetzen?,要將主計數器重設回起始值嗎？,기본 카운터를 시작 값으로 초기화할까요?,Nollställa huvudräknaren till startvärdet?,Nulstil hovedtælleren til startværdien?,Nullstille hovedtelleren til startverdien?,De hoofdteller terugzetten naar de startwaarde?,¿Reiniciar el contador principal a su inicio?,¿Reiniciar el contador principal a su inicio?
+Archive,Archive,アーカイブ,Archivieren,封存,보관,Arkivera,Arkiver,Arkiver,Archiveren,Archivar,Archivar
+Unarchive,Unarchive,アーカイブ解除,Aus Archiv holen,取消封存,보관 해제,Avarkivera,Fjern fra arkiv,Hent fra arkiv,Uit archief halen,Desarchivar,Desarchivar
+Delete project...,Delete project...,プロジェクトを削除…,Projekt löschen…,刪除作品…,프로젝트 삭제…,Ta bort projekt…,Slet projekt…,Slett prosjekt…,Project verwijderen…,Eliminar proyecto…,Eliminar proyecto…
+Delete project,Delete project,プロジェクトを削除,Projekt löschen,刪除作品,프로젝트 삭제,Ta bort projekt,Slet projekt,Slett prosjekt,Project verwijderen,Eliminar proyecto,Eliminar proyecto
+This removes the project from the app. A copy is kept in Backups for 30 days.,This removes the project from the app. A copy is kept in Backups for 30 days.,アプリからこのプロジェクトを削除します。バックアップに30日間コピーが残ります。,Das Projekt wird aus der App entfernt. Eine Kopie bleibt 30 Tage in den Backups.,這會從 App 中移除此作品，備份資料夾會保留 30 天。,이 프로젝트가 앱에서 삭제됩니다. 백업에 30일간 사본이 보관됩니다.,Detta tar bort projektet från appen. En kopia sparas i Säkerhetskopior i 30 dagar.,Dette fjerner projektet fra appen. En kopi gemmes i Sikkerhedskopier i 30 dage.,Dette fjerner prosjektet fra appen. En kopi beholdes i Sikkerhetskopier i 30 dager.,Dit verwijdert het project uit de app. Een kopie blijft 30 dagen bewaard in Back-ups.,Esto elimina el proyecto de la app. Se guarda una copia en Copias durante 30 días.,Esto elimina el proyecto de la app. Se guarda una copia en Respaldos durante 30 días.
+Counters,Counters,カウンター,Zähler,計數器,카운터,Räknare,Tællere,Tellere,Tellers,Contadores,Contadores
++ Add counter,+ Add counter,+ カウンターを追加,+ Zähler hinzufügen,+ 新增計數器,+ 카운터 추가,+ Lägg till räknare,+ Tilføj tæller,+ Legg til teller,+ Teller toevoegen,+ Añadir contador,+ Agregar contador
+independent · %d–%d,independent · %d–%d,独立 · %d–%d,unabhängig · %d–%d,獨立 · %d–%d,독립 · %d–%d,fristående · %d–%d,uafhængig · %d–%d,uavhengig · %d–%d,zelfstandig · %d–%d,independiente · %d–%d,independiente · %d–%d
+independent,independent,独立,unabhängig,獨立,독립,fristående,uafhængig,uavhengig,zelfstandig,independiente,independiente
+counts wraps of %s,counts wraps of %s,%sの周回をカウント,zählt Durchgänge von %s,計算 %s 的循環,%s 반복 횟수 세기,räknar varv av %s,tæller gentagelser af %s,teller runder av %s,telt rondes van %s,cuenta ciclos de %s,cuenta ciclos de %s
+"follows %s, %d–%d","follows %s, %d–%d",%sに連動 (%d–%d),"folgt %s, %d–%d",跟隨 %s，%d–%d,"%s 연동, %d–%d","följer %s, %d–%d","følger %s, %d–%d","følger %s, %d–%d","volgt %s, %d–%d","sigue a %s, %d–%d","sigue a %s, %d–%d"
+follows %s,follows %s,%sに連動,folgt %s,跟隨 %s,%s 연동,följer %s,følger %s,følger %s,volgt %s,sigue a %s,sigue a %s
+Repeat every N rows,Repeat every N rows,N段ごとの繰り返し,Alle N Reihen wiederholen,每 N 段重複,N단마다 반복,Upprepa vart N:e varv,Gentag hver N. pind,Gjenta hver N. omgang,Herhaal elke N toeren,Repetir cada N vueltas,Repetir cada N vueltas
+Independent counter,Independent counter,独立カウンター,Unabhängiger Zähler,獨立計數器,독립 카운터,Fristående räknare,Uafhængig tæller,Uavhengig teller,Zelfstandige teller,Contador independiente,Contador independiente
+Custom,Custom,カスタム,Benutzerdefiniert,自訂,사용자 지정,Anpassad,Brugerdefineret,Tilpasset,Aangepast,Personalizado,Personalizado
+Edit counter,Edit counter,カウンターを編集,Zähler bearbeiten,編輯計數器,카운터 편집,Redigera räknare,Rediger tæller,Rediger teller,Teller bewerken,Editar contador,Editar contador
+Every N rows (2–200),Every N rows (2–200),何段ごと (2–200),Alle N Reihen (2–200),每幾段 (2–200),N단마다 (2–200),Vart N:e varv (2–200),Hver N. pind (2–200),Hver N. omgang (2–200),Elke N toeren (2–200),Cada N vueltas (2–200),Cada N vueltas (2–200)
+Current count,Current count,現在の値,Aktueller Stand,目前數值,현재 값,Aktuellt antal,Aktuelt tal,Nåværende antall,Huidige stand,Cuenta actual,Conteo actual
+Start at,Start at,開始値,Start bei,起始值,시작 값,Börja på,Start ved,Start på,Start bij,Empezar en,Iniciar en
+Step size,Step size,増分,Schrittweite,每次增減,증가 폭,Steglängd,Trinstørrelse,Trinnstørrelse,Stapgrootte,Incremento,Incremento
+Wraps at (0 = never),Wraps at (0 = never),リセット段 (0=なし),Neustart bei (0 = nie),循環上限 (0 = 不循環),초기화 단 (0 = 안 함),Slår runt vid (0 = aldrig),Starter forfra ved (0 = aldrig),Starter på nytt ved (0 = aldri),Begint opnieuw bij (0 = nooit),Reinicia en (0 = nunca),Reinicia en (0 = nunca)
+Follows,Follows,連動先,Folgt,跟隨,연동 대상,Följer,Følger,Følger,Volgt,Sigue a,Sigue a
+Follows: none,Follows: none,連動先: なし,Folgt: keinem,跟隨：無,연동: 없음,Följer: ingen,Følger: ingen,Følger: ingen,Volgt: geen,Sigue a: ninguno,Sigue a: ninguno
+Follows: %s,Follows: %s,連動先: %s,Folgt: %s,跟隨：%s,연동: %s,Följer: %s,Følger: %s,Følger: %s,Volgt: %s,Sigue a: %s,Sigue a: %s
+Trigger,Trigger,タイミング,Auslöser,觸發時機,동작 조건,Utlösare,Udløser,Utløser,Moment,Activador,Activador
+On step,On step,カウント時,Bei jedem Schritt,每次計數時,증가할 때,Vid varje steg,Ved hvert trin,Ved hvert trinn,Bij elke stap,En cada paso,En cada paso
+On wrap,On wrap,周回時,Beim Neustart,循環歸零時,반복될 때,När den slår runt,Når den starter forfra,Når den starter på nytt,Bij opnieuw beginnen,Al completar ciclo,Al completar ciclo
+Delete %s?,Delete %s?,%sを削除しますか？,%s löschen?,要刪除%s嗎？,%s을(를) 삭제할까요?,Ta bort %s?,Slet %s?,Slette %s?,%s verwijderen?,¿Eliminar %s?,¿Eliminar %s?
+Delete counter,Delete counter,カウンターを削除,Zähler löschen,刪除計數器,카운터 삭제,Ta bort räknare,Slet tæller,Slett teller,Teller verwijderen,Eliminar contador,Eliminar contador
+Use a number from 2 to 200.,Use a number from 2 to 200.,2〜200の数字を入力してください。,Gib eine Zahl von 2 bis 200 ein.,請輸入 2 到 200 之間的數字。,2에서 200 사이의 숫자를 입력하세요.,Ange ett tal från 2 till 200.,Brug et tal fra 2 til 200.,Bruk et tall fra 2 til 200.,Gebruik een getal van 2 tot 200.,Usa un número del 2 al 200.,Usa un número del 2 al 200.
+Give this counter a name.,Give this counter a name.,カウンター名を入力してください。,Gib diesem Zähler einen Namen.,請輸入計數器名稱。,카운터 이름을 입력하세요.,Ge räknaren ett namn.,Giv tælleren et navn.,Gi telleren et navn.,Geef deze teller een naam.,Pon un nombre a este contador.,Ponle un nombre a este contador.
+A counter can't follow itself.,A counter can't follow itself.,自分自身に連動はできません。,Ein Zähler kann sich nicht selbst folgen.,計數器不能跟隨自己。,카운터는 자기 자신을 연동할 수 없습니다.,En räknare kan inte följa sig själv.,En tæller kan ikke følge sig selv.,En teller kan ikke følge seg selv.,Een teller kan zichzelf niet volgen.,Un contador no puede seguirse a sí mismo.,Un contador no puede seguirse a sí mismo.
+That counter no longer exists.,That counter no longer exists.,そのカウンターは存在しません。,Dieser Zähler existiert nicht mehr.,該計數器已不存在。,해당 카운터가 더 이상 없습니다.,Den räknaren finns inte längre.,Den tæller findes ikke længere.,Den telleren finnes ikke lenger.,Die teller bestaat niet meer.,Ese contador ya no existe.,Ese contador ya no existe.
+A wrap can only follow a counter that wraps.,A wrap can only follow a counter that wraps.,周回連動はリセット設定のあるカウンターのみ指定できます。,Ein Durchgangszähler kann nur einem Zähler mit Neustart folgen.,循環計數只能跟隨有設定循環上限的計數器。,반복 연동은 초기화 단이 있는 카운터에만 연결할 수 있습니다.,Ett varv kan bara följa en räknare som slår runt.,"En gentagelse kan kun følge en tæller, der starter forfra.",En runde kan bare følge en teller som starter på nytt.,Een herhaling kan alleen een teller volgen die opnieuw begint.,Un ciclo solo puede seguir a un contador con reinicio.,Un ciclo solo puede seguir a un contador con reinicio.
+These links go in a circle.,These links go in a circle.,連動がループしています。,Diese Verknüpfungen bilden einen Kreis.,這些連動形成了循環。,연동이 순환 구조입니다.,Dessa kopplingar går i en cirkel.,Disse koblinger går i en cirkel.,Disse koblingene går i en sirkel.,Deze koppelingen vormen een cirkel.,Estos enlaces forman un ciclo.,Estos enlaces forman un ciclo.
+Wraps at must be greater than Start.,Wraps at must be greater than Start.,リセット段は開始値より大きくしてください。,Neustart bei muss größer als Start sein.,循環上限必須大於起始值。,초기화 단은 시작 값보다 커야 합니다.,Slår runt vid måste vara större än Börja på.,Starter forfra ved skal være større end Start ved.,Starter på nytt ved må være større enn Start på.,Begint opnieuw bij moet groter zijn dan Start bij.,Reinicia en debe ser mayor que Empezar en.,Reinicia en debe ser mayor que Iniciar en.
+Row alerts,Row alerts,段アラート,Reihenalarme,段數提醒,단 알림,Varvpåminnelser,Pindealarmer,Omgangsvarsler,Toerwaarschuwingen,Avisos de vuelta,Alertas de vuelta
++ Add alert,+ Add alert,+ アラートを追加,+ Alarm hinzufügen,+ 新增提醒,+ 알림 추가,+ Lägg till påminnelse,+ Tilføj alarm,+ Legg til varsel,+ Waarschuwing toevoegen,+ Añadir aviso,+ Agregar alerta
+Alert,Alert,アラート,Alarm,提醒,알림,Påminnelse,Alarm,Varsel,Waarschuwing,Aviso,Alerta
+Row alert,Row alert,段アラート,Reihenalarm,段數提醒,단 알림,Varvpåminnelse,Pindealarm,Omgangsvarsel,Toerwaarschuwing,Aviso de vuelta,Alerta de vuelta
+Alert note,Alert note,アラートのメモ,Alarmnotiz,提醒備註,알림 메모,Påminnelsetext,Alarmnote,Varselnotat,Waarschuwingsnotitie,Nota del aviso,Nota de la alerta
+"Decrease, Buttonhole, Switch color...","Decrease, Buttonhole, Switch color...",減らし目、ボタンホール、色替え…,"Abnehmen, Knopfloch, Farbwechsel…",減針、釦眼、換色…,"코 줄이기, 단춧구멍, 배색 변경…","Minskning, knapphål, byt färg…","Indtagning, knaphul, skift farve…","Felling, knapphull, bytt farge…","Minderen, knoopsgat, kleurwissel…","Menguado, ojal, cambio de color…","Disminución, ojal, cambio de color…"
+Alert type,Alert type,アラート種別,Alarmtyp,提醒類型,알림 유형,Typ,Type,Type,Type,Tipo de aviso,Tipo de alerta
+At row N,At row N,指定の段で,Bei Reihe N,在第 N 段,N단에서,Vid varv N,Ved pind N,Ved omgang N,Bij toer N,En vuelta N,En vuelta N
+Every N rows,Every N rows,N段ごと,Alle N Reihen,每 N 段,N단마다,Vart N:e varv,Hver N. pind,Hver N. omgang,Elke N toeren,Cada N vueltas,Cada N vueltas
+At row number,At row number,指定する段番号,Bei Reihennummer,段數編號,알림 단 번호,Vid varvnummer,Ved pindnummer,Ved omgangsnummer,Bij toernummer,Número de vuelta,Número de vuelta
+Starting after row,Starting after row,開始する段の後,Ab Reihe,起始段數之後,시작 기준 단,Efter varv,Efter pind,Etter omgang,Na toer,A partir de la vuelta,Después de la vuelta
+"No row alerts yet.
+Example: “Decrease every 6 rows” or “Buttonhole at row 40.”","No row alerts yet.
+Example: “Decrease every 6 rows” or “Buttonhole at row 40.”","段アラートはまだありません。
+例：「6段ごとに減らし目」「40段でボタンホール」","Noch keine Reihenalarme.
+Beispiel: „Alle 6 Reihen abnehmen“ oder „Knopfloch bei Reihe 40“.","尚無段數提醒。
+例如：「每 6 段減針」或「第 40 段開釦眼」。","아직 단 알림이 없습니다.
+예: “6단마다 코 줄이기” 또는 “40단에서 단춧구멍”.","Inga varvpåminnelser ännu.
+Exempel: ”Minskning vart 6:e varv” eller ”Knapphål vid varv 40”.","Ingen pindealarmer endnu.
+Eksempel: ”Indtagning hver 6. pind” eller ”Knaphul ved pind 40”.","Ingen omgangsvarsler ennå.
+Eksempel: «Felling hver 6. omgang» eller «Knapphull ved omgang 40».","Nog geen toerwaarschuwingen.
+Voorbeeld: “Minderen elke 6 toeren” of “Knoopsgat bij toer 40”.","Aún no hay avisos de vuelta.
+Ejemplo: «Menguado cada 6 vueltas» u «Ojal en vuelta 40».","Aún no hay alertas de vuelta.
+Ejemplo: “Disminución cada 6 vueltas” u “Ojal en vuelta 40”."
+Re-arm,Re-arm,再有効化,Neu aktivieren,重新啟用,다시 켜기,Återaktivera,Genaktiver,Aktiver på nytt,Opnieuw activeren,Reactivar,Reactivar
+Every %d rows after %d,Every %d rows after %d,%d段目以降、%d段ごと,Alle %d Reihen nach %d,第 %d 段起，每 %d 段,%d단마다 (%d단 이후),Vart %d:e varv efter %d,Hver %d. pind efter %d,Hver %d. omgang etter %d,Elke %d toeren na %d,Cada %d vueltas tras %d,Cada %d vueltas después de %d
+At row %d,At row %d,%d段目,Bei Reihe %d,第 %d 段,%d단에서,Vid varv %d,Ved pind %d,Ved omgang %d,Bij toer %d,En vuelta %d,En vuelta %d
+At row %d · done,At row %d · done,%d段目 · 完了,Bei Reihe %d · fertig,第 %d 段 · 已完成,%d단에서 · 완료,Vid varv %d · klar,Ved pind %d · færdig,Ved omgang %d · ferdig,Bij toer %d · klaar,En vuelta %d · hecho,En vuelta %d · listo
+"Add a short note, like Decrease or Buttonhole.","Add a short note, like Decrease or Buttonhole.",「減らし目」や「ボタンホール」など短いメモを入力してください。,"Kurze Notiz eingeben, z. B. Abnehmen oder Knopfloch.",請輸入簡短備註，例如減針或釦眼。,"코 줄이기, 단춧구멍 같은 짧은 메모를 입력하세요.","Skriv en kort notis, som Minskning eller Knapphål.","Tilføj en kort note, f.eks. Indtagning eller Knaphul.","Legg til et kort notat, som Felling eller Knapphull.","Voeg een korte notitie toe, zoals Minderen of Knoopsgat.","Añade una nota corta, como Menguado u Ojal.","Agrega una nota corta, como Disminución u Ojal."
+Use a row number.,Use a row number.,段番号を数字で入力してください。,Gib eine Reihennummer ein.,請輸入段數編號。,단 번호를 숫자로 입력하세요.,Ange ett varvnummer.,Brug et pindnummer.,Bruk et omgangsnummer.,Gebruik een toernummer.,Usa un número de vuelta.,Usa un número de vuelta.
+Use a number of rows.,Use a number of rows.,段数を1以上の数字で入力してください。,Gib eine Reihenanzahl ein.,請輸入段數。,단 수를 숫자로 입력하세요.,Ange ett antal varv.,Brug et antal pinde.,Bruk et antall omganger.,Gebruik een aantal toeren.,Usa un número de vueltas.,Usa un número de vueltas.
+Use a starting row.,Use a starting row.,開始段を数字で入力してください。,Gib eine Startreihe ein.,請輸入起始段數。,시작 단을 숫자로 입력하세요.,Ange ett startvarv.,Brug en startpind.,Bruk en startomgang.,Gebruik een starttoer.,Usa una vuelta inicial.,Usa una vuelta inicial.
+Counting,Counting,カウント設定,Zählen,計數,세기,Räkning,Optælling,Telling,Tellen,Conteo,Conteo
+Keep screen awake,Keep screen awake,画面をスリープさせない,Bildschirm wach halten,保持螢幕喚醒,화면 켜짐 유지,Håll skärmen tänd,Hold skærmen vågen,Hold skjermen våken,Scherm aan houden,Mantener pantalla encendida,Mantener pantalla encendida
+Haptics,Haptics,触覚フィードバック,Haptik,觸覺回饋,진동,Haptik,Haptik,Haptikk,Haptiek,Vibración,Vibración
+Tap sound,Tap sound,タップ音,Klickton,點擊音效,탭 소리,Knackljud,Kliklyd,Klikkelyd,Tikgeluid,Sonido al tocar,Sonido al tocar
+Swap −1 / Undo,Swap −1 / Undo,−1 と 戻す を入れ替え,−1 / Zurück tauschen,對調 −1 / 復原,−1 / 실행 취소 바꾸기,Byt plats på −1 / Ångra,Byt om på −1 / Fortryd,Bytt om −1 / Angre,−1 / Herstel omwisselen,Intercambiar −1 / Deshacer,Intercambiar −1 / Deshacer
+Look,Look,外観,Darstellung,外觀,화면,Utseende,Udseende,Utseende,Uiterlijk,Apariencia,Apariencia
+Theme,Theme,テーマ,Design,主題,테마,Tema,Tema,Tema,Thema,Tema,Tema
+System,System,システム,System,系統,시스템,System,System,System,Systeem,Sistema,Sistema
+Warm,Warm,ウォーム,Warm,暖色,따뜻함,Varm,Varm,Varm,Warm,Cálido,Cálido
+Night,Night,ナイト,Nacht,夜間,야간,Natt,Nat,Natt,Nacht,Noche,Noche
+High contrast,High contrast,ハイコントラスト,Hoher Kontrast,高對比,고대비,Hög kontrast,Høj kontrast,Høy kontrast,Hoog contrast,Alto contraste,Alto contraste
+Text size,Text size,文字サイズ,Textgröße,文字大小,글자 크기,Textstorlek,Tekststørrelse,Tekststørrelse,Tekstgrootte,Tamaño del texto,Tamaño del texto
+Small,Small,小,Klein,小,작게,Liten,Lille,Liten,Klein,Pequeño,Pequeño
+Default,Default,標準,Standard,標準,기본,Standard,Standard,Standard,Standaard,Estándar,Predeterminado
+Large,Large,大,Groß,大,크게,Stor,Stor,Stor,Groot,Grande,Grande
+Huge,Huge,特大,Sehr groß,特大,아주 크게,Enorm,Meget stor,Svært stor,Extra groot,Muy grande,Muy grande
+Reduce motion,Reduce motion,視差効果を減らす,Bewegung reduzieren,減少動態效果,동작 줄이기,Minska rörelse,Reducer bevægelse,Reduser bevegelse,Verminder beweging,Reducir movimiento,Reducir movimiento
+Reminders,Reminders,リマインダー,Erinnerungen,提醒,알림,Påminnelser,Påmindelser,Påminnelser,Herinneringen,Recordatorios,Recordatorios
+Daily reminder,Daily reminder,毎日のリマインダー,Tägliche Erinnerung,每日提醒,매일 알림,Daglig påminnelse,Daglig påmindelse,Daglig påminnelse,Dagelijkse herinnering,Recordatorio diario,Recordatorio diario
+Test notification in 1 minute,Test notification in 1 minute,1分後に通知をテスト,Testbenachrichtigung in 1 Minute,1 分鐘後測試通知,1분 후 테스트 알림,Testnotis om 1 minut,Testnotifikation om 1 minut,Testvarsling om 1 minutt,Testmelding over 1 minuut,Probar notificación en 1 minuto,Probar notificación en 1 minuto
+Preview enjoying question,Preview enjoying question,評価ダイアログをプレビュー,Bewertungsfrage anzeigen,預覽評分詢問視窗,만족도 질문 미리보기,Förhandsgranska omdömesfråga,Vis forhåndsvisning af bedømmelse,Forhåndsvis vurderingsspørsmål,Beoordelingsvraag bekijken,Previsualizar pregunta de valoración,Previsualizar pregunta de calificación
+Your data,Your data,データ,Deine Daten,你的資料,내 데이터,Dina data,Dine data,Dine data,Jouw gegevens,Tus datos,Tus datos
+Save a backup file,Save a backup file,バックアップを保存,Backup-Datei speichern,儲存備份檔,백업 파일 저장,Spara säkerhetskopia,Gem sikkerhedskopi,Lagre sikkerhetskopi,Back-up opslaan,Guardar copia de seguridad,Guardar respaldo
+Restore from a backup file,Restore from a backup file,バックアップから復元,Aus Backup-Datei wiederherstellen,從備份檔還原,백업 파일에서 복원,Återställ från säkerhetskopia,Gendan fra sikkerhedskopi,Gjenopprett fra sikkerhetskopi,Herstellen uit back-up,Restaurar desde copia de seguridad,Restaurar desde respaldo
+Purchase,Purchase,購入,Kauf,購買,구매,Köp,Køb,Kjøp,Aankoop,Compra,Compra
+Unlock,Unlock,ロック解除,Freischalten,解鎖,잠금 해제,Lås upp,Lås op,Lås opp,Ontgrendelen,Desbloquear,Desbloquear
+Unlocked,Unlocked,解除済み,Freigeschaltet,已解鎖,잠금 해제됨,Upplåst,Låst op,Låst opp,Ontgrendeld,Desbloqueado,Desbloqueado
+Leave a review,Leave a review,レビューを書く,Bewertung schreiben,撰寫評論,리뷰 남기기,Lämna en recension,Skriv en anmeldelse,Skriv en omtale,Schrijf een beoordeling,Escribir una reseña,Escribir una reseña
+More from the developer,More from the developer,開発者の他のアプリ,Mehr vom Entwickler,開發者的更多 App,개발자의 다른 앱,Mer från utvecklaren,Mere fra udvikleren,Mer fra utvikleren,Meer van de ontwikkelaar,Más del desarrollador,Más del desarrollador
+Turn photos into sewing patterns,Turn photos into sewing patterns,写真から型紙を作成,Fotos in Schnittmuster verwandeln,將照片轉為裁縫版型,사진을 봉제 패턴으로 변환,Gör foton till symönster,Lav fotos om til symønstre,Gjør bilder om til symønstre,Maak naaipatronen van foto's,Convierte fotos en patrones de costura,Convierte fotos en patrones de costura
+Couldn't open the App Store review page.,Couldn't open the App Store review page.,App Storeのレビューページを開けませんでした。,Die App-Store-Bewertungsseite konnte nicht geöffnet werden.,無法開啟 App Store 評論頁面。,App Store 리뷰 페이지를 열 수 없습니다.,Kunde inte öppna App Stores recensionssida.,Kunne ikke åbne App Store-anmeldelsessiden.,Kunne ikke åpne omtalesiden i App Store.,Kon de App Store-beoordelingspagina niet openen.,No se pudo abrir la página de reseñas del App Store.,No se pudo abrir la página de reseñas de App Store.
+Saved. Find it in Files → On My %s → %s → Exports.,Saved. Find it in Files → On My %s → %s → Exports.,保存しました。「ファイル」→ この%s内 → %s → Exports にあります。,Gespeichert. Zu finden unter Dateien → Auf meinem %s → %s → Exports.,已儲存。請在「檔案」→ 我的 %s → %s → Exports 中查看。,저장되었습니다. 파일 → 나의 %s → %s → Exports에서 찾을 수 있습니다.,Sparad. Finns i Filer → På min %s → %s → Exports.,Gemt. Find den i Arkiver → På min %s → %s → Exports.,Lagret. Finn den i Filer → På min %s → %s → Exports.,Opgeslagen. Vind het in Bestanden → Op mijn %s → %s → Exports.,Guardado. Búscalo en Archivos → En mi %s → %s → Exports.,Guardado. Encuéntralo en Archivos → En mi %s → %s → Exports.
+AM,AM,午前,AM,上午,오전,AM,AM,AM,AM,AM,a. m.
+PM,PM,午後,PM,下午,오후,PM,PM,PM,PM,PM,p. m.
+Restore,Restore,復元,Wiederherstellen,還原,복원,Återställ,Gendan,Gjenopprett,Herstellen,Restaurar,Restaurar
+Choose a file,Choose a file,ファイルを選択,Datei wählen,選擇檔案,파일 선택,Välj en fil,Vælg en fil,Velg en fil,Kies een bestand,Elegir un archivo,Elegir un archivo
+Add these projects,Add these projects,これらのプロジェクトを追加,Diese Projekte hinzufügen,加入這些作品,이 프로젝트 추가,Lägg till dessa projekt,Tilføj disse projekter,Legg til disse prosjektene,Deze projecten toevoegen,Añadir estos proyectos,Agregar estos proyectos
+Replace everything,Replace everything,すべて置き換える,Alles ersetzen,取代全部資料,모두 바꾸기,Ersätt allt,Erstat alt,Erstatt alt,Alles vervangen,Reemplazar todo,Reemplazar todo
+Replace everything?,Replace everything?,すべて置き換えますか？,Alles ersetzen?,要取代全部資料嗎？,모두 바꿀까요?,Ersätta allt?,Erstat alt?,Erstatte alt?,Alles vervangen?,¿Reemplazar todo?,¿Reemplazar todo?
+No backup files found yet. Save one from Settings first.,No backup files found yet. Save one from Settings first.,バックアップファイルがありません。先に設定から保存してください。,Noch keine Backup-Dateien gefunden. Speichere zuerst eine in den Einstellungen.,尚未找到備份檔，請先在「設定」中儲存備份。,아직 백업 파일이 없습니다. 먼저 설정에서 저장해 주세요.,Inga säkerhetskopior hittades. Spara en i Inställningar först.,Ingen sikkerhedskopier fundet endnu. Gem én i Indstillinger først.,Ingen sikkerhetskopier funnet ennå. Lagre én i Innstillinger først.,Nog geen back-upbestanden gevonden. Sla er eerst een op in Instellingen.,Aún no hay copias de seguridad. Guarda una primero en Ajustes.,Aún no hay respaldos. Guarda uno primero en Configuración.
+This file isn't a Clickety backup.,This file isn't a Clickety backup.,Clicketyのバックアップファイルではありません。,Diese Datei ist kein Clickety-Backup.,這個檔案不是 Clickety 的備份。,Clickety 백업 파일이 아닙니다.,Den här filen är ingen Clickety-säkerhetskopia.,Denne fil er ikke en Clickety-sikkerhedskopi.,Denne filen er ikke en Clickety-sikkerhetskopi.,Dit bestand is geen Clickety-back-up.,Este archivo no es una copia de Clickety.,Este archivo no es un respaldo de Clickety.
+Restored.,Restored.,復元しました。,Wiederhergestellt.,已還原。,복원되었습니다.,Återställd.,Gendannet.,Gjenopprettet.,Hersteld.,Restaurado.,Restaurado.
+"%d projects, %d counters, saved %s","%d projects, %d counters, saved %s",%d個のプロジェクト、%d個のカウンター（保存日: %s）,"%d Projekte, %d Zähler, gespeichert %s",%d 個作品、%d 個計數器，儲存於 %s,"프로젝트 %d개, 카운터 %d개 (%s 저장)","%d projekt, %d räknare, sparad %s","%d projekter, %d tællere, gemt %s","%d prosjekter, %d tellere, lagret %s","%d projecten, %d tellers, opgeslagen %s","%d proyectos, %d contadores, guardado %s","%d proyectos, %d contadores, guardado %s"
+%s · Not a Clickety backup,%s · Not a Clickety backup,%s · Clicketyバックアップではありません,%s · Kein Clickety-Backup,%s · 非 Clickety 備份,%s · Clickety 백업 아님,%s · Ingen Clickety-kopia,%s · Ikke en Clickety-kopi,%s · Ikke en Clickety-kopi,%s · Geen Clickety-back-up,%s · No es copia de Clickety,%s · No es respaldo de Clickety
+%s · %d projects,%s · %d projects,%s · %d件,%s · %d Projekte,%s · %d 個作品,%s · %d개 프로젝트,%s · %d projekt,%s · %d projekter,%s · %d prosjekter,%s · %d projecten,%s · %d proyectos,%s · %d proyectos
+an unknown date,an unknown date,日付不明,unbekanntem Datum,未知日期,알 수 없는 날짜,okänt datum,ukendt dato,ukjent dato,onbekende datum,fecha desconocida,fecha desconocida
+Version %s,Version %s,バージョン %s,Version %s,版本 %s,버전 %s,Version %s,Version %s,Versjon %s,Versie %s,Versión %s,Versión %s
+No ads. No account. No tracking. Your counts stay on this device.,No ads. No account. No tracking. Your counts stay on this device.,広告なし。アカウント不要。トラッキングなし。データはこの端末に保存されます。,Keine Werbung. Kein Konto. Kein Tracking. Deine Zähler bleiben auf diesem Gerät.,無廣告、免帳號、不追蹤。你的計數紀錄只保留在這台裝置上。,광고 없음. 계정 없음. 추적 없음. 기록은 이 기기에만 저장됩니다.,Inga annonser. Inget konto. Ingen spårning. Dina räknare stannar på enheten.,Ingen reklamer. Ingen konto. Ingen sporing. Dine tal bliver på denne enhed.,Ingen reklamer. Ingen konto. Ingen sporing. Tallene dine blir på denne enheten.,Geen reclame. Geen account. Geen tracking. Je tellingen blijven op dit apparaat.,Sin anuncios. Sin cuenta. Sin rastreo. Tus cuentas se quedan en este dispositivo.,Sin anuncios. Sin cuenta. Sin rastreo. Tus conteos se quedan en este dispositivo.
+Privacy policy,Privacy policy,プライバシーポリシー,Datenschutz,隱私權政策,개인정보 처리방침,Integritetspolicy,Privatlivspolitik,Personvern,Privacybeleid,Política de privacidad,Política de privacidad
+"Atkinson Hyperlegible by the Braille Institute, SIL Open Font License.
+Tap sound is self-made.","Atkinson Hyperlegible by the Braille Institute, SIL Open Font License.
+Tap sound is self-made.","フォント: Atkinson Hyperlegible (Braille Institute, SIL Open Font License)。
+タップ音は自作です。","Atkinson Hyperlegible vom Braille Institute, SIL Open Font License.
+Der Klickton ist selbst erstellt.","字型：Atkinson Hyperlegible（Braille Institute，SIL Open Font License）。
+點擊音效為自製。","글꼴: Atkinson Hyperlegible (Braille Institute, SIL Open Font License).
+탭 소리는 직접 제작했습니다.","Atkinson Hyperlegible av Braille Institute, SIL Open Font License.
+Knackljudet är egentillverkat.","Atkinson Hyperlegible af Braille Institute, SIL Open Font License.
+Kliklyden er hjemmelavet.","Atkinson Hyperlegible av Braille Institute, SIL Open Font License.
+Klikkelyden er egenlaget.","Atkinson Hyperlegible door het Braille Institute, SIL Open Font License.
+Het tikgeluid is zelfgemaakt.","Atkinson Hyperlegible del Braille Institute, licencia SIL Open Font.
+El sonido al tocar es propio.","Atkinson Hyperlegible del Braille Institute, licencia SIL Open Font.
+El sonido al tocar es propio."
+✓  Unlimited projects,✓  Unlimited projects,✓  プロジェクト数無制限,✓  Unbegrenzte Projekte,✓  不限作品數量,✓  무제한 프로젝트,✓  Obegränsat antal projekt,✓  Ubegrænsede projekter,✓  Ubegrensede prosjekter,✓  Onbeperkte projecten,✓  Proyectos ilimitados,✓  Proyectos ilimitados
+✓  Linked row + repeat counters,✓  Linked row + repeat counters,✓  段＋繰り返し連動カウンター,✓  Verknüpfte Reihen- & Musterzähler,✓  連動段數與重複計數器,✓  연동 단 + 반복 카운터,✓  Länkade varv- och upprepningsräknare,✓  Koblede pinde- og gentagelsestællere,✓  Koblede omgangs- og gjentakelsestellere,✓  Gekoppelde toer- en herhaaltellers,✓  Contadores de vuelta y repetición enlazados,✓  Contadores de vuelta y repetición enlazados
+✓  Lock Screen & Home Screen widget,✓  Lock Screen & Home Screen widget,✓  ロック画面・ホーム画面ウィジェット,✓  Sperrbildschirm- & Home-Widget,✓  鎖定畫面與主畫面小工具,✓  잠금 화면 및 홈 화면 위젯,✓  Widget för lås- och hemskärm,✓  Widget til låse- og hjemmeskærm,✓  Widget for låse- og hjemskjerm,✓  Widget voor vergrendel- en beginscherm,✓  Widget en pantalla de bloqueo e inicio,✓  Widget en pantalla de bloqueo e inicio
+✓  Row alerts & reminders,✓  Row alerts & reminders,✓  段アラート・毎日のリマインダー,✓  Reihenalarme & Erinnerungen,✓  段數提醒與每日提醒,✓  단 알림 및 매일 알림,✓  Varvpåminnelser & notiser,✓  Pindealarmer & påmindelser,✓  Omgangsvarsler & påminnelser,✓  Toerwaarschuwingen & herinneringen,✓  Avisos de vuelta y recordatorios,✓  Alertas de vuelta y recordatorios
+One-time purchase. No subscription. Yours for good.,One-time purchase. No subscription. Yours for good.,買い切り。サブスクなし。ずっと使えます。,Einmaliger Kauf. Kein Abo. Für immer deins.,一次買斷，無訂閱，永久擁有。,일회성 구매. 구독 없음. 평생 소장.,Engångsköp. Ingen prenumeration. Din för alltid.,Engangskøb. Intet abonnement. Dit for altid.,Engangskjøp. Ingen abonnement. Ditt for alltid.,Eenmalige aankoop. Geen abonnement. Voor altijd van jou.,Compra única. Sin suscripción. Tuyo para siempre.,Compra única. Sin suscripción. Tuyo para siempre.
+Your free project stays free forever.,Your free project stays free forever.,無料プロジェクトはずっと無料です。,Dein kostenloses Projekt bleibt für immer kostenlos.,你的免費作品永久免費。,무료 프로젝트는 평생 무료입니다.,Ditt gratisprojekt förblir gratis för alltid.,Dit gratis projekt forbliver gratis for altid.,Gratisprosjektet ditt forblir gratis for alltid.,Je gratis project blijft voor altijd gratis.,Tu proyecto gratis seguirá siendo gratis para siempre.,Tu proyecto gratis seguirá siendo gratis para siempre.
+Unlock once,Unlock once,買い切りでロック解除,Einmal freischalten,一次買斷解鎖,한 번에 잠금 해제,Lås upp en gång,Lås op én gang,Lås opp én gang,Eenmalig ontgrendelen,Desbloquear una vez,Desbloquear una vez
+Unlock for %s,Unlock for %s,%s でロック解除,Freischalten für %s,以 %s 解鎖,%s에 잠금 해제,Lås upp för %s,Lås op for %s,Lås opp for %s,Ontgrendelen voor %s,Desbloquear por %s,Desbloquear por %s
+Loading price...,Loading price...,価格を読み込み中…,Preis wird geladen…,正在載入價格…,가격 불러오는 중…,Hämtar pris…,Indlæser pris…,Laster pris…,Prijs laden…,Cargando precio…,Cargando precio…
+Unlocked — thank you!,Unlocked — thank you!,解除しました — ありがとうございます！,Freigeschaltet — danke!,已解鎖 — 謝謝你！,잠금 해제 완료 — 감사합니다!,Upplåst — tack!,Låst op — tak!,Låst opp — takk!,Ontgrendeld — bedankt!,Desbloqueado — ¡gracias!,Desbloqueado — ¡gracias!
+Are you enjoying Clickety?,Are you enjoying Clickety?,Clicketyは気に入っていますか？,Gefällt dir Clickety?,你喜歡 Clickety 嗎？,Clickety가 마음에 드시나요?,Gillar du Clickety?,Kan du lide Clickety?,Liker du Clickety?,Bevalt Clickety je?,¿Te gusta Clickety?,¿Te gusta Clickety?
+Send feedback,Send feedback,ご意見を送る,Feedback senden,傳送意見回饋,의견 보내기,Skicka feedback,Send feedback,Send tilbakemelding,Feedback sturen,Enviar comentarios,Enviar comentarios
+What should we change?,What should we change?,改善してほしい点はありますか？,Was sollen wir verbessern?,有什麼可以改進的地方？,어떤 점을 바꾸면 좋을까요?,Vad borde vi ändra?,Hvad skal vi ændre?,Hva bør vi endre?,Wat kunnen we verbeteren?,¿Qué deberíamos mejorar?,¿Qué deberíamos mejorar?
+Couldn't send. Check your connection and try again.,Couldn't send. Check your connection and try again.,送信できませんでした。接続を確認してお試しください。,Konnte nicht gesendet werden. Verbindung prüfen und erneut versuchen.,無法傳送，請檢查網路連線後再試一次。,보낼 수 없습니다. 연결을 확인하고 다시 시도하세요.,Kunde inte skicka. Kontrollera anslutningen och försök igen.,Kunne ikke sende. Tjek forbindelsen og prøv igen.,Kunne ikke sende. Sjekk tilkoblingen og prøv igjen.,Verzenden mislukt. Controleer je verbinding en probeer opnieuw.,No se pudo enviar. Comprueba tu conexión e inténtalo de nuevo.,No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.
+Sent. Thank you.,Sent. Thank you.,送信しました。ありがとうございます。,Gesendet. Danke!,已傳送，謝謝你。,보냈습니다. 감사합니다.,Skickat. Tack!,Sendt. Tak!,Sendt. Takk!,Verzonden. Bedankt!,Enviado. Gracias.,Enviado. Gracias.
+No connection to the App Store. Check your network and try again.,No connection to the App Store. Check your network and try again.,App Storeに接続できません。ネットワークを確認してください。,Keine Verbindung zum App Store. Prüfe dein Netz und versuche es erneut.,無法連線到 App Store，請檢查網路後再試一次。,App Store에 연결할 수 없습니다. 네트워크를 확인하세요.,Ingen anslutning till App Store. Kontrollera nätverket och försök igen.,Ingen forbindelse til App Store. Tjek netværket og prøv igen.,Ingen tilkobling til App Store. Sjekk nettverket og prøv igjen.,Geen verbinding met de App Store. Controleer je netwerk en probeer opnieuw.,Sin conexión con el App Store. Comprueba tu red e inténtalo de nuevo.,Sin conexión con App Store. Revisa tu red e inténtalo de nuevo.
+Waiting for approval (Ask to Buy). It unlocks by itself once approved.,Waiting for approval (Ask to Buy). It unlocks by itself once approved.,承認待ちです（承認と購入のリクエスト）。承認されると自動で解除されます。,Wartet auf Freigabe (Kaufanfrage). Wird nach Genehmigung automatisch freigeschaltet.,正在等待核准（購買前詢問）。核准後會自動解鎖。,승인 대기 중입니다(구입 요청). 승인되면 자동으로 잠금 해제됩니다.,Väntar på godkännande. Låses upp automatiskt när det godkänns.,"Venter på godkendelse. Låses op automatisk, når det er godkendt.",Venter på godkjenning. Låses opp automatisk når det godkjennes.,Wacht op goedkeuring (Vraag om te kopen). Ontgrendelt vanzelf na akkoord.,Esperando aprobación (Solicitar la compra). Se desbloqueará al aprobarse.,Esperando aprobación (Solicitar compra). Se desbloqueará al aprobarse.
+No previous unlock found for this Apple ID.,No previous unlock found for this Apple ID.,このApple IDでの購入履歴が見つかりませんでした。,Für diese Apple-ID wurde kein früherer Kauf gefunden.,此 Apple ID 找不到先前的購買紀錄。,이 Apple ID의 이전 구매 내역을 찾을 수 없습니다.,Inget tidigare köp hittades för detta Apple-ID.,Intet tidligere køb fundet for dette Apple-id.,Ingen tidligere kjøp funnet for denne Apple-ID-en.,Geen eerdere aankoop gevonden voor deze Apple ID.,No se encontró ninguna compra anterior para este ID de Apple.,No se encontró ninguna compra anterior para este Apple ID.
+"Purchase didn't go through. You weren't charged.
+%s","Purchase didn't go through. You weren't charged.
+%s","購入は完了しませんでした。課金はされていません。
+%s","Der Kauf hat nicht geklappt. Dir wurde nichts berechnet.
+%s","購買未完成，未向你扣款。
+%s","결제가 완료되지 않았습니다. 청구되지 않았습니다.
+%s","Köpet gick inte igenom. Du debiterades inte.
+%s","Købet gik ikke igennem. Du er ikke blevet opkrævet.
+%s","Kjøpet gikk ikke gjennom. Du ble ikke belastet.
+%s","De aankoop is mislukt. Er is niets afgeschreven.
+%s","La compra no se completó. No se te ha cobrado.
+%s","La compra no se completó. No se te cobró.
+%s"
+Notifications are off for Clickety in iOS Settings.,Notifications are off for Clickety in iOS Settings.,iOSの設定でClicketyの通知がオフになっています。,Mitteilungen für Clickety sind in den iOS-Einstellungen aus.,iOS 設定中已關閉 Clickety 的通知。,iOS 설정에서 Clickety 알림이 꺼져 있습니다.,Notiser är avstängda för Clickety i iOS Inställningar.,Notifikationer er slået fra for Clickety i iOS Indstillinger.,Varslinger er slått av for Clickety i iOS-innstillinger.,Meldingen staan uit voor Clickety in iOS Instellingen.,Las notificaciones de Clickety están desactivadas en Ajustes de iOS.,Las notificaciones de Clickety están desactivadas en Configuración de iOS.
+%s is at row %d. A few rows tonight?,%s is at row %d. A few rows tonight?,「%s」は %d段目です。今夜少し編みませんか？,%s ist bei Reihe %d. Heute Abend ein paar Reihen?,「%s」目前在第 %d 段，今晚織幾段嗎？,"%s, 지금 %d단입니다. 오늘 밤 몇 단 떠볼까요?",%s är på varv %d. Några varv ikväll?,%s er på pind %d. Et par pinde i aften?,%s er på omgang %d. Noen omganger i kveld?,%s staat op toer %d. Vanavond een paar toeren?,%s va por la vuelta %d. ¿Unas vueltas esta noche?,%s va en la vuelta %d. ¿Unas vueltas esta noche?
+%d h %d m,%d h %d m,%d時間%d分,%d Std. %d Min.,%d 小時 %d 分,%d시간 %d분,%d tim %d min,%d t %d m,%d t %d m,%d u %d m,%d h %d min,%d h %d min
+%d m,%d m,%d分,%d Min.,%d 分,%d분,%d min,%d m,%d m,%d m,%d min,%d min
+Sun,Sun,日,So,週日,일,Sön,Søn,Søn,Zo,Dom,Dom
+Mon,Mon,月,Mo,週一,월,Mån,Man,Man,Ma,Lun,Lun
+Tue,Tue,火,Di,週二,화,Tis,Tir,Tir,Di,Mar,Mar
+Wed,Wed,水,Mi,週三,수,Ons,Ons,Ons,Wo,Mié,Mié
+Thu,Thu,木,Do,週四,목,Tor,Tor,Tor,Do,Jue,Jue
+Fri,Fri,金,Fr,週五,금,Fre,Fre,Fre,Vr,Vie,Vie
+Sat,Sat,土,Sa,週六,토,Lör,Lør,Lør,Za,Sáb,Sáb
+Jan,Jan,1月,Jan,1月,1월,jan,jan,jan,jan,ene,ene
+Feb,Feb,2月,Feb,2月,2월,feb,feb,feb,feb,feb,feb
+Mar,Mar,3月,Mär,3月,3월,mar,mar,mar,mrt,mar,mar
+Apr,Apr,4月,Apr,4月,4월,apr,apr,apr,apr,abr,abr
+May,May,5月,Mai,5月,5월,maj,maj,mai,mei,may,may
+Jun,Jun,6月,Jun,6月,6월,jun,jun,jun,jun,jun,jun
+Jul,Jul,7月,Jul,7月,7월,jul,jul,jul,jul,jul,jul
+Aug,Aug,8月,Aug,8月,8월,aug,aug,aug,aug,ago,ago
+Sep,Sep,9月,Sep,9月,9월,sep,sep,sep,sep,sep,sep
+Oct,Oct,10月,Okt,10月,10월,okt,okt,okt,okt,oct,oct
+Nov,Nov,11月,Nov,11月,11월,nov,nov,nov,nov,nov,nov
+Dec,Dec,12月,Dez,12月,12월,dec,dec,des,dec,dic,dic
+%s %d,%s %d,%s%d日,%s %d,%s%d日,%s %d일,%s %d,%s %d,%s %d,%s %d,%s %d,%s %d
+%s %s %d,%s %s %d,%s %s%d日,%s %s %d,%s %s%d日,%s %s %d일,%s %s %d,%s %s %d,%s %s %d,%s %s %d,%s %s %d,%s %s %d

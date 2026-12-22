@@ -37,7 +37,7 @@ static func build_header(column: VBoxContainer, back: Button, title: Label = nul
 		back.get_parent().remove_child(back)
 	back.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	back.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	back.custom_minimum_size = Vector2(92, 44)
+	back.custom_minimum_size = Vector2(84, 44)
 	header.add_child(back)
 	if back_owner != null:
 		back.owner = back_owner
@@ -49,6 +49,8 @@ static func build_header(column: VBoxContainer, back: Button, title: Label = nul
 		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		title.clip_text = true
+		title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		title.add_theme_font_size_override("font_size", 22)
 		header.add_child(title)
 		if title_owner != null:
@@ -57,7 +59,7 @@ static func build_header(column: VBoxContainer, back: Button, title: Label = nul
 			header.add_child(trailing)
 		else:
 			var spacer := Control.new()
-			spacer.custom_minimum_size = Vector2(92, 1)
+			spacer.custom_minimum_size = Vector2(72, 1)
 			spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			header.add_child(spacer)
 	elif trailing != null:

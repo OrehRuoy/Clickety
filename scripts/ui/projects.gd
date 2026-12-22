@@ -29,7 +29,7 @@ func _ready() -> void:
 
 
 func _on_appearance(key: String) -> void:
-	if key != "theme" and key != "text_size":
+	if key != "theme" and key != "text_size" and key != "locale":
 		return
 	%Background.color = Palette.current()["bg"]
 	Mark.refresh_wordmark(_wordmark)
@@ -54,7 +54,7 @@ func _fill() -> void:
 	if active.is_empty():
 		%List.add_child(Mark.brand(136.0, 136.0))
 		var empty := Label.new()
-		empty.text = "No active projects yet"
+		empty.text = tr("No active projects yet")
 		empty.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		empty.add_theme_font_size_override("font_size", 18)
 		empty.add_theme_color_override("font_color", Palette.current()["muted"])
@@ -66,7 +66,7 @@ func _fill() -> void:
 		%Archived.add_child(_row(project, str(project.get("id", "")) == current_id))
 	%ArchivedToggle.visible = not archived.is_empty()
 	_paint_new()
-	%ArchivedToggle.text = "Archived (%d)" % archived.size()
+	%ArchivedToggle.text = tr("Archived (%d)") % archived.size()
 
 
 func _row(project: Dictionary, is_active: bool) -> HBoxContainer:
@@ -101,7 +101,7 @@ func _row(project: Dictionary, is_active: bool) -> HBoxContainer:
 	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	text.alignment = BoxContainer.ALIGNMENT_CENTER
 	var name_label := Label.new()
-	name_label.text = str(project.get("name", "Project"))
+	name_label.text = str(project.get("name", tr("Project")))
 	name_label.add_theme_font_size_override("font_size", 20)
 	name_label.add_theme_color_override("font_color", palette["ink"])
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -112,6 +112,8 @@ func _row(project: Dictionary, is_active: bool) -> HBoxContainer:
 	meta.text = _meta(project)
 	meta.add_theme_font_size_override("font_size", 15)
 	meta.add_theme_color_override("font_color", palette["muted"])
+	meta.clip_text = true
+	meta.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	meta.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	text.add_child(name_label)
 	text.add_child(meta)
@@ -133,7 +135,7 @@ func _row(project: Dictionary, is_active: bool) -> HBoxContainer:
 	right_col.add_theme_constant_override("separation", 2)
 	if is_active:
 		var badge := Label.new()
-		badge.text = "Active"
+		badge.text = tr("Active")
 		badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		badge.add_theme_font_size_override("font_size", 12)
 		badge.add_theme_color_override("font_color", palette["accent"])
@@ -165,7 +167,7 @@ func _row(project: Dictionary, is_active: bool) -> HBoxContainer:
 	edit_btn.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	edit_btn.focus_mode = Control.FOCUS_NONE
 	edit_btn.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
-	edit_btn.accessibility_name = "Edit %s" % str(project.get("name", "Project"))
+	edit_btn.accessibility_name = tr("Edit %s") % str(project.get("name", tr("Project")))
 	edit_btn.add_theme_font_size_override("font_size", 22)
 	AppTheme.paint_card(edit_btn, 10)
 	edit_btn.pressed.connect(_edit_project.bind(id))
@@ -174,11 +176,11 @@ func _row(project: Dictionary, is_active: bool) -> HBoxContainer:
 
 
 func _meta(project: Dictionary) -> String:
-	var craft := "Crochet" if str(project.get("craft", "")) == "crochet" else "Knit"
+	var craft := tr("Crochet") if str(project.get("craft", "")) == "crochet" else tr("Knit")
 	var updated := int(project.get("updated", 0))
 	if updated <= 0:
 		return craft
-	return "%s · last worked %s" % [craft, HistoryFormat.weekday(updated)]
+	return tr("%s · last worked %s") % [craft, HistoryFormat.weekday(updated)]
 
 
 func _main(project: Dictionary) -> Dictionary:
@@ -202,7 +204,7 @@ func _edit_project(id: String) -> void:
 func _paint_new() -> void:
 	var locked := Store.projects().size() >= 1 and not Purchase.is_unlocked()
 	%NewProject.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	%NewProject.text = "Unlock" if locked else "+ New project"
+	%NewProject.text = tr("Unlock") if locked else tr("+ New project")
 	Mark.show_lock(%NewProject, locked)
 	Palette.paint_action(%NewProject, not locked)
 
@@ -225,7 +227,7 @@ func _on_new() -> void:
 		Purchase.set_intent("new_project", "projects")
 		get_tree().change_scene_to_file("res://scenes/unlock.tscn")
 		return
-	var project := Store.create_project("Project", "knit")
+	var project := Store.create_project(tr("Project"), "knit")
 	Store.creating_project = true
 	Store.begin_edit(str(project["id"]), "projects")
 	get_tree().change_scene_to_file("res://scenes/project_edit.tscn")

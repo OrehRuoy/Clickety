@@ -46,6 +46,11 @@ window/handheld/orientation=1
 
 theme/custom="res://assets/theme.tres"
 
+[internationalization]
+
+locale/translations=PackedStringArray("res://translations/strings.en.translation", "res://translations/strings.ja.translation", "res://translations/strings.de.translation", "res://translations/strings.zh_Hant.translation", "res://translations/strings.ko.translation", "res://translations/strings.sv.translation", "res://translations/strings.da.translation", "res://translations/strings.nb.translation", "res://translations/strings.nl.translation", "res://translations/strings.es_ES.translation", "res://translations/strings.es_MX.translation")
+locale/fallback="en"
+
 [rendering]
 
 renderer/rendering_method="mobile"

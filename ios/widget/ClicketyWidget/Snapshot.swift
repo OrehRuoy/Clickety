@@ -6,7 +6,7 @@ struct Snapshot: Codable {
     var v: Int = 1
     var unlocked: Bool = false
     var project: String = ""
-    var counter: String = "Row"
+    var counter: String = NSLocalizedString("Row", comment: "")
     var value: Int = 0
     var step: Int = 1
     var target: Int = 0
@@ -24,7 +24,7 @@ struct Snapshot: Codable {
         v = (try? c.decodeIfPresent(Int.self, forKey: .v)) ?? 1
         unlocked = (try? c.decodeIfPresent(Bool.self, forKey: .unlocked)) ?? false
         project = (try? c.decodeIfPresent(String.self, forKey: .project)) ?? ""
-        counter = (try? c.decodeIfPresent(String.self, forKey: .counter)) ?? "Row"
+        counter = (try? c.decodeIfPresent(String.self, forKey: .counter)) ?? NSLocalizedString("Row", comment: "")
         value = (try? c.decodeIfPresent(Int.self, forKey: .value)) ?? 0
         step = max(1, (try? c.decodeIfPresent(Int.self, forKey: .step)) ?? 1)
         target = (try? c.decodeIfPresent(Int.self, forKey: .target)) ?? 0

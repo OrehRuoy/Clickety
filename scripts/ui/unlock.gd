@@ -99,40 +99,42 @@ func _paint_theme() -> void:
 
 
 func _on_appearance(key: String) -> void:
-	if key != "theme" and key != "text_size":
+	if key != "theme" and key != "text_size" and key != "locale":
 		return
 	_paint_theme()
+	_paint_title()
+	_paint_button()
 
 
 func _paint_button() -> void:
 	if AppInfo.SCREENSHOT_MODE:
 		_price_label.text = ""
-		%Unlock.text = "Unlock once"
+		%Unlock.text = tr("Unlock once")
 		%Unlock.disabled = false
 		return
 	var live := Purchase.price_text()
 	_price_label.add_theme_font_size_override("font_size", 32)
 	if live != "":
 		_price_label.text = live
-		%Unlock.text = "Unlock for %s" % live
+		%Unlock.text = tr("Unlock for %s") % live
 		%Unlock.disabled = false
 	elif Purchase.store_connected() and not Purchase.price_failed():
 		_price_label.text = ""
-		%Unlock.text = "Loading price..."
+		%Unlock.text = tr("Loading price...")
 		%Unlock.disabled = true
 	elif Purchase.store_connected() and Purchase.price_failed():
 		_price_label.text = ""
-		%Unlock.text = "Unlock once"
+		%Unlock.text = tr("Unlock once")
 		%Unlock.disabled = false
 	else:
 		_price_label.text = "$—"
-		%Unlock.text = "Unlock once"
+		%Unlock.text = tr("Unlock once")
 		%Unlock.disabled = false
 
 
 func _paint_title() -> void:
 	var title := Purchase.product_title()
-	%Title.text = title if title != "" else "Unlock"
+	%Title.text = title if title != "" else tr("Unlock")
 
 
 func _on_price(_price: String) -> void:
@@ -160,7 +162,7 @@ func _on_unlocked(is_on: bool) -> void:
 	if not is_on:
 		return
 	_waiting = false
-	%Unlock.text = "Unlocked — thank you!"
+	%Unlock.text = tr("Unlocked — thank you!")
 	%Unlock.disabled = true
 	await get_tree().create_timer(0.4).timeout
 	_finish()
@@ -192,7 +194,7 @@ func _finish() -> void:
 	var back := Purchase.intent_return
 	Purchase.clear_intent()
 	if kind == "new_project":
-		var project := Store.create_project("Project", "knit")
+		var project := Store.create_project(tr("Project"), "knit")
 		Store.begin_edit(str(project.get("id", "")), "projects")
 		get_tree().change_scene_to_file("res://scenes/project_edit.tscn")
 		return

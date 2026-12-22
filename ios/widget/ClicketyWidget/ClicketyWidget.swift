@@ -9,8 +9,9 @@ struct CountEntry: TimelineEntry {
 struct Provider: TimelineProvider {
     func placeholder(in context: Context) -> CountEntry {
         var s = Snapshot()
-        s.unlocked = true; s.project = "Holiday socks"; s.value = 42; s.target = 60
-        s.repeat_name = "Pattern row"; s.repeat_value = 3; s.repeat_of = 8
+        s.unlocked = true; s.project = NSLocalizedString("Holiday socks", comment: ""); s.value = 42; s.target = 60
+        s.counter = NSLocalizedString("Row", comment: "")
+        s.repeat_name = NSLocalizedString("Pattern row", comment: ""); s.repeat_value = 3; s.repeat_of = 8
         return CountEntry(date: Date(), snap: s)
     }
     func getSnapshot(in context: Context, completion: @escaping (CountEntry) -> Void) {
@@ -100,9 +101,9 @@ struct CountView: View {
         if let s = entry.snap, s.unlocked {
             counted(s)
         } else if entry.snap != nil {
-            lockedMessage("Unlock the widget")
+            lockedMessage(NSLocalizedString("Unlock the widget", comment: ""))
         } else {
-            lockedMessage("Open Clickety")
+            lockedMessage(NSLocalizedString("Open Clickety", comment: ""))
         }
     }
 
@@ -190,7 +191,7 @@ struct CountView: View {
         if s.value >= s.target {
             return "✓ \(s.counter) · \(s.target)/\(s.target)"
         }
-        return "\(s.counter) · of \(s.target)"
+        return String(format: NSLocalizedString("%1$@ · of %2$lld", comment: ""), s.counter, Int64(s.target))
     }
 
     @ViewBuilder private var smallPlusButton: some View {
@@ -234,7 +235,7 @@ struct ClicketyCountWidget: Widget {
             CountView(entry: entry)
         }
         .configurationDisplayName("Clickety")
-        .description("Keep your row count on the Home Screen or Lock Screen.")
+        .description(LocalizedStringKey("Keep your row count on the Home Screen or Lock Screen."))
         .supportedFamilies([.systemSmall, .systemMedium, .accessoryInline, .accessoryCircular, .accessoryRectangular])
     }
 }

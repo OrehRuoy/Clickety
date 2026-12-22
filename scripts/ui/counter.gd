@@ -82,6 +82,7 @@ func _ready() -> void:
 	_counting.focus_mode = Control.FOCUS_NONE
 	_counting.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
 	_counting.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_counting.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_counting.custom_minimum_size = Vector2(0, 40)
 	_counting.add_theme_font_size_override("font_size", 15)
 	_counting.pressed.connect(_on_back_to_main)
@@ -265,13 +266,23 @@ func _style_corner(button: Button, live: bool) -> void:
 		return
 	var row := button.get_child(0)
 	row.modulate = Color.WHITE
+	var caption_w := 0.0
 	for node in row.get_children():
 		if node is Mark:
 			node.modulate = ink
 			node.queue_redraw()
 		elif node is Label:
-			node.modulate = Color.WHITE
-			node.add_theme_color_override("font_color", ink)
+			var lbl := node as Label
+			lbl.modulate = Color.WHITE
+			lbl.add_theme_color_override("font_color", ink)
+			var f: Font = lbl.get_theme_font("font")
+			if f == null:
+				f = ThemeDB.fallback_font
+			var fs := lbl.get_theme_font_size("font_size")
+			var shown := tr(lbl.text) if lbl.text == "Undo" else lbl.text
+			caption_w = maxf(caption_w, f.get_string_size(shown, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x)
+	var min_w := maxf(120.0, minf(ceilf(caption_w) + 60.0, (_layout_width() - 36.0) * 0.54))
+	button.custom_minimum_size.x = min_w
 
 
 func _apply_numeral_font() -> void:
@@ -289,13 +300,13 @@ func _refresh() -> void:
 	var counter := _focused_counter(project)
 	var main := _main_counter(project)
 	var on_main := counter.is_empty() or str(counter.get("id", "")) == str(main.get("id", ""))
-	_project_name.text = str(project.get("name", "My project"))
-	_counter_name.text = "%s  ·  edit" % str(counter.get("name", "Row")) if not counter.is_empty() else "Row  ·  edit"
+	_project_name.text = str(project.get("name", tr("My project")))
+	_counter_name.text = tr("%s  ·  edit") % str(counter.get("name", tr("Row"))) if not counter.is_empty() else tr("%s  ·  edit") % tr("Row")
 	_numeral.text = str(int(counter.get("value", 0)))
 	if _counting != null:
 		_counting.visible = not on_main and not counter.is_empty()
 		if _counting.visible:
-			_counting.text = "Counting: %s  ·  Back to Row" % str(counter.get("name", "Counter"))
+			_counting.text = tr("Counting: %s  ·  Back to %s") % [str(counter.get("name", tr("Counter"))), str(main.get("name", tr("Row")))]
 	var reset_at := int(counter.get("reset_at", 0))
 	var target := int(project.get("target", 0)) if on_main else reset_at
 	var show_target := target > 0
@@ -304,7 +315,7 @@ func _refresh() -> void:
 	_progress.visible = show_target
 	if show_target:
 		var reached := value >= target
-		_target.text = "of %d · Done!" % target if reached else "of %d" % target
+		_target.text = (tr("of %d · Done!") % target) if reached else (tr("of %d") % target)
 		_tint(_target, Palette.current()["accent"] if reached else Palette.current()["muted"])
 		_progress.max_value = float(target)
 		_progress.value = float(mini(value, target))
@@ -317,10 +328,10 @@ func _refresh() -> void:
 		_hint.modulate.a = 1.0
 	_lock_message.visible = _locked
 	_linked.visible = false
-	var counter_label := str(counter.get("name", "Row")) if not counter.is_empty() else "Row"
-	_big_tap.accessibility_name = "Add one to %s, now %s" % [counter_label, _numeral.text]
-	_minus.accessibility_name = "Subtract one"
-	_undo.accessibility_name = "Undo"
+	var counter_label := str(counter.get("name", tr("Row"))) if not counter.is_empty() else tr("Row")
+	_big_tap.accessibility_name = tr("Add one to %s, now %s") % [counter_label, _numeral.text]
+	_minus.accessibility_name = tr("Subtract one")
+	_undo.accessibility_name = tr("Undo")
 	_refresh_timer(project)
 	_fit_layout()
 
@@ -471,7 +482,7 @@ func _open_set_value() -> void:
 	col.add_theme_constant_override("separation", 12)
 	card.add_child(col)
 	var title := Label.new()
-	title.text = "Set %s" % str(counter.get("name", "Row"))
+	title.text = tr("Set %s") % str(counter.get("name", tr("Row")))
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 22)
 	title.add_theme_color_override("font_color", palette["ink"])
@@ -499,7 +510,7 @@ func _open_set_value() -> void:
 	row.add_theme_constant_override("separation", 10)
 	col.add_child(row)
 	var cancel := Button.new()
-	cancel.text = "Cancel"
+	cancel.text = tr("Cancel")
 	cancel.custom_minimum_size = Vector2(0, 52)
 	cancel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cancel.focus_mode = Control.FOCUS_NONE
@@ -508,7 +519,7 @@ func _open_set_value() -> void:
 	cancel.pressed.connect(_close_set_value)
 	row.add_child(cancel)
 	var save := Button.new()
-	save.text = "Save"
+	save.text = tr("Save")
 	save.custom_minimum_size = Vector2(0, 52)
 	save.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	save.focus_mode = Control.FOCUS_NONE
@@ -583,13 +594,13 @@ func _refresh_timer(project: Dictionary) -> void:
 
 func _on_menu_pressed() -> void:
 	var rows: Array = [
-		{"id": "set_count", "text": "Set count..."},
-		{"id": "details", "text": "Project details"},
-		{"id": "settings", "text": "Settings"},
-		{"id": "restore", "text": "Restore purchases"},
-		{"id": "cancel", "text": "Cancel"},
+		{"id": "set_count", "text": tr("Set count...")},
+		{"id": "details", "text": tr("Project details")},
+		{"id": "settings", "text": tr("Settings")},
+		{"id": "restore", "text": tr("Restore purchases")},
+		{"id": "cancel", "text": tr("Cancel")},
 	]
-	_sheet.present("Menu", rows)
+	_sheet.present(tr("Menu"), rows)
 
 
 func _on_lock_down() -> void:
@@ -715,7 +726,7 @@ func _rebuild_chips(project: Dictionary, focused_id: String) -> void:
 	var rest := extras.size() - shown
 	if rest > 0:
 		var more := Button.new()
-		more.text = "+%d more" % rest
+		more.text = tr("+%d more") % rest
 		more.focus_mode = Control.FOCUS_NONE
 		more.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
 		more.custom_minimum_size = Vector2(0, 56)
@@ -824,6 +835,7 @@ func _style_banner() -> void:
 	box.content_margin_right = 16
 	_banner.add_theme_color_override("font_color", Palette.current()["bg"])
 	_banner.add_theme_font_size_override("font_size", 18)
+	_banner.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	for state in ["normal", "hover", "pressed", "focus"]:
 		_banner.add_theme_stylebox_override(state, box)
 
@@ -866,10 +878,10 @@ func _banner_text(project: Dictionary, wrapped_ids: Array) -> String:
 		if typeof(link) == TYPE_DICTIONARY and str(link.get("to", "")) == wrapped_id and str(link.get("on", "")) == "wrap":
 			follower = counter
 	if not follower.is_empty():
-		return "%s %d done" % [str(follower.get("name", "Counter")), int(follower.get("value", 0))]
+		return tr("%s %d done") % [str(follower.get("name", tr("Counter"))), int(follower.get("value", 0))]
 	if wrapped.is_empty():
 		return ""
-	return "%s %d done" % [str(wrapped.get("name", "Counter")), int(wrapped.get("reset_at", 0))]
+	return tr("%s %d done") % [str(wrapped.get("name", tr("Counter"))), int(wrapped.get("reset_at", 0))]
 
 
 func _main_counter(project: Dictionary) -> Dictionary:

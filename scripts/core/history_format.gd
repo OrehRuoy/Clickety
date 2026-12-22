@@ -11,7 +11,7 @@ static func lines(project: Dictionary, limit: int = 200) -> PackedStringArray:
 	var names := {}
 	for counter in project.get("counters", []):
 		if typeof(counter) == TYPE_DICTIONARY:
-			names[str(counter.get("id", ""))] = str(counter.get("name", "Row"))
+			names[str(counter.get("id", ""))] = str(counter.get("name", TranslationServer.translate("Row")))
 	var order: Array[String] = []
 	var groups := {}
 	for index in range(start, history.size()):
@@ -26,7 +26,7 @@ static func lines(project: Dictionary, limit: int = 200) -> PackedStringArray:
 			var before := int(row.get("v", 0)) - int(row.get("d", 0))
 			groups[key] = {
 				"label": _day_label(when),
-				"name": str(names.get(counter_id, "Row")),
+				"name": str(names.get(counter_id, TranslationServer.translate("Row"))),
 				"start": before,
 				"end": int(row.get("v", 0)),
 				"delta": int(row.get("d", 0)),
@@ -46,7 +46,7 @@ static func lines(project: Dictionary, limit: int = 200) -> PackedStringArray:
 
 static func weekday(unix_time: int) -> String:
 	var when := _local(unix_time)
-	return _DAYS[clampi(int(when.get("weekday", 0)), 0, 6)]
+	return TranslationServer.translate(_DAYS[clampi(int(when.get("weekday", 0)), 0, 6)])
 
 
 static func _local(unix_time: int) -> Dictionary:
@@ -56,5 +56,6 @@ static func _local(unix_time: int) -> Dictionary:
 
 static func _day_label(when: Dictionary) -> String:
 	var month := clampi(int(when.get("month", 1)), 1, 12)
-	var day_name: String = _DAYS[clampi(int(when.get("weekday", 0)), 0, 6)]
-	return "%s %s %d" % [day_name, _MONTHS[month], int(when.get("day", 1))]
+	var day_name := str(TranslationServer.translate(_DAYS[clampi(int(when.get("weekday", 0)), 0, 6)]))
+	var month_name := str(TranslationServer.translate(_MONTHS[month]))
+	return str(TranslationServer.translate("%s %s %d")) % [day_name, month_name, int(when.get("day", 1))]
