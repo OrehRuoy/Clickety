@@ -120,6 +120,7 @@ func _ready() -> void:
 	_apply_hands()
 	_paint()
 	_numeral.resized.connect(_center_numeral)
+	resized.connect(_fit_layout)
 	get_viewport().size_changed.connect(_fit_layout)
 	_linked.visible = false
 	_set_awake(true)
@@ -324,8 +325,12 @@ func _refresh() -> void:
 	_fit_layout()
 
 
+func _layout_width() -> float:
+	return size.x if size.x > 8.0 else get_viewport().get_visible_rect().size.x
+
+
 func _fit_layout() -> void:
-	var width := get_viewport().get_visible_rect().size.x
+	var width := _layout_width()
 	_column.custom_minimum_size.x = Layout.column_width(width)
 	var digits := maxi(_numeral.text.length(), 1)
 	var base := int(round((240.0 if width >= _IPAD_WIDTH else 160.0) * AppSettings.text_scale()))
@@ -703,7 +708,7 @@ func _rebuild_chips(project: Dictionary, focused_id: String) -> void:
 	_chips.visible = not extras.is_empty()
 	if extras.is_empty():
 		return
-	var wide := get_viewport().get_visible_rect().size.x >= _IPAD_WIDTH
+	var wide := _layout_width() >= _IPAD_WIDTH
 	var shown := mini(extras.size(), 3)
 	for index in shown:
 		_chips.add_child(_chip_button(extras[index], focused_id, wide))

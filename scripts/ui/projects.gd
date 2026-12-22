@@ -100,30 +100,20 @@ func _row(project: Dictionary, is_active: bool) -> HBoxContainer:
 	text.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	text.alignment = BoxContainer.ALIGNMENT_CENTER
-	var title_line := HBoxContainer.new()
-	title_line.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	title_line.add_theme_constant_override("separation", 8)
 	var name_label := Label.new()
 	name_label.text = str(project.get("name", "Project"))
 	name_label.add_theme_font_size_override("font_size", 20)
 	name_label.add_theme_color_override("font_color", palette["ink"])
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	name_label.clip_text = true
+	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	title_line.add_child(name_label)
-	if is_active:
-		var badge := Label.new()
-		badge.text = "Active"
-		badge.add_theme_font_size_override("font_size", 13)
-		badge.add_theme_color_override("font_color", palette["accent"])
-		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		title_line.add_child(badge)
 	var meta := Label.new()
 	meta.text = _meta(project)
 	meta.add_theme_font_size_override("font_size", 15)
 	meta.add_theme_color_override("font_color", palette["muted"])
 	meta.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	text.add_child(title_line)
+	text.add_child(name_label)
 	text.add_child(meta)
 	var value := int(_main(project).get("value", 0))
 	var target := int(project.get("target", 0))
@@ -136,15 +126,29 @@ func _row(project: Dictionary, is_active: bool) -> HBoxContainer:
 		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		Palette.paint_progress(bar, palette)
 		text.add_child(bar)
+	var right_col := VBoxContainer.new()
+	right_col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	right_col.alignment = BoxContainer.ALIGNMENT_CENTER
+	right_col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	right_col.add_theme_constant_override("separation", 2)
+	if is_active:
+		var badge := Label.new()
+		badge.text = "Active"
+		badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		badge.add_theme_font_size_override("font_size", 12)
+		badge.add_theme_color_override("font_color", palette["accent"])
+		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		right_col.add_child(badge)
 	var value_label := Label.new()
 	value_label.text = "%d / %d" % [value, target] if target > 0 else str(value)
+	value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	value_label.add_theme_font_size_override("font_size", 19)
 	value_label.add_theme_color_override("font_color", palette["ink"])
-	value_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	value_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	right_col.add_child(value_label)
 	row.add_child(mark)
 	row.add_child(text)
-	row.add_child(value_label)
+	row.add_child(right_col)
 	button.add_child(row)
 	row.layout_mode = 1
 	row.set_anchors_preset(Control.PRESET_FULL_RECT)

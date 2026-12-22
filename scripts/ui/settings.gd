@@ -112,16 +112,16 @@ func _build() -> void:
 	if OS.is_debug_build() and not AppInfo.SCREENSHOT_MODE:
 		_choice(body, "Test notification in 1 minute", _on_test_reminder)
 		_choice(body, "Preview enjoying question", _on_preview_enjoying)
-	_section(body, "Purchase")
-	_unlock = _choice(body, "Unlock", _on_unlock_row)
-	_choice(body, "Restore purchases", _on_restore)
-	_status = _label(body, "")
-	_status.visible = false
 	_section(body, "Your data")
 	_choice(body, "Save a backup file", _on_save_backup)
 	_choice(body, "Restore from a backup file", _on_open_restore)
 	_saved = _label(body, "")
 	_saved.visible = false
+	_section(body, "Purchase")
+	_unlock = _choice(body, "Unlock", _on_unlock_row)
+	_choice(body, "Restore purchases", _on_restore)
+	_status = _label(body, "")
+	_status.visible = false
 	_section(body, "About")
 	_choice(body, "Leave a review", _on_leave_review)
 	_review_note = _label(body, "")
@@ -133,6 +133,11 @@ func _build() -> void:
 
 
 func _section(parent: VBoxContainer, text: String) -> void:
+	if parent.get_child_count() > 0:
+		var gap := Control.new()
+		gap.custom_minimum_size = Vector2(0, 8)
+		gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		parent.add_child(gap)
 	var label := _label(parent, text)
 	_sections.append(label)
 

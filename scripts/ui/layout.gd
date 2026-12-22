@@ -15,6 +15,8 @@ static func fit_column(column: Control) -> void:
 	if parent == null:
 		return
 	var available := parent.size.x
+	if parent is MarginContainer:
+		available -= float(parent.get_theme_constant("margin_left") + parent.get_theme_constant("margin_right"))
 	if available < 8.0:
 		return
 	var width := minf(available, MAX_COLUMN_WIDTH)
