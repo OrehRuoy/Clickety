@@ -1,15 +1,18 @@
 extends Control
 
-var _wordmark: TextureRect
+var _wordmark: Control
 
 
 func _ready() -> void:
-	_wordmark = Mark.wordmark(240.0, 68.0)
+	var title := %Column.get_node_or_null("Title") as Label
+	Layout.build_header(%Column, %Back, title)
+	_wordmark = Mark.wordmark(200.0, 48.0)
 	%Column.add_child(_wordmark)
 	%Column.move_child(_wordmark, 1)
 	%Back.pressed.connect(_on_back)
-	Palette.paint_back(%Back)
 	%Background.color = Palette.current()["bg"]
+	Palette.paint_scroll(%Scroll)
+	Layout.pad_scroll_body(%Scroll, %List)
 	AppSettings.changed.connect(_on_appearance)
 	%Debug.visible = OS.is_debug_build() and not AppInfo.SCREENSHOT_MODE
 	if OS.is_debug_build():
@@ -19,6 +22,7 @@ func _ready() -> void:
 	%Pretend.pressed.connect(_on_pretend)
 	%Sample.pressed.connect(_on_sample)
 	Purchase.unlocked_changed.connect(_on_unlocked_paint)
+	TouchScroll.protect(%Scroll)
 	get_viewport().size_changed.connect(_fit_column)
 	call_deferred("_fit_column")
 	_fill()
@@ -30,6 +34,8 @@ func _on_appearance(key: String) -> void:
 	%Background.color = Palette.current()["bg"]
 	Mark.refresh_wordmark(_wordmark)
 	Palette.paint_back(%Back)
+	Palette.paint_scroll(%Scroll)
+	AppTheme.repaint_tree(self)
 	_fill()
 
 
@@ -46,45 +52,78 @@ func _fill() -> void:
 		else:
 			active.append(project)
 	if active.is_empty():
-		%List.add_child(Mark.brand(168.0, 148.0))
+		%List.add_child(Mark.brand(136.0, 136.0))
+		var empty := Label.new()
+		empty.text = "No active projects yet"
+		empty.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		empty.add_theme_font_size_override("font_size", 18)
+		empty.add_theme_color_override("font_color", Palette.current()["muted"])
+		%List.add_child(empty)
+	var current_id := str(Store.active_project().get("id", ""))
 	for project in active:
-		%List.add_child(_row(project))
+		%List.add_child(_row(project, str(project.get("id", "")) == current_id))
 	for project in archived:
-		%Archived.add_child(_row(project))
+		%Archived.add_child(_row(project, str(project.get("id", "")) == current_id))
 	%ArchivedToggle.visible = not archived.is_empty()
 	_paint_new()
 	%ArchivedToggle.text = "Archived (%d)" % archived.size()
 
 
-func _row(project: Dictionary) -> Button:
+func _row(project: Dictionary, is_active: bool) -> HBoxContainer:
+	var palette := Palette.current()
+	var id := str(project.get("id", ""))
+	var wrapper := HBoxContainer.new()
+	wrapper.add_theme_constant_override("separation", 8)
 	var button := Button.new()
 	button.text = ""
-	button.custom_minimum_size = Vector2(0, 72)
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.focus_mode = Control.FOCUS_NONE
-	button.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
-	var style := StyleBoxFlat.new()
-	style.bg_color = Palette.current()["surface"]
-	style.set_corner_radius_all(12)
-	for state in ["normal", "hover", "pressed", "focus"]:
+	button.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
+	var style := AppTheme.card(palette, 14)
+	if is_active:
+		style.border_color = palette["accent"]
+		style.set_border_width_all(2)
+	var pressed := style.duplicate() as StyleBoxFlat
+	var tint: Color = palette["accent"]
+	tint.a = 0.14
+	pressed.bg_color = tint
+	pressed.border_color = palette["accent"]
+	for state in ["normal", "hover", "focus"]:
 		button.add_theme_stylebox_override(state, style)
+	button.add_theme_stylebox_override("pressed", pressed)
 	var row := HBoxContainer.new()
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_theme_constant_override("separation", 12)
 	var craft := "hook" if str(project.get("craft", "knit")) == "crochet" else "needles"
-	var mark := Mark.icon(craft, Palette.current()["accent"], 36.0)
+	var mark := Mark.icon(craft, palette["accent"], 36.0)
 	var text := VBoxContainer.new()
 	text.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	text.alignment = BoxContainer.ALIGNMENT_CENTER
+	var title_line := HBoxContainer.new()
+	title_line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	title_line.add_theme_constant_override("separation", 8)
 	var name_label := Label.new()
 	name_label.text = str(project.get("name", "Project"))
 	name_label.add_theme_font_size_override("font_size", 20)
+	name_label.add_theme_color_override("font_color", palette["ink"])
+	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	name_label.clip_text = true
 	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	title_line.add_child(name_label)
+	if is_active:
+		var badge := Label.new()
+		badge.text = "Active"
+		badge.add_theme_font_size_override("font_size", 13)
+		badge.add_theme_color_override("font_color", palette["accent"])
+		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		title_line.add_child(badge)
 	var meta := Label.new()
 	meta.text = _meta(project)
-	meta.add_theme_font_size_override("font_size", 16)
-	meta.add_theme_color_override("font_color", Palette.current()["muted"])
+	meta.add_theme_font_size_override("font_size", 15)
+	meta.add_theme_color_override("font_color", palette["muted"])
 	meta.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	text.add_child(name_label)
+	text.add_child(title_line)
 	text.add_child(meta)
 	var value := int(_main(project).get("value", 0))
 	var target := int(project.get("target", 0))
@@ -95,11 +134,13 @@ func _row(project: Dictionary) -> Button:
 		bar.show_percentage = false
 		bar.custom_minimum_size = Vector2(0, 8)
 		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		Palette.paint_progress(bar, Palette.current())
+		Palette.paint_progress(bar, palette)
 		text.add_child(bar)
 	var value_label := Label.new()
-	value_label.text = "%d of %d" % [value, target] if target > 0 else str(value)
-	value_label.add_theme_font_size_override("font_size", 20)
+	value_label.text = "%d / %d" % [value, target] if target > 0 else str(value)
+	value_label.add_theme_font_size_override("font_size", 19)
+	value_label.add_theme_color_override("font_color", palette["ink"])
+	value_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	value_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(mark)
 	row.add_child(text)
@@ -112,9 +153,20 @@ func _row(project: Dictionary) -> Button:
 	row.offset_right = -12
 	row.offset_bottom = -8
 	button.custom_minimum_size.y = 88 if target > 0 else 72
-	var id := str(project.get("id", ""))
 	button.pressed.connect(_open_project.bind(id))
-	return button
+	wrapper.add_child(button)
+	var edit_btn := Button.new()
+	edit_btn.text = "⋯"
+	edit_btn.custom_minimum_size = Vector2(56, 56)
+	edit_btn.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	edit_btn.focus_mode = Control.FOCUS_NONE
+	edit_btn.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
+	edit_btn.accessibility_name = "Edit %s" % str(project.get("name", "Project"))
+	edit_btn.add_theme_font_size_override("font_size", 22)
+	AppTheme.paint_card(edit_btn, 10)
+	edit_btn.pressed.connect(_edit_project.bind(id))
+	wrapper.add_child(edit_btn)
+	return wrapper
 
 
 func _meta(project: Dictionary) -> String:
@@ -135,6 +187,12 @@ func _main(project: Dictionary) -> Dictionary:
 func _open_project(id: String) -> void:
 	Store.set_active(id)
 	get_tree().change_scene_to_file("res://scenes/counter.tscn")
+
+
+func _edit_project(id: String) -> void:
+	Store.creating_project = false
+	Store.begin_edit(id, "projects")
+	get_tree().change_scene_to_file("res://scenes/project_edit.tscn")
 
 
 func _paint_new() -> void:
@@ -164,6 +222,7 @@ func _on_new() -> void:
 		get_tree().change_scene_to_file("res://scenes/unlock.tscn")
 		return
 	var project := Store.create_project("Project", "knit")
+	Store.creating_project = true
 	Store.begin_edit(str(project["id"]), "projects")
 	get_tree().change_scene_to_file("res://scenes/project_edit.tscn")
 

@@ -37,22 +37,18 @@ theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 script = ExtResource("2_safe")
 
-[node name="Scroll" type="ScrollContainer" parent="SafeArea"]
+[node name="RootCol" type="VBoxContainer" parent="SafeArea"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+theme_override_constants/separation = 8
 
-[node name="Column" type="VBoxContainer" parent="SafeArea/Scroll"]
+[node name="Back" type="Button" parent="SafeArea/RootCol"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(92, 44)
 layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 10
-
-[node name="Back" type="Button" parent="SafeArea/Scroll/Column"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 56)
-layout_mode = 2
+size_flags_horizontal = 0
 theme_override_font_sizes/font_size = 18
 focus_mode = 0
 flat = true
@@ -60,17 +56,31 @@ action_mode = 0
 alignment = 0
 text = "Back"
 
-[node name="Title" type="Label" parent="SafeArea/Scroll/Column"]
+[node name="Title" type="Label" parent="SafeArea/RootCol"]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 22
 text = "Counters"
 
-[node name="List" type="VBoxContainer" parent="SafeArea/Scroll/Column"]
+[node name="Scroll" type="ScrollContainer" parent="SafeArea/RootCol"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Column" type="VBoxContainer" parent="SafeArea/RootCol/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="List" type="VBoxContainer" parent="SafeArea/RootCol/Scroll/Column"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Add" type="Button" parent="SafeArea/Scroll/Column"]
+[node name="Add" type="Button" parent="SafeArea/RootCol/Scroll/Column"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
@@ -79,13 +89,13 @@ focus_mode = 0
 action_mode = 0
 text = "+ Add counter"
 
-[node name="Presets" type="VBoxContainer" parent="SafeArea/Scroll/Column"]
+[node name="Presets" type="VBoxContainer" parent="SafeArea/RootCol/Scroll/Column"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="RepeatPreset" type="Button" parent="SafeArea/Scroll/Column/Presets"]
+[node name="RepeatPreset" type="Button" parent="SafeArea/RootCol/Scroll/Column/Presets"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
@@ -95,7 +105,7 @@ action_mode = 0
 alignment = 0
 text = "Repeat every N rows"
 
-[node name="IndependentPreset" type="Button" parent="SafeArea/Scroll/Column/Presets"]
+[node name="IndependentPreset" type="Button" parent="SafeArea/RootCol/Scroll/Column/Presets"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
@@ -105,7 +115,7 @@ action_mode = 0
 alignment = 0
 text = "Independent counter"
 
-[node name="CustomPreset" type="Button" parent="SafeArea/Scroll/Column/Presets"]
+[node name="CustomPreset" type="Button" parent="SafeArea/RootCol/Scroll/Column/Presets"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
@@ -115,7 +125,7 @@ action_mode = 0
 alignment = 0
 text = "Custom"
 
-[node name="PresetCancel" type="Button" parent="SafeArea/Scroll/Column/Presets"]
+[node name="PresetCancel" type="Button" parent="SafeArea/RootCol/Scroll/Column/Presets"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
@@ -126,19 +136,25 @@ action_mode = 0
 alignment = 0
 text = "Cancel"
 
-[node name="Form" type="VBoxContainer" parent="SafeArea/Scroll/Column"]
+[node name="Form" type="VBoxContainer" parent="SafeArea/RootCol/Scroll/Column"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="FormTitle" type="Label" parent="SafeArea/Scroll/Column/Form"]
+[node name="FormTitle" type="Label" parent="SafeArea/RootCol/Scroll/Column/Form"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Custom"
 
-[node name="Name" type="LineEdit" parent="SafeArea/Scroll/Column/Form"]
+[node name="NameLabel" type="Label" parent="SafeArea/RootCol/Scroll/Column/Form"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Name"
+
+[node name="Name" type="LineEdit" parent="SafeArea/RootCol/Scroll/Column/Form"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
@@ -146,59 +162,111 @@ theme_override_font_sizes/font_size = 18
 max_length = 40
 placeholder_text = "Stitches"
 
-[node name="N" type="LineEdit" parent="SafeArea/Scroll/Column/Form"]
+[node name="NLabel" type="Label" parent="SafeArea/RootCol/Scroll/Column/Form"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Every N rows (2–200)"
+
+[node name="N" type="LineEdit" parent="SafeArea/RootCol/Scroll/Column/Form"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
-placeholder_text = "Every N rows (2-200)"
+placeholder_text = "8"
 alignment = 1
 
-[node name="Start" type="LineEdit" parent="SafeArea/Scroll/Column/Form"]
+[node name="ValueLabel" type="Label" parent="SafeArea/RootCol/Scroll/Column/Form"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Current count"
+
+[node name="Value" type="LineEdit" parent="SafeArea/RootCol/Scroll/Column/Form"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+placeholder_text = "0"
+alignment = 1
+
+[node name="StartLabel" type="Label" parent="SafeArea/RootCol/Scroll/Column/Form"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Start at"
+
+[node name="Start" type="LineEdit" parent="SafeArea/RootCol/Scroll/Column/Form"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
-placeholder_text = "Start"
+placeholder_text = "0"
 alignment = 1
 
-[node name="Step" type="LineEdit" parent="SafeArea/Scroll/Column/Form"]
+[node name="StepLabel" type="Label" parent="SafeArea/RootCol/Scroll/Column/Form"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Step size"
+
+[node name="Step" type="LineEdit" parent="SafeArea/RootCol/Scroll/Column/Form"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
-placeholder_text = "Step"
+placeholder_text = "1"
 alignment = 1
 
-[node name="Wraps" type="LineEdit" parent="SafeArea/Scroll/Column/Form"]
+[node name="WrapsLabel" type="Label" parent="SafeArea/RootCol/Scroll/Column/Form"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Wraps at (0 = never)"
+
+[node name="Wraps" type="LineEdit" parent="SafeArea/RootCol/Scroll/Column/Form"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
-placeholder_text = "Wraps at (0 = never)"
+placeholder_text = "0"
 alignment = 1
 
-[node name="Follows" type="OptionButton" parent="SafeArea/Scroll/Column/Form"]
+[node name="FollowsLabel" type="Label" parent="SafeArea/RootCol/Scroll/Column/Form"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Follows"
+
+[node name="Follows" type="OptionButton" parent="SafeArea/RootCol/Scroll/Column/Form"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 focus_mode = 0
 
-[node name="On" type="OptionButton" parent="SafeArea/Scroll/Column/Form"]
+[node name="OnLabel" type="Label" parent="SafeArea/RootCol/Scroll/Column/Form"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Trigger"
+
+[node name="On" type="OptionButton" parent="SafeArea/RootCol/Scroll/Column/Form"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 focus_mode = 0
 
-[node name="Error" type="Label" parent="SafeArea/Scroll/Column/Form"]
+[node name="Error" type="Label" parent="SafeArea/RootCol/Scroll/Column/Form"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 autowrap_mode = 3
 
-[node name="Save" type="Button" parent="SafeArea/Scroll/Column/Form"]
+[node name="Save" type="Button" parent="SafeArea/RootCol/Scroll/Column/Form"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
@@ -207,7 +275,7 @@ focus_mode = 0
 action_mode = 0
 text = "Save"
 
-[node name="FormCancel" type="Button" parent="SafeArea/Scroll/Column/Form"]
+[node name="FormCancel" type="Button" parent="SafeArea/RootCol/Scroll/Column/Form"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2

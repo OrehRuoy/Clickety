@@ -3,6 +3,7 @@ extends Node
 signal changed
 signal unlocked_changed(is_on: bool)
 signal price_ready(price: String)
+signal price_failed_changed
 signal purchase_error(message: String)
 
 const DATA_DIR := "user://data"
@@ -259,9 +260,10 @@ func _on_products_loaded(price: String) -> void:
 		price_ready.emit(_price)
 
 
-func _on_products_failed(plugin_text: String) -> void:
+func _on_products_failed(_plugin_text: String) -> void:
 	_price_failed = true
-	_fail(plugin_text)
+	_busy = false
+	price_failed_changed.emit()
 
 
 func _pull_live_price() -> void:

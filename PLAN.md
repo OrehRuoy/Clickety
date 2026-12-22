@@ -86,3 +86,5 @@ RESULT: PASS
 2026-09-30 — Step 13: 1.0.0 release candidate. release_report.sh RESULT: PASS. The widget spike panel is removed. TestFlight upload waits.
 2026-09-30 - UI sweep: shared app theme (cards, switches, scrollbars, menus), scroll-safe taps on every scrolling screen, Back buttons, widget redesign (not compiled locally). release_report.sh RESULT: PASS.
 2026-09-30 — Enjoying prompt: once, on the 3rd open or later, never on the install day. Yes opens the App Store review. No sends optional feedback through Web3Forms.
+2026-12-22 — Full audit sweep: fixed Bugs 1–18, implemented Designs 1–14, replaced icon/splash/brand/craft icons with Nano Banana assets, flipped WIDGET_SHIPPED=true, and added regression tests.
+2026-12-22 — Bumped version to 1.0.3 (build 27) and added tools/raw_screenshots.tscn for App Store Connect raw captures (6.3" iPhone & 13" iPad).

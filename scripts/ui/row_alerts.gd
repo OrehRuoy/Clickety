@@ -7,20 +7,32 @@ var _list: VBoxContainer
 var _form: VBoxContainer
 var _text: LineEdit
 var _row: LineEdit
+var _row_label: Label
 var _every: LineEdit
+var _every_label: Label
 var _from: LineEdit
+var _from_label: Label
 var _counter: OptionButton
+var _at_button: Button
+var _every_button: Button
+var _save_button: Button
 var _error: Label
 var _add: Button
+var _field_labels: Array[Label] = []
 
 
 func _ready() -> void:
+	var title := %Column.get_node_or_null("Title") as Label
+	Layout.build_header(%Column, %Back, title)
+	Layout.pad_scroll_body(%Scroll, %Body)
 	%Background.color = Palette.current()["bg"]
 	AppSettings.changed.connect(_on_appearance)
 	%Back.pressed.connect(_on_back)
+	TouchScroll.protect(%Scroll)
 	get_viewport().size_changed.connect(_fit_column)
 	call_deferred("_fit_column")
 	_build()
+	_paint_theme()
 	_project = Store.project_by_id(Store.editing_id)
 	if _project.is_empty():
 		call_deferred("_on_back")
@@ -34,14 +46,13 @@ func _ready() -> void:
 func _build() -> void:
 	var body: VBoxContainer = %Body
 	_add = Button.new()
-	var add := _add
 	_paint_add()
-	add.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	add.custom_minimum_size = Vector2(0, 56)
-	add.focus_mode = Control.FOCUS_NONE
-	add.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
-	add.pressed.connect(_on_add)
-	body.add_child(add)
+	_add.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_add.custom_minimum_size = Vector2(0, 56)
+	_add.focus_mode = Control.FOCUS_NONE
+	_add.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
+	_add.pressed.connect(_on_add)
+	body.add_child(_add)
 	_list = VBoxContainer.new()
 	_list.add_theme_constant_override("separation", 8)
 	body.add_child(_list)
@@ -49,33 +60,49 @@ func _build() -> void:
 	_form.visible = false
 	_form.add_theme_constant_override("separation", 8)
 	body.add_child(_form)
-	_text = _field(_form, "Decrease")
-	_row = _field(_form, "40")
-	_every = _field(_form, "6")
-	_from = _field(_form, "0")
+	_form_label(_form, "Alert note")
+	_text = _field(_form, "Decrease, Buttonhole, Switch color...")
+	_form_label(_form, "Counter")
 	_counter = OptionButton.new()
 	_counter.custom_minimum_size = Vector2(0, 56)
 	_counter.focus_mode = Control.FOCUS_NONE
 	_form.add_child(_counter)
+	_form_label(_form, "Alert type")
 	var kinds := HBoxContainer.new()
 	kinds.add_theme_constant_override("separation", 8)
 	_form.add_child(kinds)
-	var at_button := _button("At row N")
-	at_button.pressed.connect(_set_kind.bind("at"))
-	kinds.add_child(at_button)
-	var every_button := _button("Every N rows")
-	every_button.pressed.connect(_set_kind.bind("every"))
-	kinds.add_child(every_button)
-	var save := _button("Save")
-	save.pressed.connect(_on_save)
-	_form.add_child(save)
+	_at_button = _button("At row N")
+	_at_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_at_button.pressed.connect(_set_kind.bind("at"))
+	kinds.add_child(_at_button)
+	_every_button = _button("Every N rows")
+	_every_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_every_button.pressed.connect(_set_kind.bind("every"))
+	kinds.add_child(_every_button)
+	_row_label = _form_label(_form, "At row number")
+	_row = _field(_form, "40")
+	_every_label = _form_label(_form, "Every N rows")
+	_every = _field(_form, "6")
+	_from_label = _form_label(_form, "Starting after row")
+	_from = _field(_form, "0")
+	_save_button = _button("Save")
+	_save_button.pressed.connect(_on_save)
+	_form.add_child(_save_button)
 	var cancel := _button("Cancel")
 	cancel.pressed.connect(_show_list)
 	_form.add_child(cancel)
 	_error = Label.new()
 	_error.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_error.add_theme_color_override("font_color", Palette.current()["accent"])
 	_form.add_child(_error)
+
+
+func _form_label(parent: VBoxContainer, text: String) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.add_theme_font_size_override("font_size", 15)
+	parent.add_child(label)
+	_field_labels.append(label)
+	return label
 
 
 func _field(parent: VBoxContainer, placeholder: String) -> LineEdit:
@@ -91,8 +118,7 @@ func _button(label: String) -> Button:
 	button.text = label
 	button.custom_minimum_size = Vector2(0, 56)
 	button.focus_mode = Control.FOCUS_NONE
-	button.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
-	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
 	return button
 
 
@@ -101,27 +127,87 @@ func _fill() -> void:
 		_list.remove_child(child)
 		child.free()
 	_fill_counters()
-	for alert in _project.get("alerts", []):
+	var alerts: Array = _project.get("alerts", [])
+	if alerts.is_empty():
+		var card := PanelContainer.new()
+		var box := AppTheme.card(Palette.current(), 14)
+		box.content_margin_top = 16
+		box.content_margin_bottom = 16
+		card.add_theme_stylebox_override("panel", box)
+		var empty := Label.new()
+		empty.text = "No row alerts yet.\nExample: “Decrease every 6 rows” or “Buttonhole at row 40.”"
+		empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		empty.add_theme_color_override("font_color", Palette.current()["muted"])
+		card.add_child(empty)
+		_list.add_child(card)
+		return
+	for alert in alerts:
 		if typeof(alert) != TYPE_DICTIONARY:
 			continue
 		_list.add_child(_row_for(alert))
 
 
-func _row_for(alert: Dictionary) -> HBoxContainer:
+func _row_for(alert: Dictionary) -> PanelContainer:
+	var palette := Palette.current()
+	var card := PanelContainer.new()
+	var box := AppTheme.card(palette, 14)
+	box.content_margin_left = 14
+	box.content_margin_right = 12
+	box.content_margin_top = 10
+	box.content_margin_bottom = 10
+	card.add_theme_stylebox_override("panel", box)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
-	var label := Label.new()
-	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.text = "%s\n%s" % [str(alert.get("text", "Alert")), _rule(alert)]
-	row.add_child(label)
+	card.add_child(row)
+	var text_col := VBoxContainer.new()
+	text_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	text_col.alignment = BoxContainer.ALIGNMENT_CENTER
+	var title := Label.new()
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	title.add_theme_font_size_override("font_size", 18)
+	title.add_theme_color_override("font_color", palette["ink"])
+	title.text = str(alert.get("text", "Alert"))
+	var rule := Label.new()
+	rule.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	rule.add_theme_font_size_override("font_size", 15)
+	rule.add_theme_color_override("font_color", palette["muted"])
+	rule.text = _rule(alert)
+	text_col.add_child(title)
+	text_col.add_child(rule)
+	row.add_child(text_col)
+	var alert_id := str(alert.get("id", ""))
+	if str(alert.get("kind", "")) == "at" and bool(alert.get("done", false)):
+		var rearm := _button("Re-arm")
+		rearm.custom_minimum_size = Vector2(76, 48)
+		rearm.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		rearm.pressed.connect(_rearm_alert.bind(alert_id))
+		row.add_child(rearm)
 	var edit := _button("Edit")
-	edit.pressed.connect(_open_edit.bind(str(alert.get("id", ""))))
+	edit.custom_minimum_size = Vector2(64, 48)
+	edit.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	edit.pressed.connect(_open_edit.bind(alert_id))
 	row.add_child(edit)
 	var remove := _button("Delete")
-	remove.pressed.connect(_on_delete.bind(str(alert.get("id", ""))))
+	remove.custom_minimum_size = Vector2(72, 48)
+	remove.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var danger := Palette.danger()
+	remove.add_theme_color_override("font_color", danger)
+	remove.add_theme_color_override("font_hover_color", danger)
+	remove.add_theme_color_override("font_pressed_color", danger)
+	remove.pressed.connect(_on_delete.bind(alert_id))
 	row.add_child(remove)
-	return row
+	return card
+
+
+func _rearm_alert(alert_id: String) -> void:
+	for alert in _project.get("alerts", []):
+		if typeof(alert) == TYPE_DICTIONARY and str(alert.get("id", "")) == alert_id:
+			var updated: Dictionary = alert.duplicate(true)
+			updated["done"] = false
+			Store.save_alert(str(_project.get("id", "")), updated)
+			_project = Store.project_by_id(Store.editing_id)
+			_fill()
+			return
 
 
 func _rule(alert: Dictionary) -> String:
@@ -177,16 +263,26 @@ func _open_edit(alert_id: String) -> void:
 
 func _show_form() -> void:
 	_list.visible = false
+	_add.visible = false
 	_form.visible = true
-	_row.visible = _kind == "at"
-	_every.visible = _kind == "every"
-	_from.visible = _kind == "every"
+	var is_at := _kind == "at"
+	_row.visible = is_at
+	_row_label.visible = is_at
+	_every.visible = not is_at
+	_every_label.visible = not is_at
+	_from.visible = not is_at
+	_from_label.visible = not is_at
+	Palette.paint_action(_at_button, is_at)
+	Palette.paint_action(_every_button, not is_at)
+	Palette.paint_action(_save_button, true)
 
 
 func _show_list() -> void:
 	_form.visible = false
 	_list.visible = true
+	_add.visible = true
 	_project = Store.project_by_id(Store.editing_id)
+	_paint_add()
 	_fill()
 
 
@@ -200,27 +296,30 @@ func _on_save() -> void:
 	if text == "":
 		_error.text = "Add a short note, like Decrease or Buttonhole."
 		return
+	var selected_cid := _selected_counter()
 	var alert := {
 		"id": _editing_id,
 		"kind": _kind,
-		"counter_id": _selected_counter(),
+		"counter_id": selected_cid,
 		"text": text,
-		"done": _kept_done(),
+		"done": false,
 	}
 	if _kind == "at":
-		if not _row.text.is_valid_int():
+		if not _row.text.strip_edges().is_valid_int():
 			_error.text = "Use a row number."
 			return
-		alert["row"] = int(_row.text)
+		var new_row := int(_row.text.strip_edges())
+		alert["row"] = new_row
+		alert["done"] = _kept_done(new_row, selected_cid)
 	else:
-		if not _every.text.is_valid_int() or int(_every.text) < 1:
+		if not _every.text.strip_edges().is_valid_int() or int(_every.text.strip_edges()) < 1:
 			_error.text = "Use a number of rows."
 			return
-		if not _from.text.is_valid_int():
+		if not _from.text.strip_edges().is_valid_int():
 			_error.text = "Use a starting row."
 			return
-		alert["every"] = int(_every.text)
-		alert["from"] = int(_from.text)
+		alert["every"] = int(_every.text.strip_edges())
+		alert["from"] = int(_from.text.strip_edges())
 	Store.save_alert(str(_project.get("id", "")), alert)
 	_show_list()
 
@@ -231,11 +330,13 @@ func _on_delete(alert_id: String) -> void:
 	_fill()
 
 
-func _kept_done() -> bool:
+func _kept_done(new_row: int, new_counter_id: String) -> bool:
 	if _editing_id == "" or _kind != "at":
 		return false
 	for alert in _project.get("alerts", []):
 		if typeof(alert) == TYPE_DICTIONARY and str(alert.get("id", "")) == _editing_id:
+			if int(alert.get("row", -1)) != new_row or str(alert.get("counter_id", "")) != new_counter_id:
+				return false
 			return bool(alert.get("done", false))
 	return false
 
@@ -262,16 +363,39 @@ func _main_id() -> String:
 	return ""
 
 
+func _paint_theme() -> void:
+	var palette := Palette.current()
+	%Background.color = palette["bg"]
+	var title := %Column.get_node_or_null("HeaderBar/Title") as Label
+	if title != null:
+		title.add_theme_color_override("font_color", palette["ink"])
+	for lbl in _field_labels:
+		lbl.add_theme_color_override("font_color", palette["muted"])
+	if _error != null:
+		_error.add_theme_color_override("font_color", palette["accent"])
+	Palette.paint_back(%Back)
+	Palette.paint_scroll(%Scroll)
+	_paint_add()
+	if _form != null and _form.visible:
+		Palette.paint_action(_at_button, _kind == "at")
+		Palette.paint_action(_every_button, _kind != "at")
+		Palette.paint_action(_save_button, true)
+
+
 func _on_appearance(key: String) -> void:
-	if key == "theme" or key == "text_size":
-		%Background.color = Palette.current()["bg"]
+	if key != "theme" and key != "text_size":
+		return
+	_paint_theme()
+	AppTheme.repaint_tree(self)
+	if not _project.is_empty():
+		_fill()
 
 
 func _paint_add() -> void:
 	if _add == null:
 		return
 	var locked := not Purchase.is_unlocked()
-	_add.text = "Unlock" if locked else "Add alert"
+	_add.text = "Unlock" if locked else "+ Add alert"
 	Mark.show_lock(_add, locked)
 	Palette.paint_action(_add, not locked)
 

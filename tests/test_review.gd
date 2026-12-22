@@ -27,19 +27,23 @@ func _run() -> String:
 		return "FAIL: the new year did not start at 1"
 	if ReviewGate.next_count(now, now - 61 * 86400, 2) != 3:
 		return "FAIL: the same year did not increment"
-	if ReviewGate.enjoying_due("1.0.1", "", false, 1, 80, true):
+	if ReviewGate.enjoying_due("1.0.1", "", false, 1, 80, true, now, installed):
 		return "FAIL: asked on the first launch"
-	if ReviewGate.enjoying_due("1.0.1", "", false, 2, 49, false):
+	if ReviewGate.enjoying_due("1.0.1", "", false, 2, 80, true, now, installed):
+		return "FAIL: asked on the second launch"
+	if ReviewGate.enjoying_due("1.0.1", "", false, 3, 80, true, now, now - 60):
+		return "FAIL: asked on install day"
+	if ReviewGate.enjoying_due("1.0.1", "", false, 3, 49, false, now, installed):
 		return "FAIL: asked before 50 rows"
-	if not ReviewGate.enjoying_due("1.0.1", "", false, 2, 50, false):
+	if not ReviewGate.enjoying_due("1.0.1", "", false, 3, 50, false, now, installed):
 		return "FAIL: 50 rows did not qualify"
-	if not ReviewGate.enjoying_due("1.0.1", "", false, 2, 0, true):
+	if not ReviewGate.enjoying_due("1.0.1", "", false, 3, 0, true, now, installed):
 		return "FAIL: a finished repeat did not qualify"
-	if ReviewGate.enjoying_due("1.0.1", "1.0.1", false, 4, 80, true):
+	if ReviewGate.enjoying_due("1.0.1", "1.0.1", false, 4, 80, true, now, installed):
 		return "FAIL: asked twice in one version"
-	if not ReviewGate.enjoying_due("1.0.1", "1.0.0", false, 4, 80, false):
-		return "FAIL: a new version was blocked"
-	if ReviewGate.enjoying_due("1.0.1", "", true, 4, 90, true):
+	if ReviewGate.enjoying_due("1.0.1", "1.0.0", false, 4, 80, false, now, installed):
+		return "FAIL: asked again after a version update"
+	if ReviewGate.enjoying_due("1.0.1", "", true, 4, 90, true, now, installed):
 		return "FAIL: opt-out was ignored"
 	var project := {
 		"counters": [{"id": "m", "role": "main", "value": 0, "start": 0, "step": 1, "reset_at": 2}],

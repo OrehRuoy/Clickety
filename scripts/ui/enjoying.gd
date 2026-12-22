@@ -7,6 +7,11 @@ var _note: TextEdit
 var _status: Label
 var _send: Button
 var _busy := false
+var _dim: ColorRect
+var _center: CenterContainer
+var _kb_timer: Timer
+var _last_kb := -1
+var _dim_closed := false
 var preview := false
 
 
@@ -14,22 +19,24 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	z_index = 20
 	_fill(self)
-	var dim := ColorRect.new()
-	dim.color = Color(0, 0, 0, 0.45)
-	dim.mouse_filter = Control.MOUSE_FILTER_STOP
-	dim.gui_input.connect(_on_dim)
-	add_child(dim)
-	_fill(dim)
-	var center := CenterContainer.new()
-	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(center)
-	_fill(center)
-	resized.connect(_fill.bind(self))
-	resized.connect(_fill.bind(dim))
-	resized.connect(_fill.bind(center))
-	call_deferred("_fill", self)
-	call_deferred("_fill", dim)
-	call_deferred("_fill", center)
+	_dim = ColorRect.new()
+	_dim.color = Color(0, 0, 0, 0.45)
+	_dim.mouse_filter = Control.MOUSE_FILTER_STOP
+	_dim.gui_input.connect(_on_dim)
+	add_child(_dim)
+	_fill(_dim)
+	_center = CenterContainer.new()
+	_center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_center)
+	_fill(_center)
+	resized.connect(_on_resized)
+	call_deferred("_on_resized")
+	if OS.get_name() == "iOS":
+		_kb_timer = Timer.new()
+		_kb_timer.wait_time = 0.12
+		_kb_timer.autostart = true
+		_kb_timer.timeout.connect(_poll_keyboard)
+		add_child(_kb_timer)
 	var card := PanelContainer.new()
 	card.mouse_filter = Control.MOUSE_FILTER_STOP
 	var width := minf(360.0, get_viewport_rect().size.x - 48.0)
@@ -40,7 +47,7 @@ func _ready() -> void:
 	box.content_margin_top = 22
 	box.content_margin_bottom = 20
 	card.add_theme_stylebox_override("panel", box)
-	center.add_child(card)
+	_center.add_child(card)
 	_column = VBoxContainer.new()
 	_column.add_theme_constant_override("separation", 14)
 	_column.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -50,8 +57,34 @@ func _ready() -> void:
 		AppSettings.mark_enjoying_asked()
 
 
+func _on_resized() -> void:
+	_fill(self)
+	if _dim != null and is_instance_valid(_dim):
+		_fill(_dim)
+	_fill_center()
+
+
+func _poll_keyboard() -> void:
+	var kb := DisplayServer.virtual_keyboard_get_height()
+	if kb != _last_kb:
+		_last_kb = kb
+		_fill_center()
+
+
+func _fill_center() -> void:
+	if _center == null or not is_instance_valid(_center):
+		return
+	_fill(_center)
+	if OS.get_name() == "iOS":
+		var win := Vector2(DisplayServer.window_get_size())
+		var kb := DisplayServer.virtual_keyboard_get_height()
+		if win.y > 0.0 and kb > 0:
+			var visible := get_viewport().get_visible_rect().size
+			_center.offset_bottom = -kb * visible.y / win.y
+
+
 func _fill(node: Control) -> void:
-	node.layout_mode = Control.LAYOUT_MODE_ANCHORS
+	node.layout_mode = 1
 	node.set_anchors_preset(Control.PRESET_FULL_RECT)
 	node.offset_left = 0.0
 	node.offset_top = 0.0
@@ -115,6 +148,8 @@ func _show_form() -> void:
 
 
 func _on_yes() -> void:
+	if not preview:
+		AppSettings.opt_out_review()
 	_close()
 	Purchase.request_review()
 	AppSettings.mark_review(int(Time.get_unix_time_from_system()))
@@ -236,15 +271,17 @@ func _clear() -> void:
 
 
 func _on_dim(event: InputEvent) -> void:
-	if _busy:
+	if _busy or _dim_closed:
 		return
 	if event is InputEventMouseButton:
 		var mouse := event as InputEventMouseButton
 		if mouse.pressed and mouse.button_index == MOUSE_BUTTON_LEFT:
+			_dim_closed = true
 			_close()
 	elif event is InputEventScreenTouch:
 		var touch := event as InputEventScreenTouch
 		if touch.pressed:
+			_dim_closed = true
 			_close()
 
 

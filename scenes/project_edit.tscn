@@ -37,23 +37,18 @@ theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 script = ExtResource("2_safe")
 
-[node name="Scroll" type="ScrollContainer" parent="SafeArea"]
+[node name="RootCol" type="VBoxContainer" parent="SafeArea"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-horizontal_scroll_mode = 0
+theme_override_constants/separation = 8
 
-[node name="Column" type="VBoxContainer" parent="SafeArea/Scroll"]
+[node name="Back" type="Button" parent="SafeArea/RootCol"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(92, 44)
 layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 10
-
-[node name="Back" type="Button" parent="SafeArea/Scroll/Column"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 56)
-layout_mode = 2
+size_flags_horizontal = 0
 theme_override_font_sizes/font_size = 18
 focus_mode = 0
 flat = true
@@ -61,12 +56,32 @@ action_mode = 0
 alignment = 0
 text = "Back"
 
-[node name="NameLabel" type="Label" parent="SafeArea/Scroll/Column"]
+[node name="Title" type="Label" parent="SafeArea/RootCol"]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 22
+text = "Project details"
+
+[node name="Scroll" type="ScrollContainer" parent="SafeArea/RootCol"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Column" type="VBoxContainer" parent="SafeArea/RootCol/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="NameLabel" type="Label" parent="SafeArea/RootCol/Scroll/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
 text = "Name"
 
-[node name="Name" type="LineEdit" parent="SafeArea/Scroll/Column"]
+[node name="Name" type="LineEdit" parent="SafeArea/RootCol/Scroll/Column"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
@@ -74,11 +89,11 @@ theme_override_font_sizes/font_size = 18
 max_length = 40
 placeholder_text = "Project name"
 
-[node name="Craft" type="HBoxContainer" parent="SafeArea/Scroll/Column"]
+[node name="Craft" type="HBoxContainer" parent="SafeArea/RootCol/Scroll/Column"]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Knit" type="Button" parent="SafeArea/Scroll/Column/Craft"]
+[node name="Knit" type="Button" parent="SafeArea/RootCol/Scroll/Column/Craft"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
@@ -88,7 +103,7 @@ focus_mode = 0
 action_mode = 0
 text = "Knit"
 
-[node name="Crochet" type="Button" parent="SafeArea/Scroll/Column/Craft"]
+[node name="Crochet" type="Button" parent="SafeArea/RootCol/Scroll/Column/Craft"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
@@ -98,25 +113,26 @@ focus_mode = 0
 action_mode = 0
 text = "Crochet"
 
-[node name="TargetLabel" type="Label" parent="SafeArea/Scroll/Column"]
+[node name="TargetLabel" type="Label" parent="SafeArea/RootCol/Scroll/Column"]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 16
 text = "Target rows"
 
-[node name="TargetRow" type="HBoxContainer" parent="SafeArea/Scroll/Column"]
+[node name="TargetRow" type="HBoxContainer" parent="SafeArea/RootCol/Scroll/Column"]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="TargetDown" type="Button" parent="SafeArea/Scroll/Column/TargetRow"]
+[node name="TargetDown" type="Button" parent="SafeArea/RootCol/Scroll/Column/TargetRow"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 focus_mode = 0
 action_mode = 0
-text = "-"
+text = "−"
 
-[node name="Target" type="LineEdit" parent="SafeArea/Scroll/Column/TargetRow"]
+[node name="Target" type="LineEdit" parent="SafeArea/RootCol/Scroll/Column/TargetRow"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
@@ -125,7 +141,7 @@ theme_override_font_sizes/font_size = 18
 alignment = 1
 text = "0"
 
-[node name="TargetUp" type="Button" parent="SafeArea/Scroll/Column/TargetRow"]
+[node name="TargetUp" type="Button" parent="SafeArea/RootCol/Scroll/Column/TargetRow"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
@@ -134,12 +150,13 @@ focus_mode = 0
 action_mode = 0
 text = "+"
 
-[node name="NotesLabel" type="Label" parent="SafeArea/Scroll/Column"]
+[node name="NotesLabel" type="Label" parent="SafeArea/RootCol/Scroll/Column"]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 16
 text = "Notes"
 
-[node name="Notes" type="TextEdit" parent="SafeArea/Scroll/Column"]
+[node name="Notes" type="TextEdit" parent="SafeArea/RootCol/Scroll/Column"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 140)
 layout_mode = 2
@@ -147,7 +164,7 @@ theme_override_font_sizes/font_size = 18
 placeholder_text = "No notes yet"
 wrap_mode = 1
 
-[node name="ShowTimer" type="CheckButton" parent="SafeArea/Scroll/Column"]
+[node name="ShowTimer" type="CheckButton" parent="SafeArea/RootCol/Scroll/Column"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
@@ -156,7 +173,7 @@ focus_mode = 0
 action_mode = 0
 text = "Show timer"
 
-[node name="TimerRun" type="Button" parent="SafeArea/Scroll/Column"]
+[node name="TimerRun" type="Button" parent="SafeArea/RootCol/Scroll/Column"]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(0, 56)
@@ -166,35 +183,50 @@ focus_mode = 0
 action_mode = 0
 text = "Start"
 
-[node name="Counters" type="Button" parent="SafeArea/Scroll/Column"]
+[node name="ToolsLabel" type="Label" parent="SafeArea/RootCol/Scroll/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Tools"
+
+[node name="Counters" type="Button" parent="SafeArea/RootCol/Scroll/Column"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 focus_mode = 0
 action_mode = 0
-text = "Counters"
+alignment = 0
+text = "Counters ›"
 
-[node name="RowAlerts" type="Button" parent="SafeArea/Scroll/Column"]
+[node name="RowAlerts" type="Button" parent="SafeArea/RootCol/Scroll/Column"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 focus_mode = 0
 action_mode = 0
-text = "Row alerts"
+alignment = 0
+text = "Row alerts ›"
 
-[node name="HistoryLabel" type="Label" parent="SafeArea/Scroll/Column"]
+[node name="HistoryLabel" type="Label" parent="SafeArea/RootCol/Scroll/Column"]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 16
 text = "History"
 
-[node name="History" type="VBoxContainer" parent="SafeArea/Scroll/Column"]
+[node name="History" type="VBoxContainer" parent="SafeArea/RootCol/Scroll/Column"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Reset" type="Button" parent="SafeArea/Scroll/Column"]
+[node name="ManageLabel" type="Label" parent="SafeArea/RootCol/Scroll/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Manage"
+
+[node name="Reset" type="Button" parent="SafeArea/RootCol/Scroll/Column"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
@@ -203,16 +235,7 @@ focus_mode = 0
 action_mode = 0
 text = "Reset main counter..."
 
-[node name="Delete" type="Button" parent="SafeArea/Scroll/Column"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 56)
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
-focus_mode = 0
-action_mode = 0
-text = "Delete project..."
-
-[node name="Archive" type="Button" parent="SafeArea/Scroll/Column"]
+[node name="Archive" type="Button" parent="SafeArea/RootCol/Scroll/Column"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
@@ -220,6 +243,20 @@ theme_override_font_sizes/font_size = 18
 focus_mode = 0
 action_mode = 0
 text = "Archive"
+
+[node name="DangerSpacer" type="Control" parent="SafeArea/RootCol/Scroll/Column"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Delete" type="Button" parent="SafeArea/RootCol/Scroll/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+focus_mode = 0
+action_mode = 0
+text = "Delete project..."
 
 [node name="Sheet" parent="." instance=ExtResource("3_sheet")]
 unique_name_in_owner = true

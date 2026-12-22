@@ -89,6 +89,7 @@ func snapshot_for(project: Dictionary) -> Dictionary:
 		"project": str(project.get("name", "")),
 		"counter": str(main.get("name", "Row")),
 		"value": int(main.get("value", 0)),
+		"step": maxi(1, int(main.get("step", 1))),
 		"target": int(project.get("target", 0)),
 		"repeat_name": repeat_name,
 		"repeat_value": repeat_value,

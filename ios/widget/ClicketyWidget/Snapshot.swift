@@ -8,6 +8,7 @@ struct Snapshot: Codable {
     var project: String = ""
     var counter: String = "Row"
     var value: Int = 0
+    var step: Int = 1
     var target: Int = 0
     var repeat_name: String = ""
     var repeat_value: Int = 0
@@ -25,6 +26,7 @@ struct Snapshot: Codable {
         project = (try? c.decodeIfPresent(String.self, forKey: .project)) ?? ""
         counter = (try? c.decodeIfPresent(String.self, forKey: .counter)) ?? "Row"
         value = (try? c.decodeIfPresent(Int.self, forKey: .value)) ?? 0
+        step = max(1, (try? c.decodeIfPresent(Int.self, forKey: .step)) ?? 1)
         target = (try? c.decodeIfPresent(Int.self, forKey: .target)) ?? 0
         repeat_name = (try? c.decodeIfPresent(String.self, forKey: .repeat_name)) ?? ""
         repeat_value = (try? c.decodeIfPresent(Int.self, forKey: .repeat_value)) ?? 0
@@ -62,12 +64,13 @@ enum SharedStore {
            let arr = try? JSONSerialization.jsonObject(with: pdata) as? [[String: Any]] {
             list = arr
         }
-        snap.value += 1
+        let delta = max(1, snap.step)
+        snap.value += delta
         snap.updated = Date().timeIntervalSince1970
         list.append([
             "project_id": snap.project_id,
             "counter_id": snap.counter_id,
-            "d": 1,
+            "d": delta,
             "t": snap.updated
         ])
         if list.count > 500 {

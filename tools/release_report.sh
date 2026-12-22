@@ -84,12 +84,12 @@ fi
 
 if grep -q 'textures/vram_compression/import_etc2_astc=true' project.godot \
 	&& grep -q 'application/export_project_only=true' export_presets.cfg \
-	&& grep -q 'application/short_version="1.0.2"' export_presets.cfg \
-	&& grep -q 'application/version="26"' export_presets.cfg \
-	&& grep -q 'config/version="1.0.2"' project.godot; then
-	pass "ETC2/ASTC, export_project_only, and version 1.0.2 (26)"
+	&& grep -q 'application/short_version="1.0.3"' export_presets.cfg \
+	&& grep -q 'application/version="27"' export_presets.cfg \
+	&& grep -q 'config/version="1.0.3"' project.godot; then
+	pass "ETC2/ASTC, export_project_only, and version 1.0.3 (27)"
 else
-	bad "ETC2/ASTC, export_project_only, and version 1.0.2 (26)"
+	bad "ETC2/ASTC, export_project_only, and version 1.0.3 (27)"
 fi
 
 on() { grep -q "^plugins/$1=true" export_presets.cfg; }
@@ -126,10 +126,10 @@ else
 	bad "ENABLED is present if and only if plugins/WidgetBridge=true"
 fi
 
-if grep -q 'const WIDGET_SHIPPED := false' scripts/ui/app_info.gd; then
-	pass "WIDGET_SHIPPED is false until the Lock Screen is checked"
+if grep -q 'const WIDGET_SHIPPED := true' scripts/ui/app_info.gd; then
+	pass "WIDGET_SHIPPED is true (Lock Screen checked)"
 else
-	bad "WIDGET_SHIPPED is false until the Lock Screen is checked"
+	bad "WIDGET_SHIPPED is true (Lock Screen checked)"
 fi
 
 if [ "$fail" -eq 0 ]; then

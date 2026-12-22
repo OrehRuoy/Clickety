@@ -21,6 +21,7 @@ var _hands: CheckButton
 var _motion: CheckButton
 var _daily: CheckButton
 var _time: Label
+var _time_row: HBoxContainer
 var _reminder: Label
 var _unlock: Button
 var _status: Label
@@ -36,6 +37,9 @@ var _card_lines: Array[Label] = []
 
 
 func _ready() -> void:
+	var title := %Column.get_node_or_null("Title") as Label
+	Layout.build_header(%Column, %Back, title)
+	Layout.pad_scroll_body(%Scroll, %Body)
 	%Back.pressed.connect(_on_back)
 	_build()
 	AppSettings.changed.connect(_on_changed)
@@ -58,33 +62,51 @@ func _build() -> void:
 	_hands = _check(body, "Swap −1 / Undo", _on_hands)
 	_section(body, "Look")
 	_sections.append(_label(body, "Theme"))
+	var theme_grid := GridContainer.new()
+	theme_grid.columns = 2
+	theme_grid.add_theme_constant_override("h_separation", 8)
+	theme_grid.add_theme_constant_override("v_separation", 8)
+	body.add_child(theme_grid)
 	for item in THEME_CHOICES:
 		var theme_id := str(item[0])
-		_theme_buttons[theme_id] = _choice(body, str(item[1]), _on_theme.bind(theme_id))
+		var btn := _choice(theme_grid, str(item[1]), _on_theme.bind(theme_id))
+		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		btn.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_theme_buttons[theme_id] = btn
 	_sections.append(_label(body, "Text size"))
+	var size_grid := GridContainer.new()
+	size_grid.columns = 2
+	size_grid.add_theme_constant_override("h_separation", 8)
+	size_grid.add_theme_constant_override("v_separation", 8)
+	body.add_child(size_grid)
 	for item in SIZE_CHOICES:
 		var size_id := str(item[0])
-		_size_buttons[size_id] = _choice(body, str(item[1]), _on_size.bind(size_id))
+		var btn := _choice(size_grid, str(item[1]), _on_size.bind(size_id))
+		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		btn.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_size_buttons[size_id] = btn
 	_motion = _check(body, "Reduce motion", _on_motion)
 	_section(body, "Reminders")
 	_daily = _check(body, "Daily reminder", _on_daily)
-	var time_row := HBoxContainer.new()
-	time_row.add_theme_constant_override("separation", 8)
-	body.add_child(time_row)
-	var hour_down := _choice(time_row, "Hour −", _step_hour.bind(-1))
-	hour_down.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_time = _label(time_row, _clock_text())
+	_time_row = HBoxContainer.new()
+	_time_row.add_theme_constant_override("separation", 6)
+	body.add_child(_time_row)
+	var hour_down := _choice(_time_row, "−1h", _step_hour.bind(-1))
+	hour_down.custom_minimum_size = Vector2(56, 52)
+	hour_down.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var min_down := _choice(_time_row, "−5m", _step_minute.bind(-1))
+	min_down.custom_minimum_size = Vector2(60, 52)
+	min_down.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_time = _label(_time_row, _clock_text())
 	_time.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_time.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_time.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var hour_up := _choice(time_row, "Hour +", _step_hour.bind(1))
-	hour_up.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var minute_row := HBoxContainer.new()
-	minute_row.add_theme_constant_override("separation", 8)
-	body.add_child(minute_row)
-	var minute_down := _choice(minute_row, "Min −", _step_minute.bind(-1))
-	minute_down.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var minute_up := _choice(minute_row, "Min +", _step_minute.bind(1))
-	minute_up.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var min_up := _choice(_time_row, "+5m", _step_minute.bind(1))
+	min_up.custom_minimum_size = Vector2(60, 52)
+	min_up.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var hour_up := _choice(_time_row, "+1h", _step_hour.bind(1))
+	hour_up.custom_minimum_size = Vector2(56, 52)
+	hour_up.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_reminder = _label(body, "")
 	_reminder.visible = false
 	if OS.is_debug_build() and not AppInfo.SCREENSHOT_MODE:
@@ -182,10 +204,18 @@ func _paint() -> void:
 		_review_note.add_theme_color_override("font_color", palette["muted"])
 	if _time != null:
 		_time.text = _clock_text()
+		_time.add_theme_color_override("font_color", palette["ink"])
+	if _time_row != null:
+		var active_daily := AppSettings.flag("daily") and Purchase.is_unlocked()
+		_time_row.visible = active_daily
 	if _reminder != null:
 		_reminder.text = NotifyService.message()
 		_reminder.visible = _reminder.text != ""
 		_reminder.add_theme_color_override("font_color", palette["accent"])
+	var title := %Column.get_node_or_null("HeaderBar/Title") as Label
+	if title != null:
+		title.add_theme_color_override("font_color", palette["ink"])
+	AppTheme.repaint_tree(self)
 	for button in _rows:
 		_mark(button, false, palette)
 	for key in _theme_buttons:
@@ -201,35 +231,34 @@ func _paint() -> void:
 
 
 func _mark(button: Button, selected: bool, palette: Dictionary) -> void:
-	var box := StyleBoxFlat.new()
-	box.bg_color = palette["surface"]
-	box.set_corner_radius_all(12)
-	box.content_margin_left = 46 if button.get_node_or_null("LockMark") != null else 16
-	box.content_margin_right = 16
+	var box := AppTheme.card(palette, 12)
+	box.content_margin_left = 46 if button.get_node_or_null("LockMark") != null else 12
+	box.content_margin_right = 12
 	if selected:
 		box.border_color = palette["accent"]
-		box.set_border_width_all(3)
+		box.set_border_width_all(2)
 	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
 		button.add_theme_stylebox_override(state, box)
 	button.add_theme_color_override("font_color", palette["ink"])
+	button.add_theme_color_override("font_hover_color", palette["ink"])
+	button.add_theme_color_override("font_pressed_color", palette["ink"])
 	button.add_theme_color_override("font_disabled_color", palette["muted"])
 
 
 func _paint_check(button: CheckButton, palette: Dictionary) -> void:
-	var box := StyleBoxFlat.new()
-	box.bg_color = palette["surface"]
-	box.set_corner_radius_all(12)
+	var box := AppTheme.card(palette, 12)
 	var has_lock := button.get_node_or_null("LockMark") != null
 	box.content_margin_left = 46 if has_lock else 16
 	box.content_margin_right = 76
 	box.content_margin_top = 8
 	box.content_margin_bottom = 8
-	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
+	for state in ["normal", "hover", "pressed", "hover_pressed", "focus", "disabled"]:
 		button.add_theme_stylebox_override(state, box)
 	var ink: Color = palette["ink"]
 	button.add_theme_color_override("font_color", ink)
 	button.add_theme_color_override("font_hover_color", ink)
 	button.add_theme_color_override("font_pressed_color", ink)
+	button.add_theme_color_override("font_hover_pressed_color", ink)
 	button.add_theme_color_override("font_disabled_color", palette["muted"])
 
 
@@ -432,7 +461,8 @@ func _on_restore() -> void:
 
 func _on_save_backup() -> void:
 	var path := Backup.write_export("user://", Store.snapshot(), AppSettings.snapshot())
-	_saved.text = "Saved. Find it in Files → On My iPhone → %s → Exports." % AppInfo.DISPLAY_NAME
+	var device := "iPad" if OS.get_model_name().contains("iPad") else "iPhone"
+	_saved.text = "Saved. Find it in Files → On My %s → %s → Exports." % [device, AppInfo.DISPLAY_NAME]
 	_saved.visible = true
 	if OS.get_name() != "iOS":
 		print(ProjectSettings.globalize_path(path))

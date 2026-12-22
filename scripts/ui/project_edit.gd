@@ -2,9 +2,13 @@ extends Control
 
 var _project: Dictionary = {}
 var _loading := false
+var _touched := false
+var _clock: Timer
 
 
 func _ready() -> void:
+	Layout.build_header(%RootCol, %Back, %Title)
+	Layout.pad_scroll_body(%Scroll, %Column)
 	%Background.color = Palette.current()["bg"]
 	AppSettings.changed.connect(_on_appearance)
 	%Back.pressed.connect(_on_back)
@@ -23,6 +27,11 @@ func _ready() -> void:
 	%Counters.pressed.connect(_on_counters)
 	%RowAlerts.pressed.connect(_on_alerts)
 	%Sheet.picked.connect(_on_sheet)
+	_clock = Timer.new()
+	_clock.wait_time = 1.0
+	_clock.autostart = true
+	_clock.timeout.connect(_paint_timer)
+	add_child(_clock)
 	_paint_static()
 	TouchScroll.protect(%Scroll)
 	get_viewport().size_changed.connect(_fit_column)
@@ -35,17 +44,8 @@ func _ready() -> void:
 
 
 func _fit_column() -> void:
-	if not is_inside_tree():
-		return
-	%Scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	var width: float = %Scroll.size.x
-	var bar: VScrollBar = %Scroll.get_v_scroll_bar()
-	if bar != null:
-		width = maxf(0.0, width - bar.custom_minimum_size.x)
-	width = minf(width, Layout.MAX_COLUMN_WIDTH)
-	%Column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	if absf(%Column.custom_minimum_size.x - width) > 0.5:
-		%Column.custom_minimum_size.x = width
+	if is_inside_tree():
+		Layout.fit_column(%RootCol)
 
 
 func _load_fields() -> void:
@@ -63,12 +63,14 @@ func _load_fields() -> void:
 	_paint_craft()
 	_paint_timer()
 	_paint_archive()
+	_paint_counts()
 	_paint_history()
 
 
 func _on_name(new_text: String) -> void:
 	if _loading:
 		return
+	_touched = true
 	_project["name"] = new_text.substr(0, 40)
 	Store.touch_project(_project)
 
@@ -76,6 +78,7 @@ func _on_name(new_text: String) -> void:
 func _on_target(_new_text: String) -> void:
 	if _loading:
 		return
+	_touched = true
 	_project["target"] = _target_value()
 	Store.touch_project(_project)
 
@@ -83,6 +86,7 @@ func _on_target(_new_text: String) -> void:
 func _on_notes() -> void:
 	if _loading:
 		return
+	_touched = true
 	var text: String = %Notes.text
 	if text.length() > 2000:
 		_loading = true
@@ -94,6 +98,7 @@ func _on_notes() -> void:
 
 
 func _set_craft(craft: String) -> void:
+	_touched = true
 	_project["craft"] = craft
 	Store.touch_project(_project)
 	_paint_craft()
@@ -155,14 +160,25 @@ func _timer() -> Dictionary:
 func _paint_static() -> void:
 	var palette := Palette.current()
 	Palette.paint_back(%Back)
-	for node_name in ["NameLabel", "TargetLabel", "NotesLabel", "HistoryLabel"]:
+	Palette.paint_scroll(%Scroll)
+	%Title.add_theme_color_override("font_color", palette["ink"])
+	for node_name in ["NameLabel", "TargetLabel", "NotesLabel", "ToolsLabel", "HistoryLabel", "ManageLabel"]:
 		var label := get_node_or_null("%" + node_name) as Label
 		if label != null:
 			label.add_theme_color_override("font_color", palette["muted"])
-			label.add_theme_font_size_override("font_size", 16)
+			label.add_theme_font_size_override("font_size", 15)
 	%Delete.add_theme_color_override("font_color", Palette.danger())
 	%Delete.add_theme_color_override("font_hover_color", Palette.danger())
 	%Delete.add_theme_color_override("font_pressed_color", Palette.danger())
+
+
+func _paint_counts() -> void:
+	if _project.is_empty():
+		return
+	var counters := _project.get("counters", []) as Array
+	var alerts := _project.get("alerts", []) as Array
+	%Counters.text = "Counters (%d)  ›" % counters.size()
+	%RowAlerts.text = "Row alerts (%d)  ›" % alerts.size()
 
 
 func _paint_craft() -> void:
@@ -174,13 +190,29 @@ func _paint_craft() -> void:
 
 
 func _paint_timer() -> void:
+	if _project.is_empty():
+		return
 	var timer := _timer()
 	var shown := bool(timer.get("shown", false))
 	%TimerRun.visible = shown
-	if int(timer.get("running_since", 0)) > 0:
-		%TimerRun.text = "Pause · %s" % Store.elapsed_text(_project)
+	if not shown:
+		return
+	var total := int(timer.get("total_sec", 0))
+	var since := int(timer.get("running_since", 0))
+	if since > 0:
+		total += maxi(0, int(Time.get_unix_time_from_system()) - since)
+		%TimerRun.text = "Pause · %s" % _live_elapsed(total)
 	else:
-		%TimerRun.text = "Start · %s" % Store.elapsed_text(_project)
+		%TimerRun.text = "Start · %s" % _live_elapsed(total)
+
+
+func _live_elapsed(total: int) -> String:
+	var h := int(total / 3600)
+	var m := int((total % 3600) / 60)
+	var s := int(total % 60)
+	if h > 0:
+		return "%d:%02d:%02d" % [h, m, s]
+	return "%d:%02d" % [m, s]
 
 
 func _paint_archive() -> void:
@@ -191,6 +223,7 @@ func _on_appearance(key: String) -> void:
 	if key != "theme" and key != "text_size":
 		return
 	%Background.color = Palette.current()["bg"]
+	AppTheme.repaint_tree(self)
 	_paint_static()
 	if not _project.is_empty():
 		_paint_craft()
@@ -258,14 +291,27 @@ func _main_counter() -> Dictionary:
 
 
 func _on_counters() -> void:
+	Store.creating_project = false
 	Store.counters_return = "project"
 	get_tree().change_scene_to_file("res://scenes/counters_edit.tscn")
 
 
 func _on_alerts() -> void:
+	Store.creating_project = false
 	get_tree().change_scene_to_file("res://scenes/row_alerts.tscn")
 
 
 func _on_back() -> void:
+	if Store.creating_project:
+		Store.creating_project = false
+		var untouched := not _touched \
+			and str(_project.get("name", "")) == "Project" \
+			and str(_project.get("notes", "")) == "" \
+			and int(_project.get("target", 0)) == 0 \
+			and (_project.get("history", []) as Array).is_empty()
+		if untouched and Store.projects().size() > 1:
+			Store.delete_project(str(_project.get("id", "")))
+		elif not _project.is_empty():
+			Store.set_active(str(_project.get("id", "")))
 	var path := "res://scenes/counter.tscn" if Store.edit_return == "counter" else "res://scenes/projects.tscn"
 	get_tree().change_scene_to_file(path)

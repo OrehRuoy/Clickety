@@ -8,6 +8,8 @@ var _loading := false
 
 
 func _ready() -> void:
+	Layout.build_header(%RootCol, %Back, %Title)
+	Layout.pad_scroll_body(%Scroll, %Column)
 	_paint_theme()
 	AppSettings.changed.connect(_on_appearance)
 	%Back.pressed.connect(_on_back)
@@ -20,6 +22,7 @@ func _ready() -> void:
 	%Save.pressed.connect(_on_save)
 	%Name.text_changed.connect(_on_form_changed)
 	%N.text_changed.connect(_on_form_changed)
+	%Value.text_changed.connect(_on_form_changed)
 	%Start.text_changed.connect(_on_form_changed)
 	%Step.text_changed.connect(_on_form_changed)
 	%Wraps.text_changed.connect(_on_form_changed)
@@ -27,6 +30,7 @@ func _ready() -> void:
 	%On.item_selected.connect(_on_form_changed_index)
 	%Sheet.picked.connect(_on_sheet)
 	%On.clear()
+	TouchScroll.protect(%Scroll)
 	get_viewport().size_changed.connect(_fit_column)
 	call_deferred("_fit_column")
 	%On.add_item("On step")
@@ -44,20 +48,31 @@ func _ready() -> void:
 func _paint_theme() -> void:
 	var palette := Palette.current()
 	%Background.color = palette["bg"]
+	%Title.add_theme_color_override("font_color", palette["ink"])
+	%FormTitle.add_theme_color_override("font_color", palette["ink"])
 	%Error.add_theme_color_override("font_color", palette["accent"])
+	for lbl_name in ["NameLabel", "NLabel", "ValueLabel", "StartLabel", "StepLabel", "WrapsLabel", "FollowsLabel", "OnLabel"]:
+		var lbl := get_node_or_null("%" + lbl_name) as Label
+		if lbl != null:
+			lbl.add_theme_color_override("font_color", palette["muted"])
+	Palette.paint_back(%Back)
+	Palette.paint_scroll(%Scroll)
+	Palette.paint_action(%Save, true)
 
 
 func _on_appearance(key: String) -> void:
 	if key != "theme" and key != "text_size":
 		return
 	_paint_theme()
+	AppTheme.repaint_tree(self)
+	_paint_add()
 	if not _project.is_empty():
 		_fill()
 
 
 func _fit_column() -> void:
 	if is_inside_tree():
-		Layout.fit_column(%Column)
+		Layout.fit_column(%RootCol)
 
 
 func _paint_add() -> void:
@@ -104,6 +119,7 @@ func _ordered(project: Dictionary) -> Array:
 
 
 func _row(counter: Dictionary) -> HBoxContainer:
+	var palette := Palette.current()
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
 	var button := Button.new()
@@ -111,12 +127,8 @@ func _row(counter: Dictionary) -> HBoxContainer:
 	button.custom_minimum_size = Vector2(0, 72)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.focus_mode = Control.FOCUS_NONE
-	button.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
-	var style := StyleBoxFlat.new()
-	style.bg_color = Palette.current()["surface"]
-	style.set_corner_radius_all(12)
-	for state in ["normal", "hover", "pressed", "focus"]:
-		button.add_theme_stylebox_override(state, style)
+	button.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
+	AppTheme.paint_card(button, 12)
 	var body := HBoxContainer.new()
 	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	body.add_theme_constant_override("separation", 10)
@@ -124,18 +136,27 @@ func _row(counter: Dictionary) -> HBoxContainer:
 	var text := VBoxContainer.new()
 	text.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	text.alignment = BoxContainer.ALIGNMENT_CENTER
 	var title := Label.new()
 	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	title.add_theme_font_size_override("font_size", 20)
+	title.add_theme_color_override("font_color", palette["ink"])
 	title.text = "%s  %d" % [str(counter.get("name", "Counter")), int(counter.get("value", 0))]
 	var rule := Label.new()
 	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	rule.add_theme_font_size_override("font_size", 16)
-	rule.add_theme_color_override("font_color", Palette.current()["muted"])
+	rule.add_theme_font_size_override("font_size", 15)
+	rule.add_theme_color_override("font_color", palette["muted"])
 	rule.text = _rule(counter)
 	text.add_child(title)
 	text.add_child(rule)
 	body.add_child(text)
+	var chevron := Label.new()
+	chevron.text = "›"
+	chevron.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	chevron.add_theme_font_size_override("font_size", 24)
+	chevron.add_theme_color_override("font_color", palette["muted"])
+	chevron.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	body.add_child(chevron)
 	button.add_child(body)
 	body.layout_mode = 1
 	body.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -149,10 +170,16 @@ func _row(counter: Dictionary) -> HBoxContainer:
 	if str(counter.get("role", "")) != "main":
 		var remove := Button.new()
 		remove.text = "Delete"
-		remove.custom_minimum_size = Vector2(96, 56)
+		remove.custom_minimum_size = Vector2(88, 56)
+		remove.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		remove.focus_mode = Control.FOCUS_NONE
-		remove.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
-		remove.add_theme_font_size_override("font_size", 18)
+		remove.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
+		remove.add_theme_font_size_override("font_size", 16)
+		AppTheme.paint_card(remove, 10)
+		var danger := Palette.danger()
+		remove.add_theme_color_override("font_color", danger)
+		remove.add_theme_color_override("font_hover_color", danger)
+		remove.add_theme_color_override("font_pressed_color", danger)
 		remove.pressed.connect(_ask_delete.bind(id))
 		row.add_child(remove)
 	return row
@@ -162,6 +189,8 @@ func _badge(counter: Dictionary) -> Panel:
 	var chip: Dictionary = Palette.chip(int(counter.get("color_idx", 0)))
 	var badge := Panel.new()
 	badge.custom_minimum_size = Vector2(36, 36)
+	badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	badge.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var panel := StyleBoxFlat.new()
 	panel.bg_color = chip["color"]
@@ -181,14 +210,15 @@ func _badge(counter: Dictionary) -> Panel:
 
 func _rule(counter: Dictionary) -> String:
 	var link = counter.get("link", {})
+	var start := int(counter.get("start", 0))
+	var reset_at := int(counter.get("reset_at", 0))
 	if typeof(link) != TYPE_DICTIONARY or str(link.get("to", "")) == "":
-		return "independent"
+		return "independent · %d–%d" % [start, reset_at] if reset_at > 0 else "independent"
 	var target := _name_of(str(link.get("to", "")))
 	if str(link.get("on", "")) == "wrap":
 		return "counts wraps of %s" % target
-	var reset_at := int(counter.get("reset_at", 0))
 	if reset_at > 0:
-		return "follows %s, 1–%d" % [target, reset_at]
+		return "follows %s, %d–%d" % [target, start, reset_at]
 	return "follows %s" % target
 
 
@@ -235,6 +265,7 @@ func _open_edit(counter_id: String) -> void:
 	var counter := _counter(counter_id)
 	_loading = true
 	%Name.text = str(counter.get("name", ""))
+	%Value.text = str(int(counter.get("value", 0)))
 	%Start.text = str(int(counter.get("start", 0)))
 	%Step.text = str(int(counter.get("step", 1)))
 	%Wraps.text = str(int(counter.get("reset_at", 0)))
@@ -250,16 +281,29 @@ func _show_form(title: String) -> void:
 	%Form.visible = true
 	%FormTitle.text = title
 	var custom := _mode == "custom" or _mode == "edit"
-	%Name.visible = _mode != "repeat"
-	%N.visible = _mode == "repeat"
+	var show_name := _mode != "repeat"
+	var show_n := _mode == "repeat"
+	var show_val := _mode == "edit"
+	%Name.visible = show_name
+	%NameLabel.visible = show_name
+	%N.visible = show_n
+	%NLabel.visible = show_n
+	%Value.visible = show_val
+	%ValueLabel.visible = show_val
 	%Start.visible = custom
+	%StartLabel.visible = custom
 	%Step.visible = custom
+	%StepLabel.visible = custom
 	%Wraps.visible = custom
+	%WrapsLabel.visible = custom
 	%Follows.visible = custom
-	%On.visible = custom
+	%FollowsLabel.visible = custom
+	%On.visible = false
+	%OnLabel.visible = false
 	_loading = true
 	%Name.text = ""
 	%N.text = "8"
+	%Value.text = "0"
 	%Start.text = "0"
 	%Step.text = "1"
 	%Wraps.text = "0"
@@ -296,12 +340,15 @@ func _select_follow(counter: Dictionary) -> void:
 	_fill_follows(target)
 	%On.select(1 if on == "wrap" else 0)
 	%On.visible = target != ""
+	%OnLabel.visible = target != ""
 
 
 func _on_follows_selected(_index: int) -> void:
 	if _loading:
 		return
-	%On.visible = _follow_id() != ""
+	var has_target := _follow_id() != ""
+	%On.visible = has_target
+	%OnLabel.visible = has_target
 	_refresh_form()
 
 
@@ -350,6 +397,9 @@ func _draft() -> Dictionary:
 func _kept_value() -> int:
 	if _editing_id == "":
 		return _number(%Start.text)
+	var clean: String = %Value.text.strip_edges()
+	if clean.is_valid_int():
+		return int(clean)
 	return int(_counter(_editing_id).get("value", 0))
 
 
@@ -428,6 +478,8 @@ func _plain(errors: Array) -> String:
 			lines.append("A wrap can only follow a counter that wraps.")
 		elif text == "loop":
 			lines.append("These links go in a circle.")
+		elif text.begins_with("reset_range"):
+			lines.append("Wraps at must be greater than Start.")
 		elif text == "n":
 			lines.append("Use a number from 2 to 200.")
 		elif text != "":

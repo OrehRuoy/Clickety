@@ -20,6 +20,9 @@ func _run() -> String:
 		_check_seventeen,
 		_check_seventeen_back,
 		_check_undo_after_wrap,
+		_check_wrap_step_two_back,
+		_check_reset_range_invalid,
+		_check_set_value_clamps,
 		_check_self_link,
 		_check_loop,
 		_check_caps,
@@ -86,6 +89,51 @@ func _check_undo_after_wrap() -> String:
 	_tap_row(project, 8)
 	CounterLogic.undo(project)
 	return _expect_repeat(project, 7, 8, 0, "undo after wrap")
+
+
+func _check_wrap_step_two_back() -> String:
+	var project := Schema.new_project("StepWrap", "knit")
+	var row: Dictionary = project["counters"][0]
+	row["start"] = 1
+	row["value"] = 1
+	row["step"] = 2
+	row["reset_at"] = 8
+	var cid := str(row["id"])
+	CounterLogic.decrement(project, cid)
+	if int(row["value"]) != 7:
+		return "FAIL: step-2 wrap unwrap got %d want 7" % int(row["value"])
+	CounterLogic.decrement(project, cid)
+	if int(row["value"]) != 5:
+		return "FAIL: step-2 decrement after unwrap got %d want 5" % int(row["value"])
+	return ""
+
+
+func _check_reset_range_invalid() -> String:
+	var project := Schema.new_project("BadRange", "knit")
+	var row: Dictionary = project["counters"][0]
+	row["start"] = 5
+	row["value"] = 5
+	row["reset_at"] = 5
+	var errors := CounterLogic.validate_links(project)
+	if not _joined(errors).contains("reset_range"):
+		return "FAIL: reset_at <= start not rejected (%s)" % _joined(errors)
+	return ""
+
+
+func _check_set_value_clamps() -> String:
+	var project := Schema.new_project("Clamp", "knit")
+	var row: Dictionary = project["counters"][0]
+	row["start"] = 1
+	row["value"] = 1
+	row["reset_at"] = 8
+	var cid := str(row["id"])
+	CounterLogic.set_value(project, cid, -5)
+	if int(row["value"]) != 1:
+		return "FAIL: negative set_value got %d" % int(row["value"])
+	CounterLogic.set_value(project, cid, 99)
+	if int(row["value"]) != 8:
+		return "FAIL: above reset_at set_value got %d" % int(row["value"])
+	return ""
 
 
 func _check_self_link() -> String:

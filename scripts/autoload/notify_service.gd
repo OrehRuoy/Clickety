@@ -136,8 +136,9 @@ func _main_value(project: Dictionary) -> int:
 	return 0
 
 
-func _delay_for_day(day_index: int, hour: int, minute: int) -> int:
-	var now_dict := Time.get_datetime_dict_from_system()
+static func delay_for_day_at(now: int, bias_min: int, day_index: int, hour: int, minute: int) -> int:
+	var local_now := now + bias_min * 60
+	var now_dict := Time.get_datetime_dict_from_unix_time(local_now)
 	var today := {
 		"year": int(now_dict["year"]),
 		"month": int(now_dict["month"]),
@@ -146,8 +147,13 @@ func _delay_for_day(day_index: int, hour: int, minute: int) -> int:
 		"minute": minute,
 		"second": 0,
 	}
-	var first := int(Time.get_unix_time_from_datetime_dict(today))
+	var target_local := int(Time.get_unix_time_from_datetime_dict(today))
+	if target_local <= local_now:
+		target_local += 86400
+	return maxi(target_local + day_index * 86400 - local_now, 1)
+
+
+func _delay_for_day(day_index: int, hour: int, minute: int) -> int:
 	var now := int(Time.get_unix_time_from_system())
-	if first <= now:
-		first += 86400
-	return maxi(first + day_index * 86400 - now, 1)
+	var bias_min := int(Time.get_time_zone_from_system().get("bias", 0))
+	return delay_for_day_at(now, bias_min, day_index, hour, minute)

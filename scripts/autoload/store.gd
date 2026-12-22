@@ -13,8 +13,10 @@ var _save_queued := false
 var editing_id := ""
 var edit_return := "counter"
 var counters_return := "project"
+var creating_project := false
 var open_alert_form := false
 var _pending_alert_texts: Array = []
+var _taps_since_reminder := 0
 
 
 func _ready() -> void:
@@ -42,6 +44,7 @@ func _notification(what: int) -> void:
 		_pause_timers()
 		save_now()
 		WidgetSync.flush_now()
+		NotifyService.reschedule()
 	elif what == NOTIFICATION_APPLICATION_RESUMED or what == NOTIFICATION_APPLICATION_FOCUS_IN:
 		merge_widget_pending()
 		NotifyService.reschedule()
@@ -122,8 +125,13 @@ func delete_project(id: String) -> void:
 		return
 	_write_deleted_copy(removed)
 	_data["projects"] = kept
-	if str(_data.get("active_project_id", "")) == id:
-		_data["active_project_id"] = str(kept[0]["id"]) if not kept.is_empty() else ""
+	if kept.is_empty():
+		var fresh := Schema.new_project("My project", "knit")
+		kept.append(fresh)
+		_data["projects"] = kept
+		_data["active_project_id"] = str(fresh["id"])
+	elif str(_data.get("active_project_id", "")) == id:
+		_data["active_project_id"] = str(kept[0]["id"])
 	mark_dirty()
 	changed.emit(str(_data.get("active_project_id", "")))
 
@@ -261,6 +269,11 @@ func delete_counter(project_id: String, counter_id: String) -> bool:
 				item["link"] = {}
 		kept.append(item)
 	project["counters"] = kept
+	var kept_alerts: Array = []
+	for alert in _alert_list(project):
+		if typeof(alert) != TYPE_DICTIONARY or str(alert.get("counter_id", "")) != counter_id:
+			kept_alerts.append(alert)
+	project["alerts"] = kept_alerts
 	if str(project.get("focus_id", "")) == counter_id:
 		project["focus_id"] = ""
 	_touch(project)
@@ -327,6 +340,13 @@ func load_sample() -> void:
 
 func edit_value(counter_id: String, value: int) -> void:
 	var project := active_project()
+	if project.is_empty():
+		return
+	_apply(project, CounterLogic.set_value(project, counter_id, value))
+
+
+func edit_counter_value(project_id: String, counter_id: String, value: int) -> void:
+	var project := project_by_id(project_id)
 	if project.is_empty():
 		return
 	_apply(project, CounterLogic.set_value(project, counter_id, value))
@@ -449,7 +469,7 @@ func _apply(project: Dictionary, result: Dictionary, _kind: String = "") -> void
 	var wrapped_ids: Array = result.get("wrapped", [])
 	if not wrapped_ids.is_empty():
 		wrapped.emit(str(project.get("id", "")), wrapped_ids)
-	_maybe_refresh_reminder(delta)
+	_maybe_refresh_reminder(delta, _kind)
 
 
 func take_alert_texts() -> Array:
@@ -508,12 +528,18 @@ func _raise_alerts(project: Dictionary, result: Dictionary) -> void:
 	alerted.emit(texts)
 
 
-func _maybe_refresh_reminder(delta: Dictionary) -> void:
+func _maybe_refresh_reminder(delta: Dictionary, kind: String = "") -> void:
 	for counter_id in delta:
 		var pair = delta[counter_id]
 		if typeof(pair) == TYPE_ARRAY and pair.size() >= 2 and absi(int(pair[1]) - int(pair[0])) >= 10:
+			_taps_since_reminder = 0
 			NotifyService.reschedule()
 			return
+	if kind == "tap" or kind == "widget":
+		_taps_since_reminder += 1
+		if _taps_since_reminder >= 10:
+			_taps_since_reminder = 0
+			NotifyService.reschedule()
 
 
 func _alert_list(project: Dictionary) -> Array:

@@ -1,13 +1,16 @@
 extends Control
 
-var _wordmark: TextureRect
+var _wordmark: Control
 
 
 func _ready() -> void:
+	Layout.build_header(%Column, %Back, %Title)
+	Layout.pad_scroll_body(%Scroll, %Body)
 	_wordmark = Mark.wordmark(200.0, 48.0)
-	%Column.add_child(_wordmark)
-	%Column.move_child(_wordmark, %Name.get_index())
+	%Body.add_child(_wordmark)
+	%Body.move_child(_wordmark, %Name.get_index())
 	%Name.visible = false
+	%Icon.texture = load("res://assets/marks/brand.png")
 	%Icon.custom_minimum_size = Vector2(96, 96)
 	_paint()
 	AppSettings.changed.connect(_on_appearance)
@@ -17,6 +20,7 @@ func _ready() -> void:
 	%Name.text = AppInfo.DISPLAY_NAME
 	%Version.text = "Version %s" % str(ProjectSettings.get_setting("application/config/version"))
 	%Email.text = AppInfo.SUPPORT_EMAIL
+	TouchScroll.protect(%Scroll)
 	get_viewport().size_changed.connect(_fit_column)
 	call_deferred("_fit_column")
 
@@ -24,10 +28,12 @@ func _ready() -> void:
 func _paint() -> void:
 	var palette := Palette.current()
 	%Background.color = palette["bg"]
+	%Title.add_theme_color_override("font_color", palette["ink"])
 	Mark.refresh_wordmark(_wordmark)
 	%Copy.add_theme_color_override("font_color", palette["ink"])
 	%Credits.add_theme_color_override("font_color", palette["muted"])
 	%Version.add_theme_color_override("font_color", palette["muted"])
+	AppTheme.repaint_tree(self)
 
 
 func _on_appearance(key: String) -> void:

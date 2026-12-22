@@ -18,5 +18,5 @@ const SEWLENS_LINE := "Turn photos into sewing patterns"
 const SUPPORT_EMAIL := "hallanhype@gmail.com"
 const WEB3FORMS_ACCESS_KEY := "8f3d67da-14ab-4be1-af18-d73f9c463c5a"
 const US_PRICE := "$3.99"
-const WIDGET_SHIPPED := false
+const WIDGET_SHIPPED := true
 static var SCREENSHOT_MODE := false

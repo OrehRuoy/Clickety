@@ -35,7 +35,12 @@ var _wrap_ids: Array = []
 var _pulse: Tween
 var _wash: TextureRect
 var _banner_timer: Timer
-var _counting: Label
+var _counting: Button
+var _project_chevron: Label
+var _set_overlay: Control
+var _set_input: LineEdit
+var _set_counter_id := ""
+var _alerted_this_tap := false
 var _wash_settle := 0
 
 
@@ -64,18 +69,31 @@ func _ready() -> void:
 	_banner_timer.wait_time = 1.5
 	_banner_timer.timeout.connect(_hide_banner)
 	add_child(_banner_timer)
-	_counting = Label.new()
+	_project_chevron = Label.new()
+	_project_chevron.text = "▾"
+	_project_chevron.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_project_chevron.add_theme_font_size_override("font_size", 18)
+	_project_chevron.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var top_bar := _project_name.get_parent()
+	top_bar.add_child(_project_chevron)
+	top_bar.move_child(_project_chevron, _project_name.get_index() + 1)
+	_counting = Button.new()
 	_counting.visible = false
-	_counting.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_counting.add_theme_font_size_override("font_size", 18)
-	_project_name.get_parent().add_child(_counting)
-	_project_name.get_parent().move_child(_counting, 1)
+	_counting.focus_mode = Control.FOCUS_NONE
+	_counting.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
+	_counting.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_counting.custom_minimum_size = Vector2(0, 40)
+	_counting.add_theme_font_size_override("font_size", 15)
+	_counting.pressed.connect(_on_back_to_main)
+	_column.add_child(_counting)
+	_column.move_child(_counting, 0)
 	_timer_read = Label.new()
 	_timer_read.visible = false
 	_timer_read.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_timer_read.add_theme_font_size_override("font_size", 18)
-	_project_name.get_parent().add_child(_timer_read)
-	_project_name.get_parent().move_child(_timer_read, 1)
+	_timer_read.add_theme_font_size_override("font_size", 16)
+	_timer_read.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	top_bar.add_child(_timer_read)
+	top_bar.move_child(_timer_read, _project_chevron.get_index() + 1)
 	_sheet = (load("res://scenes/components/sheet.tscn") as PackedScene).instantiate()
 	add_child(_sheet)
 	_sheet.picked.connect(_on_menu_pick)
@@ -175,9 +193,27 @@ func _paint() -> void:
 	_tint(_lock_message, palette["accent"])
 	_tint(_numeral, palette["ink"])
 	if _counting != null:
+		var pill := StyleBoxFlat.new()
+		var pill_bg: Color = palette["accent"]
+		pill_bg.a = 0.14 if AppSettings.resolved_theme() != "contrast" else 0.0
+		pill.bg_color = pill_bg
+		pill.border_color = palette["accent"]
+		pill.set_border_width_all(2 if AppSettings.resolved_theme() == "contrast" else 1)
+		pill.set_corner_radius_all(20)
+		pill.content_margin_left = 14
+		pill.content_margin_right = 14
+		pill.content_margin_top = 6
+		pill.content_margin_bottom = 6
+		for state in ["normal", "hover", "pressed", "focus"]:
+			_counting.add_theme_stylebox_override(state, pill)
 		_counting.add_theme_color_override("font_color", palette["accent"])
+		_counting.add_theme_color_override("font_hover_color", palette["accent"])
+		_counting.add_theme_color_override("font_pressed_color", palette["accent"])
+	if _project_chevron != null:
+		_project_chevron.add_theme_color_override("font_color", palette["muted"])
 	if _timer_read != null:
 		_timer_read.add_theme_color_override("font_color", palette["muted"])
+	_tint(_project_name, palette["ink"])
 	Palette.paint_progress(_progress, palette)
 	_paint_bottom()
 	_place_wash()
@@ -188,17 +224,24 @@ func _place_wash() -> void:
 		return
 	if _numeral.size.x < 1.0 or _numeral.size.y < 1.0:
 		return
-	var center := _numeral.get_global_rect().get_center() - global_position
-	var side := 320.0
-	_wash.offset_left = center.x - side * 0.5
-	_wash.offset_top = center.y - side * 0.5
-	_wash.offset_right = center.x + side * 0.5
-	_wash.offset_bottom = center.y + side * 0.5
+	var local_center := get_global_transform().affine_inverse() * _numeral.get_global_rect().get_center()
+	var side := 300.0
+	_wash.offset_left = local_center.x - side * 0.5
+	_wash.offset_top = local_center.y - side * 0.5
+	_wash.offset_right = local_center.x + side * 0.5
+	_wash.offset_bottom = local_center.y + side * 0.5
 
 
 func _paint_bottom() -> void:
-	_style_corner(_minus, true)
-	_style_corner(_undo, not _undo.disabled)
+	var project := Store.active_project()
+	var counter := _focused_counter(project)
+	var can_minus: bool = not _locked and not counter.is_empty() and CounterLogic.can_decrement(project, str(counter.get("id", "")))
+	_minus.disabled = not can_minus
+	var undo_list = project.get("undo", [])
+	var can_undo: bool = not _locked and typeof(undo_list) == TYPE_ARRAY and not undo_list.is_empty()
+	_undo.disabled = not can_undo
+	_style_corner(_minus, can_minus)
+	_style_corner(_undo, can_undo)
 
 
 func _style_corner(button: Button, live: bool) -> void:
@@ -246,24 +289,25 @@ func _refresh() -> void:
 	var main := _main_counter(project)
 	var on_main := counter.is_empty() or str(counter.get("id", "")) == str(main.get("id", ""))
 	_project_name.text = str(project.get("name", "My project"))
-	_counter_name.text = str(counter.get("name", "Row")) if not counter.is_empty() else "Row"
+	_counter_name.text = "%s  ·  edit" % str(counter.get("name", "Row")) if not counter.is_empty() else "Row  ·  edit"
 	_numeral.text = str(int(counter.get("value", 0)))
 	if _counting != null:
 		_counting.visible = not on_main and not counter.is_empty()
 		if _counting.visible:
-			_counting.text = "Counting: %s" % str(counter.get("name", "Counter"))
+			_counting.text = "Counting: %s  ·  Back to Row" % str(counter.get("name", "Counter"))
 	var reset_at := int(counter.get("reset_at", 0))
 	var target := int(project.get("target", 0)) if on_main else reset_at
 	var show_target := target > 0
+	var value := int(counter.get("value", 0))
 	_target.visible = show_target
 	_progress.visible = show_target
 	if show_target:
-		_target.text = "of %d" % target
+		var reached := value >= target
+		_target.text = "of %d · Done!" % target if reached else "of %d" % target
+		_tint(_target, Palette.current()["accent"] if reached else Palette.current()["muted"])
 		_progress.max_value = float(target)
-		_progress.value = float(mini(int(counter.get("value", 0)), target))
+		_progress.value = float(mini(value, target))
 	_rebuild_chips(project, str(counter.get("id", "")))
-	var undo_list = project.get("undo", [])
-	_undo.disabled = typeof(undo_list) != TYPE_ARRAY or undo_list.is_empty()
 	_paint_bottom()
 	_place_wash()
 	var hint_done := bool(Store.hints().get("tap", false))
@@ -272,7 +316,8 @@ func _refresh() -> void:
 		_hint.modulate.a = 1.0
 	_lock_message.visible = _locked
 	_linked.visible = false
-	_big_tap.accessibility_name = "Add one to %s, now %s" % [_counter_name.text, _numeral.text]
+	var counter_label := str(counter.get("name", "Row")) if not counter.is_empty() else "Row"
+	_big_tap.accessibility_name = "Add one to %s, now %s" % [counter_label, _numeral.text]
 	_minus.accessibility_name = "Subtract one"
 	_undo.accessibility_name = "Undo"
 	_refresh_timer(project)
@@ -304,11 +349,14 @@ func _on_alerted(_texts: Array) -> void:
 
 
 func _show_alert_texts(texts: Array) -> void:
+	if texts.is_empty():
+		return
+	_alerted_this_tap = true
 	for message in texts:
 		var banner := (load("res://scenes/components/row_alert_banner.tscn") as PackedScene).instantiate()
 		%AlertStack.add_child(banner)
 		banner.show_text(str(message))
-		Feedback.wrap()
+	Feedback.wrap()
 
 
 func _on_wrapped(_project_id: String, counter_ids: Array) -> void:
@@ -324,12 +372,14 @@ func _on_tap() -> void:
 	if counter.is_empty():
 		return
 	_saw_wrap = false
+	_alerted_this_tap = false
 	_wrap_ids = []
 	Store.tap(str(counter["id"]))
 	if _saw_wrap:
-		Feedback.wrap()
+		if not _alerted_this_tap:
+			Feedback.wrap()
 		_show_banner(Store.active_project(), _wrap_ids)
-	else:
+	elif not _alerted_this_tap:
 		Feedback.tick()
 	_pulse_numeral()
 	_count_hint()
@@ -337,13 +387,28 @@ func _on_tap() -> void:
 
 
 func _on_minus() -> void:
-	var counter := _focused_counter(Store.active_project())
+	if _locked:
+		return
+	var project := Store.active_project()
+	var counter := _focused_counter(project)
 	if counter.is_empty():
 		return
-	Store.minus(str(counter["id"]))
+	var cid := str(counter["id"])
+	if not CounterLogic.can_decrement(project, cid):
+		return
+	Store.minus(cid)
+	Feedback.tick()
 
 
 func _on_counter_name() -> void:
+	if _locked:
+		return
+	_open_set_value()
+
+
+func _on_back_to_main() -> void:
+	if _locked:
+		return
 	var project := Store.active_project()
 	if project.is_empty():
 		return
@@ -351,7 +416,131 @@ func _on_counter_name() -> void:
 
 
 func _on_undo() -> void:
+	if _locked:
+		return
+	var project := Store.active_project()
+	var undo_list = project.get("undo", [])
+	if typeof(undo_list) != TYPE_ARRAY or undo_list.is_empty():
+		return
 	Store.undo()
+	Feedback.tick()
+
+
+func _open_set_value() -> void:
+	if _locked or _set_overlay != null:
+		return
+	var project := Store.active_project()
+	var counter := _focused_counter(project)
+	if counter.is_empty():
+		return
+	_set_counter_id = str(counter.get("id", ""))
+	var palette := Palette.current()
+	_set_overlay = Control.new()
+	_set_overlay.z_index = 18
+	_set_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_set_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(_set_overlay)
+	var dim := Button.new()
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.focus_mode = Control.FOCUS_NONE
+	var dim_box := StyleBoxFlat.new()
+	dim_box.bg_color = Color(0, 0, 0, 0.45)
+	for state in ["normal", "hover", "pressed", "focus"]:
+		dim.add_theme_stylebox_override(state, dim_box)
+	dim.pressed.connect(_close_set_value)
+	_set_overlay.add_child(dim)
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_set_overlay.add_child(center)
+	var card := PanelContainer.new()
+	card.custom_minimum_size = Vector2(minf(340.0, get_viewport().get_visible_rect().size.x - 40.0), 0)
+	var card_box := AppTheme.card(palette, 18)
+	card_box.content_margin_left = 20
+	card_box.content_margin_right = 20
+	card_box.content_margin_top = 20
+	card_box.content_margin_bottom = 20
+	card.add_theme_stylebox_override("panel", card_box)
+	center.add_child(card)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 12)
+	card.add_child(col)
+	var title := Label.new()
+	title.text = "Set %s" % str(counter.get("name", "Row"))
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 22)
+	title.add_theme_color_override("font_color", palette["ink"])
+	col.add_child(title)
+	_set_input = LineEdit.new()
+	_set_input.text = str(int(counter.get("value", 0)))
+	_set_input.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_set_input.custom_minimum_size = Vector2(0, 56)
+	_set_input.add_theme_font_size_override("font_size", 28)
+	col.add_child(_set_input)
+	var nudges := HBoxContainer.new()
+	nudges.add_theme_constant_override("separation", 8)
+	col.add_child(nudges)
+	for delta in [-10, -5, 5, 10]:
+		var btn := Button.new()
+		btn.text = "+%d" % delta if delta > 0 else "−%d" % absi(delta)
+		btn.custom_minimum_size = Vector2(0, 48)
+		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		btn.focus_mode = Control.FOCUS_NONE
+		btn.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
+		AppTheme.paint_card(btn, 8)
+		btn.pressed.connect(_nudge_set_value.bind(delta))
+		nudges.add_child(btn)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	col.add_child(row)
+	var cancel := Button.new()
+	cancel.text = "Cancel"
+	cancel.custom_minimum_size = Vector2(0, 52)
+	cancel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cancel.focus_mode = Control.FOCUS_NONE
+	cancel.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
+	Palette.paint_action(cancel, false)
+	cancel.pressed.connect(_close_set_value)
+	row.add_child(cancel)
+	var save := Button.new()
+	save.text = "Save"
+	save.custom_minimum_size = Vector2(0, 52)
+	save.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	save.focus_mode = Control.FOCUS_NONE
+	save.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
+	Palette.paint_action(save, true)
+	save.pressed.connect(_commit_set_value)
+	row.add_child(save)
+	_set_input.grab_focus()
+	_set_input.select_all()
+
+
+func _nudge_set_value(delta: int) -> void:
+	if _set_input == null:
+		return
+	var current := int(_set_input.text.strip_edges()) if _set_input.text.strip_edges().is_valid_int() else 0
+	var next := maxi(0, current + delta)
+	_set_input.text = str(next)
+
+
+func _commit_set_value() -> void:
+	if _set_input == null:
+		_close_set_value()
+		return
+	var text := _set_input.text.strip_edges()
+	if text.is_valid_int():
+		Store.edit_value(_set_counter_id, int(text))
+		Feedback.tick()
+	_close_set_value()
+
+
+func _close_set_value() -> void:
+	DisplayServer.virtual_keyboard_hide()
+	if _set_overlay != null and is_instance_valid(_set_overlay):
+		_set_overlay.queue_free()
+	_set_overlay = null
+	_set_input = null
+	_set_counter_id = ""
 
 
 func _on_project_pressed() -> void:
@@ -359,7 +548,9 @@ func _on_project_pressed() -> void:
 
 
 func _on_menu_pick(action: String) -> void:
-	if action == "details":
+	if action == "set_count":
+		_open_set_value()
+	elif action == "details":
 		var project := Store.active_project()
 		if project.is_empty():
 			return
@@ -387,6 +578,7 @@ func _refresh_timer(project: Dictionary) -> void:
 
 func _on_menu_pressed() -> void:
 	var rows: Array = [
+		{"id": "set_count", "text": "Set count..."},
 		{"id": "details", "text": "Project details"},
 		{"id": "settings", "text": "Settings"},
 		{"id": "restore", "text": "Restore purchases"},
@@ -601,10 +793,13 @@ func _chip_text(counter: Dictionary) -> String:
 
 
 func _focus_chip(counter_id: String) -> void:
+	if _locked:
+		return
 	var project := Store.active_project()
 	if project.is_empty():
 		return
-	Store.set_focus(str(project.get("id", "")), counter_id)
+	var next := "" if str(project.get("focus_id", "")) == counter_id else counter_id
+	Store.set_focus(str(project.get("id", "")), next)
 
 
 func _open_counters() -> void:
@@ -689,7 +884,7 @@ func _let_press_through(button: Button) -> void:
 
 
 func _ignore_tree(node: Node) -> void:
-	if node == _counter_name or node == _chips:
+	if node == _counter_name or node == _chips or node == _counting:
 		return
 	if node is Control:
 		node.mouse_filter = Control.MOUSE_FILTER_IGNORE

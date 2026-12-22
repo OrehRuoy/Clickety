@@ -15,6 +15,8 @@ const FLAGS := ["keep_awake", "haptics", "sound", "reduce_motion", "swap_hands",
 const NUMBERS := {"daily_hour": 20, "daily_minute": 0}
 
 var _data: Dictionary = {}
+var _rows_dirty := false
+var _rows_save_queued := false
 
 
 func _ready() -> void:
@@ -99,6 +101,13 @@ func seed_rows(total: int) -> void:
 	save_to_dir(DATA_DIR, _data)
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_PAUSED \
+			or what == NOTIFICATION_APPLICATION_FOCUS_OUT \
+			or what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_flush_rows_save()
+
+
 func add_rows(count: int) -> void:
 	if count <= 0:
 		return
@@ -106,6 +115,17 @@ func add_rows(count: int) -> void:
 	if current < 0:
 		current = 0
 	_data["rows_counted"] = current + count
+	_rows_dirty = true
+	if not _rows_save_queued:
+		_rows_save_queued = true
+		call_deferred("_flush_rows_save")
+
+
+func _flush_rows_save() -> void:
+	_rows_save_queued = false
+	if not _rows_dirty:
+		return
+	_rows_dirty = false
 	save_to_dir(DATA_DIR, _data)
 
 
@@ -126,13 +146,18 @@ func note_launch() -> void:
 
 
 func enjoying_due(repeat_finished: bool = false) -> bool:
+	var prompted := str(_data.get("review_prompt_version", ""))
+	if prompted == "" and int(_data.get("enjoying_asked", 0)) > 0:
+		prompted = "asked"
 	return ReviewGate.enjoying_due(
 		app_version(),
-		str(_data.get("review_prompt_version", "")),
+		prompted,
 		int(_data.get("enjoying_opt_out", 0)) > 0,
 		launch_count(),
 		rows_total(),
-		repeat_finished
+		repeat_finished,
+		int(Time.get_unix_time_from_system()),
+		installed_at()
 	)
 
 
@@ -316,6 +341,7 @@ func apply_snapshot(raw: Dictionary) -> void:
 
 
 func _store(key: String) -> void:
+	_rows_dirty = false
 	save_to_dir(DATA_DIR, _data)
 	if key == "theme" or key == "text_size":
 		_apply_theme()

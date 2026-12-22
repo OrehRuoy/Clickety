@@ -13,7 +13,11 @@ var _dialog: FileDialog
 
 
 func _ready() -> void:
+	var title := %Column.get_node_or_null("Title") as Label
+	Layout.build_header(%Column, %Back, title)
+	Layout.pad_scroll_body(%Scroll, %Body)
 	%Back.pressed.connect(_on_back)
+	TouchScroll.protect(%Scroll)
 	get_viewport().size_changed.connect(_fit_column)
 	call_deferred("_fit_column")
 	_build()
@@ -54,13 +58,20 @@ func _reload() -> void:
 		_list.remove_child(child)
 		child.free()
 	_files.clear()
-	for item in Backup.list_files("user://"):
+	var items := Backup.list_files("user://")
+	if items.is_empty():
+		var empty := Label.new()
+		empty.text = "No backup files found yet. Save one from Settings first."
+		empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		empty.add_theme_color_override("font_color", Palette.current()["muted"])
+		_list.add_child(empty)
+	for item in items:
 		var row: Dictionary = item
 		var button := Button.new()
 		button.text = str(row.get("label", ""))
 		button.custom_minimum_size = Vector2(0, 56)
 		button.focus_mode = Control.FOCUS_NONE
-		button.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
+		button.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.pressed.connect(_on_pick.bind(str(row.get("path", ""))))
 		_list.add_child(button)
@@ -154,23 +165,25 @@ func _choice(parent: Container, text: String, handler: Callable) -> Button:
 	return button
 
 
-func _paint() -> void:
+func _paint(_key: String = "") -> void:
 	var palette := Palette.current()
 	%Background.color = palette["bg"]
+	var title := %Column.get_node_or_null("HeaderBar/Title") as Label
+	if title != null:
+		title.add_theme_color_override("font_color", palette["ink"])
+	Palette.paint_back(%Back)
+	Palette.paint_scroll(%Scroll)
 	_message.add_theme_color_override("font_color", palette["accent"])
 	_preview.add_theme_color_override("font_color", palette["ink"])
 	for button in _rows:
 		_style_button(button, palette)
 	for button in _files:
 		_style_button(button, palette)
+	AppTheme.repaint_tree(self)
 
 
 func _style_button(button: Button, palette: Dictionary) -> void:
-	var box := StyleBoxFlat.new()
-	box.bg_color = palette["surface"]
-	box.set_corner_radius_all(12)
-	box.content_margin_left = 16
-	box.content_margin_right = 16
+	var box := AppTheme.card(palette, 12)
 	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
 		button.add_theme_stylebox_override(state, box)
 	button.add_theme_color_override("font_color", palette["ink"])

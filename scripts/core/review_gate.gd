@@ -27,10 +27,12 @@ static func next_count(now: int, review_last: int, review_count: int) -> int:
 	return review_count + 1
 
 
-static func enjoying_due(app_version: String, prompted_version: String, opted_out: bool, launch_count: int, rows_total: int, repeat_finished: bool) -> bool:
-	if opted_out or launch_count <= 1:
+static func enjoying_due(_app_version: String, prompted_version: String, opted_out: bool, launch_count: int, rows_total: int, repeat_finished: bool, now: int = 0, installed_at: int = 0) -> bool:
+	if opted_out or prompted_version != "":
 		return false
-	if app_version != "" and prompted_version == app_version:
+	if launch_count < 3:
+		return false
+	if now > 0 and installed_at > 0 and local_day(now) == local_day(installed_at):
 		return false
 	return rows_total >= ROW_GOAL or repeat_finished
 

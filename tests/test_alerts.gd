@@ -39,6 +39,25 @@ func _run() -> String:
 			failure = "FAIL: undo then the same tap hit again"
 		elif not bool(project["alerts"][1].get("done", false)):
 			failure = "FAIL: done was cleared"
+	if failure == "":
+		var step_project := {
+			"alerts": [
+				{"id": "step_at", "kind": "at", "counter_id": counter_id, "row": 5, "text": "StepHit", "done": false},
+				{"id": "step_ev", "kind": "every", "counter_id": counter_id, "every": 6, "from": 0, "text": "StepEvery", "done": false},
+			],
+		}
+		var step_hit: Array = Alerts.hits(step_project, _up(counter_id, 4, 6))
+		if step_hit.size() != 2:
+			failure = "FAIL: step>1 missed alerts (%d)" % step_hit.size()
+	if failure == "":
+		var wrap_project := {
+			"alerts": [
+				{"id": "wrap_at", "kind": "at", "counter_id": counter_id, "row": 1, "text": "WrapOne", "done": false},
+			],
+		}
+		var wrap_hit: Array = Alerts.hits(wrap_project, {"changed": {counter_id: [8, 1]}, "wrapped": [counter_id]})
+		if wrap_hit.size() != 1 or str(wrap_hit[0].get("text", "")) != "WrapOne":
+			failure = "FAIL: wrap-to-start missed alert"
 	return "PASS" if failure == "" else failure
 
 

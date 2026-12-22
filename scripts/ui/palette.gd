@@ -72,21 +72,30 @@ static func paint_back(button: Button) -> void:
 	var palette := current()
 	var box := StyleBoxFlat.new()
 	box.bg_color = palette["surface"]
-	box.set_corner_radius_all(14)
-	box.content_margin_left = 16
-	box.content_margin_right = 16
-	box.border_color = palette["accent"]
-	box.set_border_width_all(2)
-	for state in ["normal", "hover", "pressed", "focus"]:
+	box.set_corner_radius_all(12)
+	box.content_margin_left = 14
+	box.content_margin_right = 14
+	box.content_margin_top = 8
+	box.content_margin_bottom = 8
+	box.border_color = AppTheme.edge(palette)
+	box.set_border_width_all(2 if AppSettings.resolved_theme() == "contrast" else 1)
+	var pressed := box.duplicate() as StyleBoxFlat
+	var tint: Color = palette["accent"]
+	tint.a = 0.14
+	pressed.bg_color = tint
+	pressed.border_color = palette["accent"]
+	for state in ["normal", "hover", "focus"]:
 		button.add_theme_stylebox_override(state, box)
+	button.add_theme_stylebox_override("pressed", pressed)
 	var ink: Color = palette["ink"]
 	button.add_theme_color_override("font_color", ink)
 	button.add_theme_color_override("font_hover_color", ink)
 	button.add_theme_color_override("font_pressed_color", ink)
 	button.flat = false
-	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	if button.text == "Back":
-		button.text = "←  Back"
+		button.text = "← Back"
 
 
 static func danger() -> Color:
@@ -101,17 +110,23 @@ static func danger() -> Color:
 static func paint_scroll(scroll: ScrollContainer) -> void:
 	var palette := current()
 	var grab := StyleBoxFlat.new()
-	grab.bg_color = palette["accent"]
-	grab.set_corner_radius_all(6)
+	var grab_color: Color = palette["muted"]
+	grab_color.a = 0.38 if AppSettings.resolved_theme() != "contrast" else 0.9
+	grab.bg_color = grab_color
+	grab.set_corner_radius_all(4)
+	var grab_active := StyleBoxFlat.new()
+	grab_active.bg_color = palette["accent"]
+	grab_active.set_corner_radius_all(4)
 	var track := StyleBoxFlat.new()
 	var track_color: Color = palette["muted"]
-	track_color.a = 0.28
+	track_color.a = 0.12 if AppSettings.resolved_theme() != "contrast" else 0.35
 	track.bg_color = track_color
-	track.set_corner_radius_all(6)
+	track.set_corner_radius_all(4)
 	var bar := scroll.get_v_scroll_bar()
-	bar.custom_minimum_size.x = 8
-	for style_name in ["grabber", "grabber_highlight", "grabber_pressed"]:
-		bar.add_theme_stylebox_override(style_name, grab)
+	bar.custom_minimum_size.x = 5
+	bar.add_theme_stylebox_override("grabber", grab)
+	bar.add_theme_stylebox_override("grabber_highlight", grab_active)
+	bar.add_theme_stylebox_override("grabber_pressed", grab_active)
 	for style_name in ["scroll", "scroll_focus"]:
 		bar.add_theme_stylebox_override(style_name, track)
 

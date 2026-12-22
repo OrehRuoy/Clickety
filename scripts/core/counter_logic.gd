@@ -58,6 +58,11 @@ static func undo(project: Dictionary) -> Dictionary:
 	return _result(changed, [], false)
 
 
+static func can_decrement(project: Dictionary, counter_id: String) -> bool:
+	var counter := _find(project, counter_id)
+	return not counter.is_empty() and _can_decrement(counter)
+
+
 static func validate_links(project: Dictionary) -> Array[String]:
 	var errors: Array[String] = []
 	var counters: Array = project.get("counters", [])
@@ -65,10 +70,14 @@ static func validate_links(project: Dictionary) -> Array[String]:
 	for counter in counters:
 		ids[str(counter.get("id", ""))] = counter
 	for counter in counters:
+		var source := str(counter.get("id", ""))
+		var start := int(counter.get("start", 0))
+		var reset_at := int(counter.get("reset_at", 0))
+		if reset_at > 0 and reset_at <= start:
+			errors.append("reset_range: %s" % source)
 		var link = counter.get("link", {})
 		if typeof(link) != TYPE_DICTIONARY or link.is_empty():
 			continue
-		var source := str(counter.get("id", ""))
 		var target := str(link.get("to", ""))
 		var on := str(link.get("on", ""))
 		if target == "":
@@ -110,6 +119,11 @@ static func _assign(project: Dictionary, counter_id: String, value: int, kind: S
 	var counter := _find(project, counter_id)
 	if counter.is_empty():
 		return _result({}, [], false)
+	var start := int(counter.get("start", 0))
+	var reset_at := int(counter.get("reset_at", 0))
+	value = maxi(start, value)
+	if reset_at > 0:
+		value = mini(reset_at, value)
 	var before := int(counter.get("value", 0))
 	if before == value:
 		return _result({}, [], false)
@@ -154,11 +168,12 @@ static func _unstep(project: Dictionary, counter_id: String, seen: Dictionary, c
 	seen[counter_id] = true
 	var before := int(counter.get("value", 0))
 	var start := int(counter.get("start", 0))
+	var step := maxi(1, int(counter.get("step", 1)))
 	var reset_at := int(counter.get("reset_at", 0))
-	var after := before - int(counter.get("step", 1))
+	var after := before - step
 	var unwrapped := false
 	if reset_at > 0 and before == start:
-		after = reset_at
+		after = start + int((reset_at - start) / step) * step
 		unwrapped = true
 	counter["value"] = after
 	changed[counter_id] = [before, after]

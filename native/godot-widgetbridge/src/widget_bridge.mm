@@ -3,6 +3,12 @@
 
 // Defined in WidgetReload.swift (app target, added by add_widget_target.rb).
 extern "C" void clickety_widget_reload(void);
+extern "C" void clickety_install_unlock_route(void);
+
+__attribute__((constructor))
+static void wb_install_route_on_load(void) {
+	clickety_install_unlock_route();
+}
 
 static NSUserDefaults *wb_defaults() {
 	static NSUserDefaults *s_defaults = nil;

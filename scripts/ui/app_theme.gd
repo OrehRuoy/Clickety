@@ -78,20 +78,26 @@ static func apply(theme: Theme, palette: Dictionary) -> void:
 	theme.set_constant("item_start_padding", "PopupMenu", 10)
 	theme.set_constant("item_end_padding", "PopupMenu", 10)
 	var grab := StyleBoxFlat.new()
-	grab.bg_color = accent
-	grab.set_corner_radius_all(6)
+	var grab_color := muted
+	grab_color.a = 0.38 if AppSettings.resolved_theme() != "contrast" else 0.9
+	grab.bg_color = grab_color
+	grab.set_corner_radius_all(4)
+	var grab_active := StyleBoxFlat.new()
+	grab_active.bg_color = accent
+	grab_active.set_corner_radius_all(4)
 	var track := StyleBoxFlat.new()
 	var track_color := muted
-	track_color.a = 0.28
+	track_color.a = 0.12 if AppSettings.resolved_theme() != "contrast" else 0.35
 	track.bg_color = track_color
-	track.set_corner_radius_all(6)
-	track.content_margin_left = 4
-	track.content_margin_right = 4
-	track.content_margin_top = 4
-	track.content_margin_bottom = 4
+	track.set_corner_radius_all(4)
+	track.content_margin_left = 2
+	track.content_margin_right = 2
+	track.content_margin_top = 2
+	track.content_margin_bottom = 2
 	for bar in ["VScrollBar", "HScrollBar"]:
-		for style_name in ["grabber", "grabber_highlight", "grabber_pressed"]:
-			theme.set_stylebox(style_name, bar, grab)
+		theme.set_stylebox("grabber", bar, grab)
+		theme.set_stylebox("grabber_highlight", bar, grab_active)
+		theme.set_stylebox("grabber_pressed", bar, grab_active)
 		for style_name in ["scroll", "scroll_focus"]:
 			theme.set_stylebox(style_name, bar, track)
 
@@ -121,6 +127,7 @@ static func on_node_added(node: Node) -> void:
 
 
 static func paint_card(button: Button, right_margin: int) -> void:
+	button.set_meta("app_card", right_margin)
 	var palette := Palette.current()
 	var normal := card(palette)
 	normal.content_margin_right = right_margin
@@ -135,8 +142,33 @@ static func paint_card(button: Button, right_margin: int) -> void:
 	button.add_theme_stylebox_override("normal", normal)
 	button.add_theme_stylebox_override("hover", normal)
 	button.add_theme_stylebox_override("focus", normal)
-	button.add_theme_stylebox_override("pressed", pressed)
+	button.add_theme_stylebox_override("pressed", normal if button is CheckButton else pressed)
+	button.add_theme_stylebox_override("hover_pressed", normal if button is CheckButton else pressed)
 	button.add_theme_stylebox_override("disabled", off)
+	var ink: Color = palette["ink"]
+	button.add_theme_color_override("font_color", ink)
+	button.add_theme_color_override("font_hover_color", ink)
+	button.add_theme_color_override("font_pressed_color", ink)
+	button.add_theme_color_override("font_focus_color", ink)
+	button.add_theme_color_override("font_disabled_color", palette["muted"])
+
+
+static func repaint_tree(root: Node) -> void:
+	if root == null:
+		return
+	var palette := Palette.current()
+	if root is ScrollContainer:
+		Palette.paint_scroll(root as ScrollContainer)
+	if root is Button:
+		var button := root as Button
+		if button.name == "Back":
+			Palette.paint_back(button)
+		elif button.has_meta("app_card"):
+			paint_card(button, int(button.get_meta("app_card")))
+	if root is SwitchGlyph or root is Mark:
+		(root as CanvasItem).queue_redraw()
+	for child in root.get_children():
+		repaint_tree(child)
 
 
 static func _chevron(color: Color) -> Texture2D:

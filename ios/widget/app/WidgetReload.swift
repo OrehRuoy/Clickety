@@ -3,6 +3,11 @@ import UIKit
 import WidgetKit
 
 /// Added to the APP target by tools/ios/add_widget_target.rb. The WidgetBridge plugin (ObjC++) calls this C symbol.
+@_cdecl("clickety_install_unlock_route")
+public func clickety_install_unlock_route() {
+    ClicketyUnlockRoute.install()
+}
+
 @_cdecl("clickety_widget_reload")
 public func clickety_widget_reload() {
     ClicketyUnlockRoute.install()
@@ -81,5 +86,3 @@ private enum ClicketyUnlockRoute {
         defaults.set(text, forKey: "pending")
     }
 }
-
-private let clicketyUnlockRouteInstalled: Void = ClicketyUnlockRoute.install()

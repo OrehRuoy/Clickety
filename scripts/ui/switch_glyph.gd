@@ -27,13 +27,25 @@ static func attach(button: CheckButton) -> void:
 
 
 func _ready() -> void:
-	set_process(true)
-
-
-func _process(_delta: float) -> void:
 	var button := get_parent() as BaseButton
-	if button != null and button.button_pressed != _shown:
-		queue_redraw()
+	if button != null:
+		button.toggled.connect(_on_toggled)
+	if AppSettings != null:
+		AppSettings.changed.connect(_on_settings)
+	queue_redraw()
+
+
+func _exit_tree() -> void:
+	if AppSettings != null and AppSettings.changed.is_connected(_on_settings):
+		AppSettings.changed.disconnect(_on_settings)
+
+
+func _on_toggled(_value: bool) -> void:
+	queue_redraw()
+
+
+func _on_settings(_key: String) -> void:
+	queue_redraw()
 
 
 func _draw() -> void:
@@ -43,16 +55,25 @@ func _draw() -> void:
 	var radius := size.y * 0.5
 	if radius < 1.0:
 		return
-	var accent: Color = palette["accent"]
-	var knob: Color = palette["accent_ink"] if _shown else accent
+	var contrast := AppSettings.resolved_theme() == "contrast"
 	if _shown:
+		var accent: Color = palette["accent"]
 		_pill(accent, 0.0, radius)
+		draw_circle(Vector2(size.x - radius, radius), radius - 4.0, palette["accent_ink"])
 	else:
-		var cream: Color = palette["bg"]
-		_pill(accent, 0.0, radius)
-		_pill(cream, 3.0, radius)
-	var knob_x := size.x - radius if _shown else radius
-	draw_circle(Vector2(knob_x, radius), radius - 4.0, knob)
+		if contrast:
+			_pill(palette["ink"], 0.0, radius)
+			_pill(palette["bg"], 3.0, radius)
+			draw_circle(Vector2(radius, radius), radius - 5.0, palette["ink"])
+		else:
+			var border: Color = palette["muted"]
+			border.a = 0.45
+			var track: Color = palette["muted"]
+			track.a = 0.20
+			_pill(border, 0.0, radius)
+			_pill(track, 1.5, radius)
+			var knob: Color = palette["surface"] if AppSettings.resolved_theme() == "warm" else palette["muted"]
+			draw_circle(Vector2(radius, radius), radius - 4.0, knob)
 
 
 func _pill(color: Color, inset: float, radius: float) -> void:

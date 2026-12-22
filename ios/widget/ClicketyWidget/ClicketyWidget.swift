@@ -52,8 +52,10 @@ struct CountView: View {
         GeometryReader { geo in
             ZStack(alignment: .leading) {
                 Capsule().fill(label.opacity(0.14))
-                Capsule().fill(accent)
-                    .frame(width: max(6, geo.size.width * CGFloat(min(s.value, s.target)) / CGFloat(max(1, s.target))))
+                if s.value > 0 {
+                    Capsule().fill(accent)
+                        .frame(width: min(geo.size.width, max(6, geo.size.width * CGFloat(min(s.value, s.target)) / CGFloat(max(1, s.target)))))
+                }
             }
         }
         .frame(height: 6)
@@ -65,6 +67,10 @@ struct CountView: View {
                 content
                     .widgetBackground(isAccessory: isAccessory, paper: paper)
                     .widgetURL(URL(string: "clickety://open"))
+            } else if family == .accessoryInline {
+                content
+                    .widgetBackground(isAccessory: isAccessory, paper: paper)
+                    .widgetURL(URL(string: "clickety://unlock"))
             } else if #available(iOS 17.0, *) {
                 // Godot 4.6 drops clickety://unlock, so the tap itself writes the purchase route.
                 Button(intent: OpenUnlockIntent()) {
@@ -152,13 +158,19 @@ struct CountView: View {
         default:
             HStack(alignment: .center) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(s.project)
-                        .font(.system(.caption, design: .rounded).weight(.semibold))
-                        .foregroundColor(accent).lineLimit(1)
-                    Text("\(s.value)").font(.system(size: 54, weight: .bold, design: .rounded))
+                    HStack(alignment: .center, spacing: 6) {
+                        Text(s.project)
+                            .font(.system(.caption, design: .rounded).weight(.semibold))
+                            .foregroundColor(accent).lineLimit(1)
+                        if family == .systemSmall {
+                            Spacer(minLength: 2)
+                            smallPlusButton
+                        }
+                    }
+                    Text("\(s.value)").font(.system(size: family == .systemSmall ? 48 : 54, weight: .bold, design: .rounded))
                         .foregroundColor(label).minimumScaleFactor(0.4).lineLimit(1)
                     if s.target > 0 { progressBar(s) }
-                    Text(s.target > 0 ? "\(s.counter) of \(s.target)" : s.counter)
+                    Text(subtitleText(s))
                         .font(.system(.caption, design: .rounded))
                         .foregroundColor(label.opacity(0.75)).lineLimit(1)
                     if let r = repeatText(s) {
@@ -170,6 +182,25 @@ struct CountView: View {
                     plusButton
                 }
             }
+        }
+    }
+
+    private func subtitleText(_ s: Snapshot) -> String {
+        guard s.target > 0 else { return s.counter }
+        if s.value >= s.target {
+            return "✓ \(s.counter) · \(s.target)/\(s.target)"
+        }
+        return "\(s.counter) · of \(s.target)"
+    }
+
+    @ViewBuilder private var smallPlusButton: some View {
+        if #available(iOS 17.0, *) {
+            Button(intent: IncrementIntent()) {
+                Image(systemName: "plus").font(.system(size: 16, weight: .bold))
+                    .frame(width: 34, height: 34)
+                    .background(Circle().fill(accent)).foregroundColor(onAccent)
+            }
+            .buttonStyle(.plain)
         }
     }
 

@@ -2,45 +2,42 @@ extends Control
 
 var _waiting := false
 var _mark: Control
-var _wordmark: TextureRect
+var _wordmark: Control
 var _price_label: Label
 var _card: PanelContainer
 var _lines: Array[Label] = []
 
 
 func _ready() -> void:
+	var content: VBoxContainer = %Content
+	Layout.build_header(%Column, %Back)
+	Layout.pad_scroll_body(%Scroll, content)
 	_wordmark = Mark.wordmark(200.0, 48.0)
-	%Column.add_child(_wordmark)
-	%Column.move_child(_wordmark, 1)
-	_mark = TextureRect.new()
-	_mark.texture = load("res://assets/marks/brand.png")
-	_mark.custom_minimum_size = Vector2(168, 148)
-	_mark.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_mark.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_mark.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	%Column.add_child(_mark)
-	%Column.move_child(_mark, 2)
+	content.add_child(_wordmark)
+	content.move_child(_wordmark, 0)
+	_mark = Mark.brand(132.0, 132.0)
+	content.add_child(_mark)
+	content.move_child(_mark, 1)
 	_card = PanelContainer.new()
 	_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var inner := VBoxContainer.new()
-	inner.add_theme_constant_override("separation", 8)
+	inner.add_theme_constant_override("separation", 10)
 	inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_card.add_child(inner)
 	for node_name in ["ProjectsLine", "RepeatLine", "WidgetLine", "AlertsLine", "OnceLine", "FreeLine"]:
-		var line: Label = %Column.get_node(node_name)
+		var line: Label = content.get_node(node_name)
 		if node_name == "WidgetLine":
 			line.visible = AppInfo.WIDGET_SHIPPED
-		%Column.remove_child(line)
+		content.remove_child(line)
 		inner.add_child(line)
 		_lines.append(line)
-	%Column.add_child(_card)
-	%Column.move_child(_card, %Title.get_index() + 1)
+	content.add_child(_card)
+	content.move_child(_card, %Title.get_index() + 1)
 	_price_label = Label.new()
 	_price_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_price_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	%Column.add_child(_price_label)
-	%Column.move_child(_price_label, %Unlock.get_index())
+	content.add_child(_price_label)
+	content.move_child(_price_label, %Unlock.get_index())
 	%Title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_paint_theme()
 	AppSettings.changed.connect(_on_appearance)
@@ -49,7 +46,9 @@ func _ready() -> void:
 	%Restore.pressed.connect(_on_restore)
 	Purchase.unlocked_changed.connect(_on_unlocked)
 	Purchase.price_ready.connect(_on_price)
+	Purchase.price_failed_changed.connect(_paint_button)
 	Purchase.purchase_error.connect(_show_error)
+	TouchScroll.protect(%Scroll)
 	get_viewport().size_changed.connect(_fit_column)
 	call_deferred("_fit_column")
 	_paint_title()
@@ -70,13 +69,11 @@ func _paint_theme() -> void:
 	Mark.refresh_wordmark(_wordmark)
 	if _mark is TextureRect:
 		_mark.modulate = Color.WHITE
-	var card := StyleBoxFlat.new()
-	card.bg_color = palette["surface"]
-	card.set_corner_radius_all(16)
-	card.content_margin_left = 16
-	card.content_margin_right = 16
-	card.content_margin_top = 14
-	card.content_margin_bottom = 14
+	var card := AppTheme.card(palette, 16)
+	card.content_margin_left = 18
+	card.content_margin_right = 18
+	card.content_margin_top = 16
+	card.content_margin_bottom = 16
 	_card.add_theme_stylebox_override("panel", card)
 	_price_label.add_theme_color_override("font_color", palette["ink"])
 	for line in _lines:
@@ -87,12 +84,17 @@ func _paint_theme() -> void:
 	buy.set_corner_radius_all(16)
 	buy.content_margin_left = 18
 	buy.content_margin_right = 18
+	var buy_disabled := buy.duplicate() as StyleBoxFlat
+	buy_disabled.bg_color.a = 0.55
 	for state in ["normal", "hover", "pressed", "focus"]:
 		%Unlock.add_theme_stylebox_override(state, buy)
+	%Unlock.add_theme_stylebox_override("disabled", buy_disabled)
 	%Unlock.add_theme_color_override("font_color", palette["accent_ink"])
 	%Unlock.add_theme_color_override("font_hover_color", palette["accent_ink"])
 	%Unlock.add_theme_color_override("font_pressed_color", palette["accent_ink"])
+	%Unlock.add_theme_color_override("font_disabled_color", palette["accent_ink"])
 	%Restore.add_theme_color_override("font_color", palette["muted"])
+	Palette.paint_scroll(%Scroll)
 	Palette.paint_back(%Back)
 
 
@@ -109,11 +111,23 @@ func _paint_button() -> void:
 		%Unlock.disabled = false
 		return
 	var live := Purchase.price_text()
-	var price := live if live != "" else AppInfo.US_PRICE
-	_price_label.add_theme_font_size_override("font_size", 34)
-	_price_label.text = price
-	%Unlock.text = "Unlock for %s" % price
-	%Unlock.disabled = Purchase.store_connected() and live == "" and not Purchase.price_failed()
+	_price_label.add_theme_font_size_override("font_size", 32)
+	if live != "":
+		_price_label.text = live
+		%Unlock.text = "Unlock for %s" % live
+		%Unlock.disabled = false
+	elif Purchase.store_connected() and not Purchase.price_failed():
+		_price_label.text = ""
+		%Unlock.text = "Loading price..."
+		%Unlock.disabled = true
+	elif Purchase.store_connected() and Purchase.price_failed():
+		_price_label.text = ""
+		%Unlock.text = "Unlock once"
+		%Unlock.disabled = false
+	else:
+		_price_label.text = "$—"
+		%Unlock.text = "Unlock once"
+		%Unlock.disabled = false
 
 
 func _paint_title() -> void:
@@ -127,7 +141,7 @@ func _on_price(_price: String) -> void:
 
 
 func _on_unlock() -> void:
-	if _waiting:
+	if _waiting or %Unlock.disabled:
 		return
 	_waiting = true
 	_clear_error()
@@ -143,10 +157,11 @@ func _on_restore() -> void:
 
 
 func _on_unlocked(is_on: bool) -> void:
-	if not is_on or not _waiting:
+	if not is_on:
 		return
 	_waiting = false
 	%Unlock.text = "Unlocked — thank you!"
+	%Unlock.disabled = true
 	await get_tree().create_timer(0.4).timeout
 	_finish()
 
